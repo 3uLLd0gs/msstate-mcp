@@ -6,17 +6,20 @@ This file consolidates everything that used to live across `PLAN.md`, `PRD.md`, 
 
 ## What this is
 
-A Model Context Protocol server that exposes seven MSU content areas:
+A Model Context Protocol server that exposes eight MSU content areas plus a citation meta-tool:
 
 - **Operating Policies** — the entire `/current` index at <https://www.policies.msstate.edu/current> (~217 policies).
 - **Academic dates** — six msstate.edu sources (registrar academic + exam calendars, university holidays, graduate-school PDFs, financial aid, housing) — added in v0.4.0 (2026-05-11).
-- **Course catalog** — `catalog.msstate.edu` with full prereq DAG and `prereq_summary` diagnostic — added in v0.6.0 (2026-05-12), tightened in v0.9.0 (2026-05-13).
+- **Course catalog + semester planner** — `catalog.msstate.edu` with full prereq DAG and `prereq_summary` diagnostic; `plan_semester` added in v1.2.5 (2026-05-19).
 - **Emergency guidance** — 12 guidelines + refuge areas + contacts on `emergency.msstate.edu` — added in v0.7.0 (2026-05-13).
 - **Tuition & fees** — 5 campuses + per-college fees + 14-question FAQ on `controller.msstate.edu` + `vetmed.msstate.edu` — added in v0.8.0 (2026-05-13).
-- **Online programs** — ~126 program pages + admissions + staff + 5 support pages on `online.msstate.edu` — added in v1.0.0 (2026-05-13).
+- **Online programs + matcher + cost estimator** — ~114 program pages + admissions + staff + 5 support pages on `online.msstate.edu`; `match_online_program` + `estimate_program_cost` added in v1.2.4 (2026-05-19).
 - **Dining** — ~24 venues with per-day hours and status_now (America/Chicago) on `dining.msstate.edu` → `msstatedining.mydininghub.com` — added in v1.1.0 (2026-05-14).
+- **HR / employees** — benefits, retirement, ~138 forms, ~28 staff contacts on `hrm.msstate.edu` with structured leave/retirement extractors — added in v1.2.6 (2026-05-20).
 
-Ask Claude (or Cursor / Windsurf / Zed / claude.ai / ChatGPT Plus connector) a natural-language question; the MCP fetches the relevant content straight from MSU and the model answers grounded in that text. Tool count: 24 (4 policy + 2 calendar + 3 course + 4 emergency + 4 tuition + 4 online + 2 dining + 1 health).
+Plus a cross-cutting **citation card** meta-tool (v1.2.3, 2026-05-19) that splits answer text into sentence-level claims and returns receipts (source_url + last_updated + confidence) routed across all 8 corpora.
+
+Ask Claude (or Cursor / Windsurf / Zed / claude.ai / ChatGPT Plus connector) a natural-language question; the MCP fetches the relevant content straight from MSU and the model answers grounded in that text. Tool count: 33 (4 policy + 2 calendar + 4 course + 4 emergency + 4 tuition + 7 online + 2 dining + 4 hr + 1 citation + 1 health).
 
 Framed as a **portfolio piece + reusable .edu-content MCP template**, not an adoption-chasing product. Real audience is small (dozens, not thousands). Optimizations: build quality, eval rigor, template portability. Adoption metrics are watched, not gated.
 

@@ -6,9 +6,10 @@ Working directory for the maintainer's spec/plan artifacts. Visible in the repo 
 
 - **`.dev/research/`** — exploratory analysis and tool-ideation runs, named `YYYY-MM-DD-<topic>.md`. Captures the "why" behind a feature push before any code is written.
 - **`.dev/strategy/`** — multi-perspective evaluations and strategy decks, named `YYYY-MM-DD-<topic>.md`. Used to align on direction before brainstorming concrete features.
-- **Implementation plans** — currently saved by `superpowers:writing-plans` to `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md` (skill default). Plans for the v1.2.3–v1.2.5 features (citation card, program matcher, semester planner) live there. Moving plans to `.dev/plans/` to match the research/strategy convention is a future cleanup; it requires either overriding the skill's default save path or relocating after-the-fact.
 
-After a project ships, the research / strategy / plan files in here can be deleted — the implementation history lives in `git log`. Keeping them around is optional, useful only when the "why" is non-obvious from commit messages.
+**Implementation plans + specs from `superpowers:writing-plans` / `superpowers:brainstorming`** historically landed at `docs/superpowers/plans/` and `docs/superpowers/specs/`. Those directories are now empty: per the cleanup convention below, the v1.2.3–v1.2.6 plans + specs (citation card, program matcher, semester planner, HR module) were removed after their features shipped. Future plans should still land at the skill default and follow the same cleanup pattern. Implementation history lives in `git log` and `docs/BUILD.md` release notes.
+
+**Cleanup convention:** after a project ships, the research / strategy / plan / spec files for that project can be deleted — the implementation history lives in `git log`. Keeping them around is optional, useful only when the "why" is non-obvious from commit messages.
 
 ## What does NOT live here
 
