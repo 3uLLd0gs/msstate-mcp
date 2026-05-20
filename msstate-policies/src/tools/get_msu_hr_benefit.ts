@@ -1,0 +1,104 @@
+import { z } from "zod";
+import { zodToJsonSchema } from "zod-to-json-schema";
+import { getHrPages, getHrForms, getHrContacts, getHrCorpus, getHrBenefitStructured } from "../hr/corpus.js";
+import { HR_DISCLAIMER } from "../hr/types.js";
+import type { HrBenefitCategory, HrPage, HrForm, HrContact } from "../hr/types.js";
+
+const Input = z
+  .object({
+    category: z.enum([
+      "new_employee_forms",
+      "insurance",
+      "employee_perks",
+      "work_life_balance",
+      "leave",
+      "employee_assistance_program",
+      "tax_forms",
+      "dual_career_program",
+      "employee_holidays",
+      "retirement",
+    ]),
+  })
+  .strict();
+
+const SLUG_BY_CATEGORY: Record<HrBenefitCategory, string> = {
+  new_employee_forms: "benefits/new-employee-forms",
+  insurance: "benefits/insurance",
+  employee_perks: "benefits/employee-perks",
+  work_life_balance: "benefits/work-life-balance",
+  leave: "benefits/leave",
+  employee_assistance_program: "benefits/employee-assistance-program",
+  tax_forms: "benefits/tax-forms",
+  dual_career_program: "benefits/dual-career-program",
+  employee_holidays: "benefits/holidays",
+  retirement: "retirement",
+};
+
+const NON_GOAL_NOTES = [
+  "This tool returns the published benefits page content + structured highlights where extractable. It does NOT return personal balances (sick days used, retirement balance, current enrollment) — those live in Banner, log in at my.msstate.edu.",
+  "Structured fields (leave accrual, retirement contribution %) are extracted from MSU's page at corpus-build time and may lag the live site. For financial / benefits decisions, verify against the source URL.",
+  "This tool does NOT submit enrollment changes. Use the form / portal linked from the page to make changes.",
+];
+
+function findPage(category: HrBenefitCategory): HrPage | null {
+  const slug = SLUG_BY_CATEGORY[category];
+  return getHrPages().find((p) => p.slug === slug) ?? null;
+}
+
+function relatedForms(category: HrBenefitCategory): HrForm[] {
+  const kw = category.split("_")[0];
+  return getHrForms().filter((f) => f.name.toLowerCase().includes(kw)).slice(0, 5);
+}
+
+function relatedContacts(category: HrBenefitCategory): HrContact[] {
+  const target = category === "leave" ? "leave_administrator"
+    : category === "retirement" ? "retirement"
+    : category === "employee_assistance_program" ? "eap"
+    : "benefits_coordinator";
+  return getHrContacts().filter((c) => c.role_keywords.includes(target)).slice(0, 3);
+}
+
+export const get_msu_hr_benefit = {
+  name: "get_msu_hr_benefit",
+  description:
+    "Get one MSU HR Benefits sub-page (or the retirement page) with hybrid output: page-level body for every category; structured fields layered on top for `leave` (accrual rates, FMLA eligibility), `retirement` (plan list with employer/employee %), and `employee_holidays` (pointer to the existing university_holidays calendar — use find_msu_date or get_msu_calendar for the actual list). " +
+    "Categories: new_employee_forms | insurance | employee_perks | work_life_balance | leave | employee_assistance_program | tax_forms | dual_career_program | employee_holidays | retirement. " +
+    "Returns {page, structured, related_forms, related_contacts, notes}. " +
+    "EXPLICIT NON-GOALS: does NOT return personal balances (Banner only), does NOT submit enrollment changes (use the linked form), does NOT advise on plan choice. Surfaced in every response's `notes` field.",
+  inputSchema: zodToJsonSchema(Input, { target: "openApi3" }),
+  zodSchema: Input,
+  async handler(rawInput: unknown) {
+    const input = Input.parse(rawInput);
+    const page = findPage(input.category);
+    const structuredBundle = getHrBenefitStructured();
+    let structured: unknown = null;
+    if (input.category === "leave") structured = structuredBundle?.leave ?? null;
+    else if (input.category === "retirement") structured = structuredBundle?.retirement ?? null;
+    else if (input.category === "employee_holidays") {
+      structured = { holidays_ref: structuredBundle?.holidays_ref ?? "university_holidays" };
+    }
+    const corpus = getHrCorpus();
+    return {
+      content: [
+        {
+          type: "text" as const,
+          text: JSON.stringify({
+            disclaimer: HR_DISCLAIMER,
+            category: input.category,
+            page: page ? {
+              title: page.title,
+              url: page.url,
+              body_markdown: page.body_markdown,
+              retrieved_at: page.retrieved_at,
+            } : null,
+            structured,
+            related_forms: relatedForms(input.category),
+            related_contacts: relatedContacts(input.category),
+            notes: NON_GOAL_NOTES,
+            corpus_built_at: corpus?.builtAt ?? null,
+          }, null, 2),
+        },
+      ],
+    };
+  },
+};
