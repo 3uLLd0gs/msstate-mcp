@@ -87,6 +87,15 @@ describe("routeClaim", () => {
   test("dining keyword → dining", () => {
     assert.equal(routeClaim("Perry Cafeteria closes at 9pm on Sundays.", undefined), "dining");
   });
+  test("HR keyword (retirement) → hr", () => {
+    assert.equal(routeClaim("MSU offers PERS and ORP retirement plans for staff.", undefined), "hr");
+  });
+  test("HR keyword (FMLA) → hr", () => {
+    assert.equal(routeClaim("FMLA leave is available after 12 months of service.", undefined), "hr");
+  });
+  test("HR keyword (benefits coordinator) → hr", () => {
+    assert.equal(routeClaim("Contact the benefits coordinator for open enrollment questions.", undefined), "hr");
+  });
   test("empty / generic claim → null", () => {
     assert.equal(routeClaim("This is a sentence about nothing.", undefined), null);
   });
@@ -94,6 +103,9 @@ describe("routeClaim", () => {
     // "Fall registration opens August 1" could be calendar OR online.
     // With explicit hint we trust the caller.
     assert.equal(routeClaim("Fall registration opens August 1.", ["online"]), "online");
+  });
+  test("HR hint is accepted (was rejected as unknown enum value pre-fix)", () => {
+    assert.equal(routeClaim("Generic statement about something.", ["hr"]), "hr");
   });
 });
 
@@ -131,6 +143,21 @@ describe("searchInDomain", () => {
     assert.equal(card.domain, "calendar");
     assert.equal(card.source_url, null);
     assert.equal(card.source_title, null);
+    assert.equal(card.confidence, "none");
+  });
+  test("hr: returns a card whose domain field is 'hr'", async () => {
+    // Like the calendar case above: any confidence is acceptable because the
+    // HR corpus may not be loaded in this test context. The contract under test
+    // is that searchInDomain accepts "hr" as a valid domain and returns a
+    // properly-shaped card.
+    const card = await searchInDomain("PERS retirement plan", "hr");
+    assert.ok(["none", "low", "medium", "high"].includes(card.confidence));
+    assert.equal(card.domain, "hr");
+  });
+  test("hr: miss path returns null source_url with domain='hr'", async () => {
+    const card = await searchInDomain("zzz-absolutely-not-a-real-hr-claim-token-xqz", "hr");
+    assert.equal(card.domain, "hr");
+    assert.equal(card.source_url, null);
     assert.equal(card.confidence, "none");
   });
 });

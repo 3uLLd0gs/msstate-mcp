@@ -23,6 +23,8 @@ import { getDiningCorpus } from "../dining/corpus.js";
 import { bm25Search } from "../search.js";
 import { getPolicy } from "../corpus.js";
 import { searchCalendarRows } from "../calendars/search.js";
+import { bm25SearchHrPages } from "../hr/search.js";
+import { getHrCorpus } from "../hr/corpus.js";
 
 // Splits on `.!?` boundaries that are followed by whitespace + capital letter
 // or end-of-string. Lenient — over-splits are preferable to under-splits
@@ -81,6 +83,19 @@ const CALENDAR_TERMS = new Set([
   "holiday", "first day of class", "last day of class",
 ]);
 
+const HR_TERMS = new Set([
+  // Benefits + leave
+  "fmla", "sick leave", "annual leave", "vacation accrual", "leave accrual",
+  "open enrollment", "benefits coordinator", "benefits enrollment", "employee perks",
+  "tuition assistance", "employee assistance", "eap",
+  // Retirement
+  "retirement", "pers", "orp", "tiaa-cref", "403(b)", "403b",
+  // Payroll-process forms (W-4 / W-2 / 1095-C / I-9 / direct deposit)
+  "w-4", "w-2", "1095-c", "i-9", "direct deposit",
+  // Compensation / position lifecycle
+  "position refill", "performance appraisal", "annual review",
+]);
+
 function lowerWords(s: string): Set<string> {
   return new Set(
     s.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1),
@@ -103,6 +118,10 @@ export function routeClaim(claim: string, hints: readonly CitationDomain[] | und
   if (POLICY_OP_RE.test(claim)) return "policies";
   if (COURSE_CODE_RE.test(claim)) return "courses";
   if (anyTermMatch(claim, EMERGENCY_TERMS)) return "emergency";
+  // HR runs before online + tuition + calendar — HR keywords like "retirement"
+  // and "open enrollment" are highly specific and should win over any soft
+  // overlap with those domains.
+  if (anyTermMatch(claim, HR_TERMS)) return "hr";
   if (anyTermMatch(claim, ONLINE_TERMS)) return "online";
   if (DOLLAR_RE.test(claim) && anyTermMatch(claim, TUITION_TERMS)) return "tuition";
   if (MONTH_DAY_RE.test(claim) || anyTermMatch(claim, CALENDAR_TERMS)) return "calendar";
@@ -256,6 +275,21 @@ async function searchDiningDomain(claim: string): Promise<CitationCard> {
   };
 }
 
+async function searchHrDomain(claim: string): Promise<CitationCard> {
+  const c = getHrCorpus();
+  if (!c) return none(claim, "hr", "hr corpus not loaded");
+  const hits = bm25SearchHrPages(claim, 1, "all");
+  if (hits.length === 0) return none(claim, "hr", "no BM25 hit in HR pages");
+  const top = hits[0];
+  const conf = top.score > 5 ? "high" : top.score > 2 ? "medium" : "low";
+  return {
+    claim, domain: "hr",
+    source_url: top.row.url, source_title: top.row.title,
+    last_updated: c.builtAt ?? null, snippet: snippet(top.row.body_markdown),
+    confidence: conf, reason: `BM25 match in HR pages (score=${top.score.toFixed(2)}, scope=${top.row.scope})`,
+  };
+}
+
 export async function searchInDomain(claim: string, domain: CitationDomain): Promise<CitationCard> {
   switch (domain) {
     case "online":    return searchOnline(claim);
@@ -265,5 +299,6 @@ export async function searchInDomain(claim: string, domain: CitationDomain): Pro
     case "emergency": return searchEmergencyDomain(claim);
     case "tuition":   return searchTuitionDomain(claim);
     case "dining":    return searchDiningDomain(claim);
+    case "hr":        return searchHrDomain(claim);
   }
 }

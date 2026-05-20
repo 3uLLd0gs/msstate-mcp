@@ -45,9 +45,30 @@ function findPage(category: HrBenefitCategory): HrPage | null {
   return getHrPages().find((p) => p.slug === slug) ?? null;
 }
 
+// Per-category keyword list. Each list is matched as "ANY keyword appears in
+// the form name (case-insensitive)". Avoids over-matching that occurs when
+// the strategy is `category.split("_")[0]` — e.g., `employee_assistance_program`
+// would become `"employee"` and match dozens of forms unrelated to EAP.
+const RELATED_FORM_KEYWORDS: Record<HrBenefitCategory, string[]> = {
+  new_employee_forms:          ["new hire", "i-9", "onboarding", "w-4", "direct deposit"],
+  insurance:                   ["insurance", "health", "dental", "vision", "1095"],
+  employee_perks:              ["perk", "discount", "wellness", "recreation"],
+  work_life_balance:           ["balance", "flex", "telework", "remote"],
+  leave:                       ["leave", "fmla", "lwop", "absence", "bereavement"],
+  employee_assistance_program: ["assistance", "eap", "counseling"],
+  tax_forms:                   ["w-4", "w-2", "1095", "tax"],
+  dual_career_program:         ["dual career", "spouse", "partner"],
+  employee_holidays:           ["holiday"],
+  retirement:                  ["retirement", "pers", "orp", "403", "tiaa"],
+};
+
 function relatedForms(category: HrBenefitCategory): HrForm[] {
-  const kw = category.split("_")[0];
-  return getHrForms().filter((f) => f.name.toLowerCase().includes(kw)).slice(0, 5);
+  const keywords = RELATED_FORM_KEYWORDS[category] ?? [];
+  if (keywords.length === 0) return [];
+  return getHrForms().filter((f) => {
+    const name = f.name.toLowerCase();
+    return keywords.some((kw) => name.includes(kw));
+  }).slice(0, 5);
 }
 
 function relatedContacts(category: HrBenefitCategory): HrContact[] {

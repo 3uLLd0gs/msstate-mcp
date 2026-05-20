@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// msstate-policies-mcp 1.2.6 16c9297 built 2026-05-20T19:13:27.760Z
+// msstate-policies-mcp 1.2.6 05932e9 built 2026-05-20T21:39:08.427Z
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -310999,7 +310999,8 @@ var ALL_DOMAINS = Object.freeze([
   "emergency",
   "tuition",
   "online",
-  "dining"
+  "dining",
+  "hr"
 ]);
 var MAX_CLAIM_CHARS = 800;
 var MAX_INPUT_CHARS = 8e3;
@@ -311026,6 +311027,158 @@ function listAllDiningLocations() {
 function getDiningLocationBySlug(slug) {
   if (!CORPUS5) return null;
   return CORPUS5.locations.find((l) => l.slug === slug) ?? null;
+}
+
+// src/hr/search.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+var TOKEN_SPLIT8 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
+var BM25_K17 = 1.2;
+var BM25_B7 = 0.75;
+var FIELD_WEIGHTS7 = { title: 3, body: 1 };
+function tokenize8(s) {
+  return s.normalize("NFKC").toLowerCase().split(TOKEN_SPLIT8).filter((t) => t.length > 0);
+}
+var docs4 = [];
+var df4 = /* @__PURE__ */ new Map();
+var avgLen4 = 0;
+function indexHrPages(pages) {
+  docs4 = pages.map((row) => {
+    const titleTokens = tokenize8(row.title);
+    const bodyTokens = tokenize8(row.body_markdown);
+    return { row, titleTokens, bodyTokens, dl: titleTokens.length + bodyTokens.length };
+  });
+  df4 = /* @__PURE__ */ new Map();
+  let total = 0;
+  for (const d of docs4) {
+    total += d.dl;
+    const seen = /* @__PURE__ */ new Set();
+    for (const t of [...d.titleTokens, ...d.bodyTokens]) {
+      if (seen.has(t)) continue;
+      seen.add(t);
+      df4.set(t, (df4.get(t) ?? 0) + 1);
+    }
+  }
+  avgLen4 = docs4.length > 0 ? total / docs4.length : 0;
+}
+function idf7(token) {
+  const n = docs4.length;
+  const dfi = df4.get(token) ?? 0;
+  if (dfi === 0 || n === 0) return 0;
+  return Math.log(1 + (n - dfi + 0.5) / (dfi + 0.5));
+}
+function bm25Term6(tf, dl, idfV) {
+  if (tf <= 0) return 0;
+  const denom = tf + BM25_K17 * (1 - BM25_B7 + BM25_B7 * dl / (avgLen4 || 1));
+  return idfV * (tf * (BM25_K17 + 1) / denom);
+}
+function countOf4(token, arr) {
+  let c = 0;
+  for (const t of arr) if (t === token) c++;
+  return c;
+}
+function bm25SearchHrPages(query, k, scope) {
+  const qTokens = tokenize8(query);
+  if (qTokens.length === 0) return [];
+  const corpus = scope === "all" ? docs4 : docs4.filter((d) => d.row.scope === scope);
+  const out = [];
+  for (const d of corpus) {
+    let s = 0;
+    for (const q of qTokens) {
+      const idfQ = idf7(q);
+      if (idfQ === 0) continue;
+      s += FIELD_WEIGHTS7.title * bm25Term6(countOf4(q, d.titleTokens), d.dl, idfQ);
+      s += FIELD_WEIGHTS7.body * bm25Term6(countOf4(q, d.bodyTokens), d.dl, idfQ);
+    }
+    if (s > 0) out.push({ row: d.row, score: s });
+  }
+  out.sort((a, b) => b.score - a.score);
+  return out.slice(0, Math.max(1, Math.min(k, out.length)));
+}
+function filterHrForms(forms, req) {
+  let filtered = forms;
+  if (req.category && req.category !== "all") {
+    filtered = filtered.filter((f) => f.category === req.category);
+  }
+  if (req.query && req.query.trim().length > 0) {
+    const q = req.query.trim().toLowerCase();
+    filtered = filtered.filter((f) => f.name.toLowerCase().includes(q));
+  }
+  const limit = Math.max(1, Math.min(req.limit ?? 10, 50));
+  return {
+    matches: filtered.slice(0, limit),
+    total: forms.length,
+    filtered_total: filtered.length
+  };
+}
+function trigrams2(s) {
+  const padded = ` ${s.toLowerCase()} `;
+  const out = /* @__PURE__ */ new Set();
+  for (let i = 0; i <= padded.length - 3; i++) out.add(padded.slice(i, i + 3));
+  return out;
+}
+function trigramScore2(a, b) {
+  const A = trigrams2(a);
+  const B = trigrams2(b);
+  if (A.size === 0 || B.size === 0) return 0;
+  let inter = 0;
+  for (const t of A) if (B.has(t)) inter++;
+  const union2 = A.size + B.size - inter;
+  return union2 === 0 ? 0 : inter / union2;
+}
+function resolveHrContact(contacts, query) {
+  const q = query.trim().toLowerCase();
+  if (q.length === 0) return { matches: contacts.slice(0, 20), did_you_mean: [] };
+  const direct = [];
+  for (const c of contacts) {
+    if (c.role_keywords.some((k) => k.toLowerCase() === q || k.toLowerCase().includes(q))) {
+      direct.push(c);
+      continue;
+    }
+    if (c.name.toLowerCase().includes(q)) {
+      direct.push(c);
+      continue;
+    }
+  }
+  if (direct.length > 0) return { matches: direct, did_you_mean: [] };
+  const scored = contacts.map((c) => ({ name: c.name, score: trigramScore2(q, c.name) }));
+  scored.sort((a, b) => b.score - a.score);
+  return {
+    matches: [],
+    did_you_mean: scored.filter((s) => s.score > 0.2).slice(0, 3).map((s) => s.name)
+  };
+}
+
+// src/hr/corpus.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+var CORPUS6 = null;
+function setHrCorpus(c) {
+  CORPUS6 = c;
+  indexHrPages(c.pages);
+}
+function getHrCorpus() {
+  return CORPUS6;
+}
+function getHrPages() {
+  return CORPUS6?.pages ?? [];
+}
+function getHrForms() {
+  return CORPUS6?.forms ?? [];
+}
+function getHrContacts() {
+  return CORPUS6?.contacts ?? [];
+}
+function getHrBenefitStructured() {
+  return CORPUS6?.benefit_structured ?? null;
 }
 
 // src/citation/router.ts
@@ -311105,6 +311258,38 @@ var CALENDAR_TERMS = /* @__PURE__ */ new Set([
   "first day of class",
   "last day of class"
 ]);
+var HR_TERMS = /* @__PURE__ */ new Set([
+  // Benefits + leave
+  "fmla",
+  "sick leave",
+  "annual leave",
+  "vacation accrual",
+  "leave accrual",
+  "open enrollment",
+  "benefits coordinator",
+  "benefits enrollment",
+  "employee perks",
+  "tuition assistance",
+  "employee assistance",
+  "eap",
+  // Retirement
+  "retirement",
+  "pers",
+  "orp",
+  "tiaa-cref",
+  "403(b)",
+  "403b",
+  // Payroll-process forms (W-4 / W-2 / 1095-C / I-9 / direct deposit)
+  "w-4",
+  "w-2",
+  "1095-c",
+  "i-9",
+  "direct deposit",
+  // Compensation / position lifecycle
+  "position refill",
+  "performance appraisal",
+  "annual review"
+]);
 function lowerWords(s) {
   return new Set(
     s.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1)
@@ -311125,6 +311310,7 @@ function routeClaim(claim, hints) {
   if (POLICY_OP_RE.test(claim)) return "policies";
   if (COURSE_CODE_RE2.test(claim)) return "courses";
   if (anyTermMatch(claim, EMERGENCY_TERMS)) return "emergency";
+  if (anyTermMatch(claim, HR_TERMS)) return "hr";
   if (anyTermMatch(claim, ONLINE_TERMS)) return "online";
   if (DOLLAR_RE.test(claim) && anyTermMatch(claim, TUITION_TERMS)) return "tuition";
   if (MONTH_DAY_RE.test(claim) || anyTermMatch(claim, CALENDAR_TERMS)) return "calendar";
@@ -311296,6 +311482,24 @@ async function searchDiningDomain(claim) {
     reason: `dining-location name match (${loc.slug})`
   };
 }
+async function searchHrDomain(claim) {
+  const c = getHrCorpus();
+  if (!c) return none(claim, "hr", "hr corpus not loaded");
+  const hits = bm25SearchHrPages(claim, 1, "all");
+  if (hits.length === 0) return none(claim, "hr", "no BM25 hit in HR pages");
+  const top = hits[0];
+  const conf = top.score > 5 ? "high" : top.score > 2 ? "medium" : "low";
+  return {
+    claim,
+    domain: "hr",
+    source_url: top.row.url,
+    source_title: top.row.title,
+    last_updated: c.builtAt ?? null,
+    snippet: snippet(top.row.body_markdown),
+    confidence: conf,
+    reason: `BM25 match in HR pages (score=${top.score.toFixed(2)}, scope=${top.row.scope})`
+  };
+}
 async function searchInDomain(claim, domain) {
   switch (domain) {
     case "online":
@@ -311312,17 +311516,19 @@ async function searchInDomain(claim, domain) {
       return searchTuitionDomain(claim);
     case "dining":
       return searchDiningDomain(claim);
+    case "hr":
+      return searchHrDomain(claim);
   }
 }
 
 // src/tools/citation_card.ts
 var Input20 = external_exports.object({
   text: external_exports.string().min(1).max(MAX_INPUT_CHARS),
-  domain_hints: external_exports.array(external_exports.enum(["policies", "calendar", "courses", "emergency", "tuition", "online", "dining"])).optional()
+  domain_hints: external_exports.array(external_exports.enum(["policies", "calendar", "courses", "emergency", "tuition", "online", "dining", "hr"])).optional()
 }).strict();
 var citation_card = {
   name: "citation_card",
-  description: "Trust-surface meta-tool. Given an answer `text`, splits it into sentence-level claims and returns one citation card per claim \u2014 {claim, domain, source_url, source_title, last_updated, snippet, confidence}. When the model produces an answer about MSU, call this tool with the answer text to attach receipts. Each card cites the canonical MSU page the claim came from, the last-updated timestamp from the corpus snapshot, and a confidence level. `domain_hints` (optional) is an ordered list of domain preferences ('policies', 'calendar', 'courses', 'emergency', 'tuition', 'online', 'dining') applied to all claims, taking priority over the keyword router. Cards with confidence='none' mean we could not trace the claim to an MSU source \u2014 present those claims as unverified to the user. NEVER fabricate a citation for a 'none' card. Caps: input up to 8000 chars, up to 40 claims processed per call (the rest is truncated and flagged via claims_truncated).",
+  description: "Trust-surface meta-tool. Given an answer `text`, splits it into sentence-level claims and returns one citation card per claim \u2014 {claim, domain, source_url, source_title, last_updated, snippet, confidence}. When the model produces an answer about MSU, call this tool with the answer text to attach receipts. Each card cites the canonical MSU page the claim came from, the last-updated timestamp from the corpus snapshot, and a confidence level. `domain_hints` (optional) is an ordered list of domain preferences ('policies', 'calendar', 'courses', 'emergency', 'tuition', 'online', 'dining', 'hr') applied to all claims, taking priority over the keyword router. Cards with confidence='none' mean we could not trace the claim to an MSU source \u2014 present those claims as unverified to the user. NEVER fabricate a citation for a 'none' card. Caps: input up to 8000 chars, up to 40 claims processed per call (the rest is truncated and flagged via claims_truncated).",
   inputSchema: zodToJsonSchema(Input20, { target: "openApi3" }),
   zodSchema: Input20,
   async handler(rawInput) {
@@ -311339,6 +311545,7 @@ var citation_card = {
       tuition: 0,
       online: 0,
       dining: 0,
+      hr: 0,
       none: 0
     };
     for (const claim of rawClaims) {
@@ -311384,11 +311591,11 @@ init_define_EMERGENCY_CORPUS();
 init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
-var TOKEN_SPLIT8 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
-function tokenize8(s) {
-  return s.normalize("NFKC").toLowerCase().split(TOKEN_SPLIT8).filter((t) => t.length > 0);
+var TOKEN_SPLIT9 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
+function tokenize9(s) {
+  return s.normalize("NFKC").toLowerCase().split(TOKEN_SPLIT9).filter((t) => t.length > 0);
 }
-function countOf4(token, arr) {
+function countOf5(token, arr) {
   let c = 0;
   for (const t of arr) if (t === token) c++;
   return c;
@@ -311418,15 +311625,15 @@ function compactQueryScore(q, arr) {
   return 0;
 }
 function fuzzyResolveLocation(locations, query) {
-  const qTokens = tokenize8(query);
+  const qTokens = tokenize9(query);
   if (qTokens.length === 0) return { matched: null, did_you_mean: [] };
   const scored = locations.map((l) => {
-    const slugT = tokenize8(l.slug);
-    const nameT = tokenize8(l.name);
+    const slugT = tokenize9(l.slug);
+    const nameT = tokenize9(l.name);
     let score = 0;
     for (const q of qTokens) {
-      score += 4 * countOf4(q, slugT);
-      score += 3 * countOf4(q, nameT);
+      score += 4 * countOf5(q, slugT);
+      score += 3 * countOf5(q, nameT);
     }
     if (score === 0 && qTokens.length === 1) {
       score += 2 * compactQueryScore(qTokens[0], slugT);
@@ -311602,160 +311809,6 @@ var get_msu_dining_hours = {
   }
 };
 
-// src/hr/corpus.ts
-init_define_COURSE_CORPUS();
-init_define_DINING_CORPUS();
-init_define_EMERGENCY_CORPUS();
-init_define_HR_CORPUS();
-init_define_ONLINE_CORPUS();
-init_define_TUITION_CORPUS();
-
-// src/hr/search.ts
-init_define_COURSE_CORPUS();
-init_define_DINING_CORPUS();
-init_define_EMERGENCY_CORPUS();
-init_define_HR_CORPUS();
-init_define_ONLINE_CORPUS();
-init_define_TUITION_CORPUS();
-var TOKEN_SPLIT9 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
-var BM25_K17 = 1.2;
-var BM25_B7 = 0.75;
-var FIELD_WEIGHTS7 = { title: 3, body: 1 };
-function tokenize9(s) {
-  return s.normalize("NFKC").toLowerCase().split(TOKEN_SPLIT9).filter((t) => t.length > 0);
-}
-var docs4 = [];
-var df4 = /* @__PURE__ */ new Map();
-var avgLen4 = 0;
-function indexHrPages(pages) {
-  docs4 = pages.map((row) => {
-    const titleTokens = tokenize9(row.title);
-    const bodyTokens = tokenize9(row.body_markdown);
-    return { row, titleTokens, bodyTokens, dl: titleTokens.length + bodyTokens.length };
-  });
-  df4 = /* @__PURE__ */ new Map();
-  let total = 0;
-  for (const d of docs4) {
-    total += d.dl;
-    const seen = /* @__PURE__ */ new Set();
-    for (const t of [...d.titleTokens, ...d.bodyTokens]) {
-      if (seen.has(t)) continue;
-      seen.add(t);
-      df4.set(t, (df4.get(t) ?? 0) + 1);
-    }
-  }
-  avgLen4 = docs4.length > 0 ? total / docs4.length : 0;
-}
-function idf7(token) {
-  const n = docs4.length;
-  const dfi = df4.get(token) ?? 0;
-  if (dfi === 0 || n === 0) return 0;
-  return Math.log(1 + (n - dfi + 0.5) / (dfi + 0.5));
-}
-function bm25Term6(tf, dl, idfV) {
-  if (tf <= 0) return 0;
-  const denom = tf + BM25_K17 * (1 - BM25_B7 + BM25_B7 * dl / (avgLen4 || 1));
-  return idfV * (tf * (BM25_K17 + 1) / denom);
-}
-function countOf5(token, arr) {
-  let c = 0;
-  for (const t of arr) if (t === token) c++;
-  return c;
-}
-function bm25SearchHrPages(query, k, scope) {
-  const qTokens = tokenize9(query);
-  if (qTokens.length === 0) return [];
-  const corpus = scope === "all" ? docs4 : docs4.filter((d) => d.row.scope === scope);
-  const out = [];
-  for (const d of corpus) {
-    let s = 0;
-    for (const q of qTokens) {
-      const idfQ = idf7(q);
-      if (idfQ === 0) continue;
-      s += FIELD_WEIGHTS7.title * bm25Term6(countOf5(q, d.titleTokens), d.dl, idfQ);
-      s += FIELD_WEIGHTS7.body * bm25Term6(countOf5(q, d.bodyTokens), d.dl, idfQ);
-    }
-    if (s > 0) out.push({ row: d.row, score: s });
-  }
-  out.sort((a, b) => b.score - a.score);
-  return out.slice(0, Math.max(1, Math.min(k, out.length)));
-}
-function filterHrForms(forms, req) {
-  let filtered = forms;
-  if (req.category && req.category !== "all") {
-    filtered = filtered.filter((f) => f.category === req.category);
-  }
-  if (req.query && req.query.trim().length > 0) {
-    const q = req.query.trim().toLowerCase();
-    filtered = filtered.filter((f) => f.name.toLowerCase().includes(q));
-  }
-  const limit = Math.max(1, Math.min(req.limit ?? 10, 50));
-  return {
-    matches: filtered.slice(0, limit),
-    total: forms.length,
-    filtered_total: filtered.length
-  };
-}
-function trigrams2(s) {
-  const padded = ` ${s.toLowerCase()} `;
-  const out = /* @__PURE__ */ new Set();
-  for (let i = 0; i <= padded.length - 3; i++) out.add(padded.slice(i, i + 3));
-  return out;
-}
-function trigramScore2(a, b) {
-  const A = trigrams2(a);
-  const B = trigrams2(b);
-  if (A.size === 0 || B.size === 0) return 0;
-  let inter = 0;
-  for (const t of A) if (B.has(t)) inter++;
-  const union2 = A.size + B.size - inter;
-  return union2 === 0 ? 0 : inter / union2;
-}
-function resolveHrContact(contacts, query) {
-  const q = query.trim().toLowerCase();
-  if (q.length === 0) return { matches: contacts.slice(0, 20), did_you_mean: [] };
-  const direct = [];
-  for (const c of contacts) {
-    if (c.role_keywords.some((k) => k.toLowerCase() === q || k.toLowerCase().includes(q))) {
-      direct.push(c);
-      continue;
-    }
-    if (c.name.toLowerCase().includes(q)) {
-      direct.push(c);
-      continue;
-    }
-  }
-  if (direct.length > 0) return { matches: direct, did_you_mean: [] };
-  const scored = contacts.map((c) => ({ name: c.name, score: trigramScore2(q, c.name) }));
-  scored.sort((a, b) => b.score - a.score);
-  return {
-    matches: [],
-    did_you_mean: scored.filter((s) => s.score > 0.2).slice(0, 3).map((s) => s.name)
-  };
-}
-
-// src/hr/corpus.ts
-var CORPUS6 = null;
-function setHrCorpus(c) {
-  CORPUS6 = c;
-  indexHrPages(c.pages);
-}
-function getHrCorpus() {
-  return CORPUS6;
-}
-function getHrPages() {
-  return CORPUS6?.pages ?? [];
-}
-function getHrForms() {
-  return CORPUS6?.forms ?? [];
-}
-function getHrContacts() {
-  return CORPUS6?.contacts ?? [];
-}
-function getHrBenefitStructured() {
-  return CORPUS6?.benefit_structured ?? null;
-}
-
 // src/tools/find_msu_hr_info.ts
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
@@ -311907,9 +311960,25 @@ function findPage(category) {
   const slug = SLUG_BY_CATEGORY[category];
   return getHrPages().find((p) => p.slug === slug) ?? null;
 }
+var RELATED_FORM_KEYWORDS = {
+  new_employee_forms: ["new hire", "i-9", "onboarding", "w-4", "direct deposit"],
+  insurance: ["insurance", "health", "dental", "vision", "1095"],
+  employee_perks: ["perk", "discount", "wellness", "recreation"],
+  work_life_balance: ["balance", "flex", "telework", "remote"],
+  leave: ["leave", "fmla", "lwop", "absence", "bereavement"],
+  employee_assistance_program: ["assistance", "eap", "counseling"],
+  tax_forms: ["w-4", "w-2", "1095", "tax"],
+  dual_career_program: ["dual career", "spouse", "partner"],
+  employee_holidays: ["holiday"],
+  retirement: ["retirement", "pers", "orp", "403", "tiaa"]
+};
 function relatedForms(category) {
-  const kw = category.split("_")[0];
-  return getHrForms().filter((f) => f.name.toLowerCase().includes(kw)).slice(0, 5);
+  const keywords = RELATED_FORM_KEYWORDS[category] ?? [];
+  if (keywords.length === 0) return [];
+  return getHrForms().filter((f) => {
+    const name = f.name.toLowerCase();
+    return keywords.some((kw) => name.includes(kw));
+  }).slice(0, 5);
 }
 function relatedContacts(category) {
   const target = category === "leave" ? "leave_administrator" : category === "retirement" ? "retirement" : category === "employee_assistance_program" ? "eap" : "benefits_coordinator";

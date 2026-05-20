@@ -14,7 +14,7 @@ const Input = z
   .object({
     text: z.string().min(1).max(MAX_INPUT_CHARS),
     domain_hints: z
-      .array(z.enum(["policies", "calendar", "courses", "emergency", "tuition", "online", "dining"]))
+      .array(z.enum(["policies", "calendar", "courses", "emergency", "tuition", "online", "dining", "hr"]))
       .optional(),
   })
   .strict();
@@ -24,7 +24,7 @@ export const citation_card = {
   description:
     "Trust-surface meta-tool. Given an answer `text`, splits it into sentence-level claims and returns one citation card per claim — {claim, domain, source_url, source_title, last_updated, snippet, confidence}. " +
     "When the model produces an answer about MSU, call this tool with the answer text to attach receipts. Each card cites the canonical MSU page the claim came from, the last-updated timestamp from the corpus snapshot, and a confidence level. " +
-    "`domain_hints` (optional) is an ordered list of domain preferences ('policies', 'calendar', 'courses', 'emergency', 'tuition', 'online', 'dining') applied to all claims, taking priority over the keyword router. " +
+    "`domain_hints` (optional) is an ordered list of domain preferences ('policies', 'calendar', 'courses', 'emergency', 'tuition', 'online', 'dining', 'hr') applied to all claims, taking priority over the keyword router. " +
     "Cards with confidence='none' mean we could not trace the claim to an MSU source — present those claims as unverified to the user. NEVER fabricate a citation for a 'none' card. " +
     "Caps: input up to 8000 chars, up to 40 claims processed per call (the rest is truncated and flagged via claims_truncated).",
   inputSchema: zodToJsonSchema(Input, { target: "openApi3" }),
@@ -37,7 +37,7 @@ export const citation_card = {
     const cards: CitationCard[] = [];
     const counts: Record<CitationDomain | "none", number> = {
       policies: 0, calendar: 0, courses: 0, emergency: 0,
-      tuition: 0, online: 0, dining: 0, none: 0,
+      tuition: 0, online: 0, dining: 0, hr: 0, none: 0,
     };
     for (const claim of rawClaims) {
       const domain = routeClaim(claim, input.domain_hints);

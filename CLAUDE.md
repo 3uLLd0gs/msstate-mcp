@@ -149,6 +149,13 @@ Ceilings are ~10-15% above current measured baseline (31/12/169). Treat these as
 - `pdf-parse` is **pinned** (no caret) — internal layout drifts between minor versions and we use the inner-module import (`pdf-parse/lib/pdf-parse.js`). Used for both policy PDFs and grad-school calendar PDFs. **Important**: pdf-parse uses `console.log` for warnings, which corrupts stdout when running inside the build's calendar-scrape subprocess. `scripts/_scrape-calendars.ts` patches `console.log → stderr` before any imports run; do NOT regress that or the JSON pipe to `build-worker-corpus.mjs` will break.
 - All runtime logging goes to **stderr only**. `stdout` is reserved for MCP JSON-RPC framing. One stray `console.log` corrupts the protocol. Use `src/log.ts`.
 - Drupal taxonomy IDs are **never** hardcoded — parse them at runtime from the dropdown options.
+- **When adding a new content domain** (a new `*.msstate.edu` source with its own module under `msstate-policies/src/<module>/`), the implementation plan MUST include cross-cutting updates to `citation_card`:
+  - Add the new domain to `CitationDomain` union + `ALL_DOMAINS` array in `src/citation/types.ts`.
+  - Add a keyword set + route step in `src/citation/router.ts` `routeClaim`, a per-domain `search<Domain>Domain` helper, and a `case` in `searchInDomain`.
+  - Add the domain to the zod `domain_hints` enum + the `by_domain_counts` initial object in `src/tools/citation_card.ts`.
+  - Mirror all of the above in `worker/src/index.ts` (citation router section + `citation_card` dispatch case + tool descriptor's inputSchema enum).
+  - Add ≥ 1 routing test to `tests/citation/router.test.ts` and ≥ 1 eval case to `eval/citation.jsonl`.
+  Why: citation_card is a meta-tool whose value collapses for any content domain it doesn't know about (every claim from that domain returns `confidence: "none"` with null URL). The HR module shipped in v1.2.6 hit this exact bug — citation_card silently failed for HR claims until a follow-up patch added the routing.
 
 ## Security notes (round-2 closure 2026-05-08 + v0.5.0 SYN checks 2026-05-12)
 

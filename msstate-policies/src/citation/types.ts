@@ -13,10 +13,11 @@ export type CitationDomain =
   | "emergency"
   | "tuition"
   | "online"
-  | "dining";
+  | "dining"
+  | "hr";
 
 export const ALL_DOMAINS: readonly CitationDomain[] = Object.freeze([
-  "policies", "calendar", "courses", "emergency", "tuition", "online", "dining",
+  "policies", "calendar", "courses", "emergency", "tuition", "online", "dining", "hr",
 ]);
 
 /**

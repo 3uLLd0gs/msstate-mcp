@@ -1875,15 +1875,18 @@ function resolveHrContactWorker(query: string): { matches: HrContactWorker[]; di
 }
 
 const HR_BENEFIT_SLUG_BY_CATEGORY_W: Record<string, string> = {
-  new_employee_forms: "benefits/new-employee-forms",
+  // KEEP IN SYNC with SLUG_BY_CATEGORY in src/tools/get_msu_hr_benefit.ts.
+  // Five slugs were updated in the v1.2.6 follow-up (commit 4512f33) after
+  // MSU reorganized hrm.msstate.edu and the old paths started returning 404.
+  new_employee_forms: "benefits/new-employee",             // was benefits/new-employee-forms (404)
   insurance: "benefits/insurance",
-  employee_perks: "benefits/employee-perks",
+  employee_perks: "benefits/perks",                        // was benefits/employee-perks (404)
   work_life_balance: "benefits/work-life-balance",
   leave: "benefits/leave",
-  employee_assistance_program: "benefits/employee-assistance-program",
-  tax_forms: "benefits/tax-forms",
+  employee_assistance_program: "benefits/eap",             // was benefits/employee-assistance-program (404)
+  tax_forms: "benefits/form-information",                  // was benefits/tax-forms (404; covers 1095-C/W-2)
   dual_career_program: "benefits/dual-career-program",
-  employee_holidays: "benefits/holidays",
+  employee_holidays: "benefits/employee-holidays",         // /benefits/holidays redirects here
   retirement: "retirement",
 };
 
@@ -1901,10 +1904,11 @@ type CitationDomain =
   | "emergency"
   | "tuition"
   | "online"
-  | "dining";
+  | "dining"
+  | "hr";
 
 const CITATION_ALL_DOMAINS: readonly CitationDomain[] = [
-  "policies", "calendar", "courses", "emergency", "tuition", "online", "dining",
+  "policies", "calendar", "courses", "emergency", "tuition", "online", "dining", "hr",
 ];
 
 interface CitationCard {
@@ -1963,6 +1967,19 @@ const CIT_CALENDAR_TERMS = new Set([
   "holiday", "first day of class", "last day of class",
 ]);
 
+const CIT_HR_TERMS = new Set([
+  // Benefits + leave
+  "fmla", "sick leave", "annual leave", "vacation accrual", "leave accrual",
+  "open enrollment", "benefits coordinator", "benefits enrollment", "employee perks",
+  "tuition assistance", "employee assistance", "eap",
+  // Retirement
+  "retirement", "pers", "orp", "tiaa-cref", "403(b)", "403b",
+  // Payroll-process forms
+  "w-4", "w-2", "1095-c", "i-9", "direct deposit",
+  // Compensation / position lifecycle
+  "position refill", "performance appraisal", "annual review",
+]);
+
 function citLowerWords(s: string): Set<string> {
   return new Set(
     s.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1),
@@ -1987,6 +2004,8 @@ function citRouteClaim(claim: string, hints: readonly string[] | undefined): Cit
   if (CIT_POLICY_OP_RE.test(claim)) return "policies";
   if (CIT_COURSE_CODE_RE.test(claim)) return "courses";
   if (citAnyTermMatch(claim, CIT_EMERGENCY_TERMS)) return "emergency";
+  // HR runs before online + tuition + calendar — keep stdio + worker in sync.
+  if (citAnyTermMatch(claim, CIT_HR_TERMS)) return "hr";
   if (citAnyTermMatch(claim, CIT_ONLINE_TERMS)) return "online";
   if (CIT_DOLLAR_RE.test(claim) && citAnyTermMatch(claim, CIT_TUITION_TERMS)) return "tuition";
   if (CIT_MONTH_DAY_RE.test(claim) || citAnyTermMatch(claim, CIT_CALENDAR_TERMS)) return "calendar";
@@ -2124,6 +2143,20 @@ function citSearchDining(claim: string): CitationCard {
   };
 }
 
+function citSearchHr(claim: string): CitationCard {
+  if (!HR) return citNone(claim, "hr", "hr corpus not loaded");
+  const hits = bm25SearchHrPagesWorker(claim, 1, "all");
+  if (hits.length === 0) return citNone(claim, "hr", "no BM25 hit in HR pages");
+  const top = hits[0];
+  const conf = top.score > 5 ? "high" : top.score > 2 ? "medium" : "low";
+  return {
+    claim, domain: "hr",
+    source_url: top.row.url, source_title: top.row.title,
+    last_updated: HR.builtAt ?? null, snippet: citSnippet(top.row.body_markdown),
+    confidence: conf, reason: `BM25 match in HR pages (score=${top.score.toFixed(2)}, scope=${top.row.scope})`,
+  };
+}
+
 function citSearchInDomain(claim: string, domain: CitationDomain): CitationCard {
   switch (domain) {
     case "online":    return citSearchOnline(claim);
@@ -2133,6 +2166,7 @@ function citSearchInDomain(claim: string, domain: CitationDomain): CitationCard 
     case "emergency": return citSearchEmergency(claim);
     case "tuition":   return citSearchTuition(claim);
     case "dining":    return citSearchDining(claim);
+    case "hr":        return citSearchHr(claim);
   }
 }
 
@@ -2545,7 +2579,7 @@ const TOOLS = [
           description: "Optional ordered list of domain preferences applied before the router.",
           items: {
             type: "string",
-            enum: ["policies", "calendar", "courses", "emergency", "tuition", "online", "dining"],
+            enum: ["policies", "calendar", "courses", "emergency", "tuition", "online", "dining", "hr"],
           },
         },
       },
@@ -3412,7 +3446,7 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Mc
       const cards: CitationCard[] = [];
       const counts: Record<string, number> = {
         policies: 0, calendar: 0, courses: 0, emergency: 0,
-        tuition: 0, online: 0, dining: 0, none: 0,
+        tuition: 0, online: 0, dining: 0, hr: 0, none: 0,
       };
       for (const claim of rawClaims) {
         const domain = citRouteClaim(claim, hints);
