@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// msstate-policies-mcp 1.2.5 a2f6776 built 2026-05-20T02:25:24.374Z
+// msstate-policies-mcp 1.2.5 217eedc built 2026-05-20T15:47:00.107Z
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -190,6 +190,14 @@ To report an on-campus emergency, dial 911 or (662) 325-2121
 - Oktibbeha County Sheriff\u2019s Office & County Jail (662) 323-2421
 
 - Starkville Fire Department (662) 323-1277`, aliases: ["ice storm", "snow", "winter"], retrieved_at: "2026-05-18T14:35:17.319Z" }], refuge_areas: [{ building: "Colvard Student Union", area: "Room 123 (The Dawg House), located on the first floor. Enter from the YMCA/Union Plaza.", note: "Building has designated a staff member to be onsite when the refuge area is open.", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { building: "Mitchell Memorial Library", area: "Rooms 1050, 1054, 1056, and 1252, located on the first floor. Enter from the Hardy Rd. entrance.", note: "Building has designated a staff member to be onsite when the refuge area is open.", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { building: "Wise Center", area: "A1200 and A1306, located on the first floor. Enter via the Main/Hospital entrance.", note: "Building has designated a staff member to be onsite when the refuge area is open.", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { building: "Lee Hall", area: "Areas 0010, 0011, and 0014 of the Basement hallway.", note: null, source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { building: "Allen Hall", area: "Rooms A11, A12, A13, A14, A25, A34, and A37, located on the first floor.", note: null, source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { building: "McCool Hall", area: "Rooms 103, 107,109, 111, 113, and 117, located on the first floor.", note: null, source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }], contacts: [{ label: "EMERGENCY", phone: "911", category: "emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Mississippi State University Police", phone: "(662) 325-2121", category: "campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Dean of Students & Office of Parent Services", phone: "(662) 325-3611", category: "campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Student Counseling Services", phone: "(662) 325-2091", category: "campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Student Health Center", phone: "(662) 325-2431", category: "campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Facilities Management", phone: "(662) 325-2005", category: "campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Guest & Holiday Campus Housing", phone: "(662) 418-2992", category: "campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Computer or Phone System Problems", phone: "(662) 325-0631", category: "campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "OCH Regional Medical Center", phone: "(662) 324-4320", category: "off_campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Starkville Police Department", phone: "(662) 323-4134", category: "off_campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Oktibbeha County Sheriff\u2019s Office & County Jail", phone: "(662) 323-2421", category: "off_campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }, { label: "Starkville Fire Department", phone: "(662) 323-1277", category: "off_campus_non_emergency", source_url: "https://www.emergency.msstate.edu/refuge", retrieved_at: "2026-05-18T14:35:17.319Z" }] };
+  }
+});
+
+// <define:__HR_CORPUS__>
+var define_HR_CORPUS_default;
+var init_define_HR_CORPUS = __esm({
+  "<define:__HR_CORPUS__>"() {
+    define_HR_CORPUS_default = { builtAt: "2026-05-20T15:46:00.805Z", source: "https://www.hrm.msstate.edu", pages: [{ slug: "index", scope: "about", title: "Lead.\n                                                                                                            Discover.\n                                                                                                            Ignite.", url: "https://www.hrm.msstate.edu/", body_markdown: "Background Image Alternative Text: decorative Lead. Discover. Ignite. Welcome To Mississippi State University Representing the highest level of research A national stem-focused, doctoral degree-granting, land-grant institution, Mississippi State University holds the Carnegie Foundation R1-Very High Research Activity designation. Offering more than 23,500 students a wide range of educational experiences for learning, growth and service, MSU shelters a chapter of Phi Beta Kappa, the nation\u2019s oldest and most prestigious honor society. The university values the talents of our distinguished faculty, staff and student scholars and is committed to its comprehensive research university mission, addressing complex local and global issues with innovative ideas and solutions. Background Image Alternative Text: decorative Momentum of Excellence Here, a culture of inclusion is fostered and we\u2019re driven each day to make a difference at the local, state, regional, national and global levels. At Mississippi State, we\u2019re seeking qualified, career-minded individuals like you to continue our momentum of excellence in research, teaching and service. Background Image Alternative Text: Background Image Alternative Text: decorative Ready to Join The MSU Family? Explore what makes MSSTATE exceptional. We are positive you\u2019ll find your place at Mississippi State in an atmosphere that welcomes all, cultivates academic excellence, and celebrates service to local communities and throughout the world. Explore Careers at MSU Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:09.431Z", parse_warnings: [] }, { slug: "benefits", scope: "benefits", title: "Benefits", url: "https://www.hrm.msstate.edu/benefits/", body_markdown: "Background Image Alternative Text: decorative Benefits Mississippi State values every employee. That\u2019s why we work hard to give you and your family a benefits package and perks that will keep you thriving, happy, and healthy. Background Image Alternative Text: decorative Insurance Learn more about the different types of insurance Mississippi State provides to its employees, and find related forms, documents, and other information. Insurance Topics Background Image Alternative Text: decorative Employee Perks Mississippi State University offers a unique array of Employee Perks for faculty and staff. Perks of Working at MSU Background Image Alternative Text: decorative Work/Life Balance Mississippi State University is dedicated to providing resources that support the effective management of work and personal life for all our employees. Explore Work/Life Balance Background Image Alternative Text: decorative Leave MSU leave is based on state law and Board policies. The Leave/Leave Without Pay Policy and Procedure documents an employee's rights under the law and the procedures to follow when applying and processing a leave of absence. Leave accrual rates and eligibility information are detailed in the policy. Employee Leave Background Image Alternative Text: decorative Employee Assistance Program The Employee Assistance Program (EAP) provides confidential assistance to employees and their household members covering a wide range of family, marital, work-life challenges, and mental health issues. Employee Assistance Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:12.332Z", parse_warnings: [] }, { slug: "benefits/insurance", scope: "benefits", title: "Insurance", url: "https://www.hrm.msstate.edu/benefits/insurance/", body_markdown: "Insurance Learn more about the different types of insurance Mississippi State provides to its employees, and find related forms, documents, and other information. Please be sure to visit: Mandatory Forms Enrollment Deadlines Glossary New Employee Forms Insurance (current) Mandatory Forms Benefit Enrollment Deadlines State Health Insurance Life Insurance Dental Insurance Vision Insurance Disability Insurance Long Term Care Insurance Aflac Insurance Premium Pre-Tax and Flexible Spending Plans Health Savings Account Workers' Compensation National Health Insurance Marketplace Employee Perks Work/Life Balance Leave Employee Assistance Program 1095-C and W2 Information Dual Career Program Employee Holidays Release of Employee Benefits Information Submit Your Forms On-Line Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:14.347Z", parse_warnings: [] }, { slug: "benefits/employee-perks", scope: "about", title: "(fetch failed) https://www.hrm.msstate.edu/benefits/employee-perks/", url: "https://www.hrm.msstate.edu/benefits/employee-perks/", body_markdown: "", retrieved_at: "2026-05-20T15:45:06.495Z", parse_warnings: ["page_body_truncated"] }, { slug: "benefits/work-life-balance", scope: "benefits", title: "Work/Life Balance", url: "https://www.hrm.msstate.edu/benefits/work-life-balance/", body_markdown: "Work/Life Balance Mississippi State University is dedicated to providing resources that support the effective management of work and personal life for all our employees. The objective of the resources in this section is to assist our employees with finding success both at work and at home. New Employee Forms Insurance Employee Perks Work/Life Balance (current) Health and Wellness Sports and Leisure Leave Employee Assistance Program 1095-C and W2 Information Dual Career Program Employee Holidays Release of Employee Benefits Information Submit Your Forms On-Line Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:19.502Z", parse_warnings: [] }, { slug: "benefits/leave", scope: "benefits", title: "Leave/Leave Without Pay", url: "https://www.hrm.msstate.edu/benefits/leave/", body_markdown: "Leave/Leave Without Pay MSU leave is based on federal law and state law and Board policies. The Leave/Leave Without Pay Policy and Procedure documents an employee's rights under the law and the procedures to follow when applying and processing a leave of absence. Leave accrual rates and eligibility information are detailed in the policy. MSU's Leave/Leave Without Pay Policy and Procedure covers the following leave types. If an employee is unavailable or unable to submit leave, leave may be submitted by proxy by using the Proxy Application electronic eForm (see Document and Routing Help in eForms for guidance.) It is important to communicate clearly with the employee about the proxy submission and ensure that the required documentation and approvals are in place to avoid any discrepancies or misunderstandings. Personal Leave with Pay An employee's leave must be submitted by using the Application for Leave electronic eForm (see Document and Routing Help in eForms for guidance.) In Notes & Attachments section, add notes and attach files to provide additional, supporting information, as appropriate. Leave must be submitted and approved by the supervisor in the payroll period taken or soon thereafter. In the leave request section of the eForm, provide all appropriate information, begin and end date/time. During the same month, you may add as many entries in this section as necessary. Applicable leave codes: PERS - personal leave PLSI - personal leave taken prior to taking major medical leave Major Medical Leave with Pay An employee's leave must be submitted by using the Application for Leave electronic eForm (see Document and Routing Help in eForms for guidance.) An employee may use intermittent leave after the requirement of the first 8 hours as PLSI (Personal Leave Short Illness) one time, if there is a current medical certification on file in the department and the leave taken falls within the parameters of the medical certification. In Notes & Attachments section, add notes and attach files to provide additional, supporting information, as appropriate. Leave must be submitted and approved by the supervisor in the payroll period taken or soon thereafter. In the leave request section of the eForm, provide all appropriate information, begin and end date/time. During the same month, you may add as many entries in this section as necessary. Applicable leave codes: MMED - major medical leave MMD9 - major medical leave for 9-month employee FMMM - major medical leave used concurrently with FMLA (must be routed to the HRM Leave Group to handle AFTER receiving departmental approvals. Parental Leave Coming soon Donated Leave The following steps must be completed before an employee can use/take donated leave. Employee Donating Leave Employee donating the leave (donor employee) is required to designate the employee who will receive the leave (recipient employee) and the amount of earned personal and major medical tat is to be donated. The donor employee should complete the Application to Donate Leave eForm (see Document and Routing Help in eForms for guidance.) The EForm must be approved by the Department Head and submitted to HRM University Leave Group for handling (see Document and Routing Help in eForms for guidance.) Employee Receiving Leave Prior to receiving donated leave, Part I of the Application to Receive Donated Leave (HRM 208A) must be completed. The employee's physician must complete Part III of the form which provides MSU with the beginning date of the catastrophic injury or illness, a description of the injury or illness, a prognosis for recovery and the anticipated date that the employee will be able to return to work. Form must be submitted to HRM. To use/take donated leave, an employee must: An employee's leave must be submitted by using the Application for Leave electronic eForm (see Document and Routing Help in eForms for guidance.) In Notes & Attachments section, add notes and attach files to provide additional, supporting information, as appropriate. Leave must be submitted and approved by the department head and submitted to HRM University Leave Group for handling. Applicable leave codes: USED - Leave code for using/taking donated leave. Leave for Death in the Immediate Family An employee's leave must be submitted by using the Application for Leave electronic eForm (see Document and Routing Help in eForms for guidance.) In Notes & Attachments section, add notes and attach files to provide additional, supporting information, as appropriate. Applicable leave codes: MMDF - Leave code used for death in the immediate family. Employee must have major medical leave available to use this code. May use up to 3 days (PLSI is not required) and does NOT have to be consecutive. Administrative Leave An absence for administrative leave is not required to be submitted through eForms. Military Leave/Veteran's Re-employment Rights Employees requesting paid military leave: An employee's leave must be submitted by using the Application for Leave electronic eForm (see Document and Routing Help in eForms for guidance.) In Notes & Attachments section, add notes and attach files to provide copy of orders to duty/verification of military service.. Leave must be submitted and approved by the supervisor to be processed. In the leave request section of the eForm, provide the dates of the military leave (not to exceed 15 days per calendar year) or the dates of personal leave. Applicable leave codes: MILT - Leave code used for military leave. Employees requesting unpaid military leave should follow the process under Leave without Pay and attach a copy of the orders to duty/verification of military service. Family and Medical Leave (FMLA) See Family and Medical Leave Act (FMLA) for FAQs. Resources Department of Labor Employee Guide to Taking FMLA FMLA Coding Instructions Forms Leave Without Pay Form (also available through e-forms) General Leave of Absence (Leave without Pay) To request an unpaid leave of absence, an employee must have exhausted all applicable accrued compensatory time, personal leave, and medical leave. Leave without pay should be processed timely and accurately. Leave accruals are received at the end of the month and are only allowed to be used the following month or later. Please note that processing an application for leave eForm alone does not automatically dock an employee's pay. Both steps 1 and 2 below must be followed so that an employee's leave balance and pay are accurate. Step 1: Process eForm for documentation in Banner An employee's leave must be submitted by using the Application for Leave electronic eForm (see Document and Routing Help in eForms for guidance.) In Notes & Attachments section, add notes and attach files to provide additional, supporting information, as appropriate. Leave must be submitted and approved by the department head and submitted to HRM University Leave Group for handling. Applicable leave codes: LWOP - Leave code for leave without pay FWOP - Leave code for leave without pay concurrently with FMLA. Step 2: To Dock an Employee's Pay For Support Staff/Non-Exempt Employee If less than 80 hours, the department will dock the employee\u2019s pay in Banner. An Employment Action Form (EAF) is NOT required. If more than 80 hours, DO NOT dock the employee\u2019s pay and submit completed Employment Action Form (EAF) as an attachment in eForms with the Application for Leave electronic eForm. A Return from Leave Employment Action Form (EAF) is required to be submitted to HRM to end the leave of absence and reinstate the employee to the payroll. For Exempt Employee DO NOT dock the employee\u2019s pay. Complete an Employment Action Form (EAF) and attach to the electronic EForm. A Return from Leave Employment Action Form (EAF) is required to be submitted to HRM to end the leave of absence and reinstate the employee to the payroll. Professional Leave of Absence An employee's leave must be submitted by using the Application for Leave electronic eForm (see Document and Routing Help in eForms for guidance.) In Notes & Attachments section, add notes and attach files to provide additional, supporting information, as appropriate. In the leave request section of the eForm, provide all appropriate information, begin and end date/time. During the same month, you may add as many entries in this section as necessary. Leave must be submitted and approved through the appropriate administrative channels. If leave is approved, the department completes and submits an Employment Action Form (EAF) to remove the employee from Payroll, as well as notifies the employee of the decision. If leave is approved, the employee should contact HRM about the continuation of benefits during the approved leave of absence. Upon return to work, the department must complete an Employment Action Form (EAF) to indicate the employee has returned from leave and to reinstate the employee to the payroll, as well as contact HRM about reinstatement of benefits. Resources Policy: Leave/Leave Without Pay Policy Family and Medical Leave Act (FMLA) Parental Leave Forms Leave Without Pay Form (also available through e-forms) Medical Certification New Employee Forms Insurance Employee Perks Work/Life Balance Leave (current) Family and Medical Leave Act Paid Parental Leave Employee Assistance Program 1095-C and W2 Information Dual Career Program Employee Holidays Release of Employee Benefits Information Submit Your Forms On-Line Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:21.773Z", parse_warnings: [] }, { slug: "benefits/employee-assistance-program", scope: "about", title: "(fetch failed) https://www.hrm.msstate.edu/benefits/employee-assistance-program/", url: "https://www.hrm.msstate.edu/benefits/employee-assistance-program/", body_markdown: "", retrieved_at: "2026-05-20T15:45:06.495Z", parse_warnings: ["page_body_truncated"] }, { slug: "benefits/tax-forms", scope: "about", title: "(fetch failed) https://www.hrm.msstate.edu/benefits/tax-forms/", url: "https://www.hrm.msstate.edu/benefits/tax-forms/", body_markdown: "", retrieved_at: "2026-05-20T15:45:06.495Z", parse_warnings: ["page_body_truncated"] }, { slug: "benefits/dual-career-program", scope: "benefits", title: "Dual Career Program", url: "https://www.hrm.msstate.edu/benefits/dual-career-program/", body_markdown: "Dual Career Program Mississippi State University is committed to the recruitment and retention of highly qualified and productive faculty, administrators, and other professional staff members. With increasing frequency, many candidates recruited by MSU have a spouse/partner who may be seeking employment as well. What is the Dual Career Program? In response to this need, the Department of Human Resources Management has developed the Dual Career Employment Assistance Program to address some of the special employment needs and concerns of dual career hiring. This program is designed to help the recruit\u2019s spouse/partner in networking and locating employment opportunities in the Golden Triangle area. The Dual Career Program is not a placement or an employment agency and cannot guarantee employment. Nor does the program extend preferential treatment to program participants regarding the University\u2019s hiring process. Rather, the program is designed to provide participants with the tools and information resources needed to support their search for suitable employment. Who is eligible for employment assistance? The spouse/partner of faculty, senior academic administrators, and professional staff at the director\u2019s level are eligible to receive services. What are the services provided? Access to University Job postings as well as posting from other employers in the surrounding area Resume review and critique Referral to career development resources Development of job search strategies Networking opportunities with the Partnership (Business After Hours) Information about the community How does the program work? Access to the Dual Career Employment Assistance Program is by referral only. The hiring department, Vice President, Dean, Director, department head and staff contacts Human Resources Management for assistance. Human Resources will contact the spouse/partner. The accompanying spouse/partner is asked to provide resume/vitae. The resume is critiqued, and suggestions are provided based on area business needs. After the resume/vitae are updated, suggestions will be provided regarding job vacancies and/or networking opportunities in the community. As the accompanying spouse/partner continues their job search, support will be provided and tailored to the individuals needs. Additional services may include letter assistance, mock interviews, researching local companies, and other job strategies. The spouse/partner is encouraged to keep in regular contact with Human Resources at 662-325-3713. New Employee Forms Insurance Employee Perks Work/Life Balance Leave Employee Assistance Program 1095-C and W2 Information Dual Career Program Employee Holidays Release of Employee Benefits Information Submit Your Forms On-Line Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:30.530Z", parse_warnings: [] }, { slug: "benefits/holidays", scope: "benefits", title: "Employee Holidays", url: "https://www.hrm.msstate.edu/benefits/holidays/", body_markdown: "Employee Holidays The following days are designated as University holidays for employees who are scheduled to work. University holidays are designated on a calendar year basis, not to exceed 15 days per year, per IHL Board Policy. Calendar Year 2026 Christmas-New Year/Winter Holiday Thursday 1 January 1, 2026 M.L. King, Jr. Day Monday 1 January 19, 2026 Good Friday/Spring Holiday Friday 1 April 3, 2026 Memorial Day Monday 1 May 25, 2026 Independence Day Friday 1 July 3, 2026 Labor Day Monday 1 September 7, 2026 Thanksgiving Day Thursday 1 November 26, 2026 Following Day Friday 1 November 27, 2026 Christmas-New Year/Winter Holiday Beginning Wednesday 7 December 23, 2026, through January 1, 2027 Last Day Worked Tuesday, December 22, 2026 Return to Work Monday, January 4, 2027 Total Calendar 2026 Holidays 15 Calendar Year 2027 Christmas-New Year/Winter Holiday Friday 1 January 1, 2027 M.L. King, Jr. Day Monday 1 January 18, 2027 Good Friday/Spring Holiday Friday 1 March 26, 2027 Memorial Day Monday 1 May 31, 2027 Independence Day Monday 1 July 5, 2027 Labor Day Monday 1 September 6, 2027 Thanksgiving Day Thursday 1 November 25, 2027 Following Day Friday 1 November 26, 2027 Christmas-New Year/Winter Holiday Beginning Thursday 7 December 23, 2027, through December 31, 2027 Last Day Worked Wednesday, December 22, 2027 Return to Work Monday, January 3, 2028 Total Calendar 2027 Holidays 15 Calendar Year 2028 M.L. King, Jr. Day Monday 1 January 17, 2028 Good Friday/Spring Holiday Friday 1 April 14, 2028 Memorial Day Monday 1 May 29, 2028 Independence Day Tuesday 1 July 4, 2028 Labor Day Monday 1 September 4, 2028 Thanksgiving Day Thursday 1 November 23, 2028 Following Day Friday 1 November 24, 2028 Christmas-New Year/Winter Holiday Beginning Wednesday 8 December 20, 2028, through January 1, 2029 Last Day Worked Tuesday, December 19, 2028 Return to Work Tuesday, January 2, 2029 Total Calendar 2028 Holidays 15 New Employee Forms Insurance Employee Perks Work/Life Balance Leave Employee Assistance Program 1095-C and W2 Information Dual Career Program Employee Holidays Release of Employee Benefits Information Submit Your Forms On-Line Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:32.625Z", parse_warnings: [] }, { slug: "benefits/new-employee-forms", scope: "about", title: "(fetch failed) https://www.hrm.msstate.edu/benefits/new-employee-forms/", url: "https://www.hrm.msstate.edu/benefits/new-employee-forms/", body_markdown: "", retrieved_at: "2026-05-20T15:45:06.495Z", parse_warnings: ["page_body_truncated"] }, { slug: "retirement", scope: "retirement", title: "Retirement", url: "https://www.hrm.msstate.edu/retirement/", body_markdown: "Background Image Alternative Text: decorative Retirement All benefits eligible employees are required to participate in a retirement plan, PERS or ORP. Additionally, supplemental retirement plans include the Mississippi Deferred Compensation Plan and Trust 457 for all benefits-eligible employees. Background Image Alternative Text: decorative Plans Any benefits eligible employee may elect to participate in PERS. However, if an employee has made a previous ORP election while employed with another IHL institution through the State of Mississippi and holds an ORP eligible position through Mississippi State University, they are not eligible for participation in PERS. PERS ORP Background Image Alternative Text: decorative Supplemental Options Supplemental retirement plans include the Mississippi Deferred Compensation Plan and Trust 457 for all benefits-eligible employees. In addition, all employees are eligible to enroll in a Tax Deferred Annuity 403(b). Contributions for these plans are made by the employee only and deducted with pre-tax dollars. Mississippi Deferred Compensation Tax Deferred Annuity Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:38.256Z", parse_warnings: [] }, { slug: "onboarding", scope: "onboarding", title: "Employee Onboarding", url: "https://www.hrm.msstate.edu/onboarding/", body_markdown: `Employee Onboarding We are excited you have chosen Mississippi State University, and we look forward to seeing you on your first day. Before then, there are some important onboarding tasks for you to review and complete to ensure you will be ready for your first day of work. New Faculty and Staff Members Before your first day These forms should be completed and provided to the hiring coordinator in the department you were hired. Initiate Form I-9 Process Complete your W-4 Employee's Withholding Allowance Certificate Tax Withholding Estimator Mississippi Employee's Withholding Allowance Certificate *Parking Permit *An employee may request a Parking Permit within 30 days of their hire date, as long as the employment has been officially processed in the University's system (BANNER). Your first day Get your MSU ID Setup Your NetID Password and Two Factor Authentication (you must obtain your 9-digit MSU ID number from your hiring department prior to setting up your NetID password and Two Factor Authentication) How to Access Outlook Email Direct Deposit How to Opt-In to Receive an Electronic W-2 and 1095-C MSU's Wireless Network MSU's Voice Mail Setup myState Update your personal email address and mobile telephone number (supports PERS and benefits-related communications.) 1.) Under Apps & Services, select Banner. 2.) Under Personal Information, select Update your Directory & Address Information. 3.) Update the information in the State Retirement Contact Information section. Required MSU Compliance Training MSU Active Attacker Training \u2013 Providing key information on responding in the event of an active attack on campus MSU Policy Acknowledgement \u2013 Links to key university policies all employees should familiarize themselves with. All MSU employees, regardless of full time, part time, benefits status, etc. Excludes graduate students and student workers. MSU Information Security Training In addition to these courses, some employees also are assigned to complete MSU Clery Act Campus Security Authority Training, which provides information on required reporting of crimes on campus. You will find your assigned courses at the link: https://my.msstate.edu/ Click on the links in your training card under "My Resources." The card will look like this: For technical issues, please contact the MSU ITS Service Help Desk at (662)325-0631 or servicedesk@msstate.edu Understanding Your Benefits and Time Off 2026 MSU Benefits Guide Benefits Enrollment - Within 31 days, you must enroll in mandatory and optional health, insurance benefits, and flexible spending accounts, and within 30 days choose a retirement plan (if applicable). MSU's Personal and Major Medical Leave and Leave of Absence Employee and Dependent Tuition Remission I-9 and E-Verify Information Onboarding Resources Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube`, retrieved_at: "2026-05-20T15:45:40.872Z", parse_warnings: [] }, { slug: "manager-resources", scope: "about", title: "(fetch failed) https://www.hrm.msstate.edu/manager-resources/", url: "https://www.hrm.msstate.edu/manager-resources/", body_markdown: "", retrieved_at: "2026-05-20T15:45:06.495Z", parse_warnings: ["page_body_truncated"] }, { slug: "learn-grow", scope: "learn_grow", title: "Learn & Grow", url: "https://www.hrm.msstate.edu/learn-grow/", body_markdown: "Background Image Alternative Text: decorative Learn & Grow Our Learning and Organizational Development team is committed to the professional development of our employees. Employee training courses are designed to improve your efficiency, effectiveness, and enjoyment on the job. Background Image Alternative Text: decorative Training Trainings & Workshops Request a Training Background Image Alternative Text: decorative Service Recognition Each spring, MSU recognizes and honors employees reaching five-year increments in service with the university. Recognition & Gifts Background Image Alternative Text: decorative Programs & Events Throughout the year, MSU offers several training programs and events for our staff. These programs and events are comprehensive in nature, providing a full-range of development opportunities for a specific set of learners. Programs & Events Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:45.498Z", parse_warnings: [] }, { slug: "about", scope: "about", title: "About Us", url: "https://www.hrm.msstate.edu/about/", body_markdown: "Background Image Alternative Text: decorative About Us Learn more about Human Resources Management, find employees, or contact our department. Background Image Alternative Text: We are here to help Human Resources Management has an expansive staff built to help and train faculty, staff, and administration. Please reach out to us with any questions or problems you might have. Browse Directory Contact Us Find Human Resources Management on Facebook Find Human Resources Management on Instagram Find Human Resources Management on X Twitter Find Human Resources Management on YouTube", retrieved_at: "2026-05-20T15:45:48.071Z", parse_warnings: [] }], forms: [{ name: "1095-C and W-2 Instructions to Print Electronic Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/1095-c-and-w-2-instructions-print-electronic-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "403(b) 1st Amendment", category: "benefits", url: "https://www.hrm.msstate.edu/forms/403b-1st-amendment", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "403(b) 2nd Amendment", category: "benefits", url: "https://www.hrm.msstate.edu/forms/403b-2nd-amendment", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "403(b) 3rd Amendment", category: "benefits", url: "https://www.hrm.msstate.edu/forms/403b-3rd-amendment", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "403(b) 4th Amendment", category: "benefits", url: "https://www.hrm.msstate.edu/forms/403b-4th-amendment", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "403(b) Plan Document", category: "benefits", url: "https://www.hrm.msstate.edu/forms/403b-plan-document", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "403(b) Salary Reduction Agreement 2026", category: "benefits", url: "https://www.hrm.msstate.edu/forms/403b-salary-reduction-agreement-2026", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Academic Affairs Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/academic-affairs-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Access Opportunity & Success Performance Appraisal for Non-Exempt Staff", category: "employment", url: "https://www.hrm.msstate.edu/forms/access-opportunity-success-performance-appraisal-non-exempt-staff", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Access Opportunity & Success Performance Appraisal for Professional Staff", category: "employment", url: "https://www.hrm.msstate.edu/forms/access-opportunity-success-performance-appraisal-professional-staff", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Access Opportunity & Success Professional Development Plan", category: "employment", url: "https://www.hrm.msstate.edu/forms/access-opportunity-success-professional-development-plan", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Accidental Death and Dismemberment Enrollment Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/accidental-death-and-dismemberment-enrollment-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Actual Wage Memorandum", category: "employment", url: "https://www.hrm.msstate.edu/forms/actual-wage-memorandum", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "ADA Medical Inquiry Form", category: "employment", url: "https://www.hrm.msstate.edu/forms/ada-medical-inquiry-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "AFLAC Accident Advantage Enrollment Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/aflac-accident-advantage-enrollment-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "AFLAC Accident Advantage Rates", category: "benefits", url: "https://www.hrm.msstate.edu/forms/aflac-accident-advantage-rates", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Aflac Cancer Indemnity Insurance Application", category: "benefits", url: "https://www.hrm.msstate.edu/forms/aflac-cancer-indemnity-insurance-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Aflac Critical Care Insurance Application", category: "benefits", url: "https://www.hrm.msstate.edu/forms/aflac-critical-care-insurance-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Agriculture, Forestry, and Veterinary Medicine Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/agriculture-forestry-and-veterinary-medicine-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "American Fidelity Group Disability Application", category: "benefits", url: "https://www.hrm.msstate.edu/forms/american-fidelity-group-disability-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Annual Employment Letters", category: "employment", url: "https://www.hrm.msstate.edu/forms/annual-employment-letters", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Applicant Reference Check", category: "employment", url: "https://www.hrm.msstate.edu/forms/applicant-reference-check", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Application for Permission to Engage in Employment", category: "employment", url: "https://www.hrm.msstate.edu/forms/application-permission-engage-employment", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Athletics Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/athletics-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Authorization for release of employee benefits information", category: "benefits", url: "https://www.hrm.msstate.edu/forms/authorization-release-employee-benefits-information", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Benefits Change of Address Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/benefits-change-address-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Campus Services Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/campus-services-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Cancellation of Insurance Product(s)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/cancellation-insurance-products", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Change in Position Information", category: "employment", url: "https://www.hrm.msstate.edu/forms/change-position-information", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Compensation Classification Review Form", category: "compensation", url: "https://www.hrm.msstate.edu/forms/compensation-classification-review-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Competencies and Behaviors", category: "employment", url: "https://www.hrm.msstate.edu/forms/competencies-and-behaviors", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Consent for Release of Alcohol and Drug Testing Data", category: "employment", url: "https://www.hrm.msstate.edu/forms/consent-release-alcohol-and-drug-testing-data", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "CVS Caremark Drug Claim Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/cvs-caremark-drug-claim-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "CVS Caremark Order Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/cvs-caremark-order-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Davis Vision Enrollment Application", category: "benefits", url: "https://www.hrm.msstate.edu/forms/davis-vision-enrollment-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Delta Dental Claim Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/delta-dental-claim-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Delta Dental Enrollment-Change Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/delta-dental-enrollment-change-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Delta Dental Plan Benefit Highlights", category: "benefits", url: "https://www.hrm.msstate.edu/forms/delta-dental-plan-benefit-highlights", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Development and Alumni Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/development-and-alumni-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Disability Accommodation Request Form", category: "employment", url: "https://www.hrm.msstate.edu/forms/disability-accommodation-request-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Division of Agriculture, Forestry, Veterinary Medicine - Faculty and Research/Extension Associate Evaluation Forms", category: "employment", url: "https://www.hrm.msstate.edu/forms/division-agriculture-forestry-veterinary-medicine-faculty-and-researchextension-associate", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Division of Research - Application for Promotion, Research Engineers, Research Associates and Research Scientists", category: "employment", url: "https://www.hrm.msstate.edu/forms/division-research-application-promotion-research-engineers-research-associates-and-research", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Division of Research - Progress Toward Promotion, Research Engineers, Research Associates and Research Scientists", category: "employment", url: "https://www.hrm.msstate.edu/forms/division-research-progress-toward-promotion-research-engineers-research-associates-and", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Division of Research - Research Engineers, Research Associates, Research Scientists, and Post-Doctoral Evaluation Forms", category: "employment", url: "https://www.hrm.msstate.edu/forms/division-research-research-engineers-research-associates-research-scientists-and-post", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Division of Research - Research Faculty Evaluation Forms", category: "employment", url: "https://www.hrm.msstate.edu/forms/division-research-research-faculty-evaluation-forms", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Division of Research \u2013 Progress Toward Promotion, Contract and Grant Specialist", category: "employment", url: "https://www.hrm.msstate.edu/forms/division-research-progress-toward-promotion-contract-and-grant-specialist", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Educational Achievement Request Form", category: "compensation", url: "https://www.hrm.msstate.edu/forms/educational-achievement-request-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Employee Contract Attachment Form", category: "employment", url: "https://www.hrm.msstate.edu/forms/employee-contract-attachment-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Employment Action Form (EAF)", category: "employment", url: "https://www.hrm.msstate.edu/forms/employment-action-form-eaf", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Employment Action Form (EAF), for MAC", category: "employment", url: "https://www.hrm.msstate.edu/forms/employment-action-form-eaf-mac", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Faculty Position Refill Request", category: "employment", url: "https://www.hrm.msstate.edu/forms/faculty-position-refill-request", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Finance Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/finance-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "FMLA Packet and Procedures", category: "benefits", url: "https://www.hrm.msstate.edu/forms/fmla-packet-and-procedures", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Genworth Long Term Care Application Instructions", category: "benefits", url: "https://www.hrm.msstate.edu/forms/genworth-long-term-care-application-instructions", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "H1B Attestation of Actual Wage Determination", category: "employment", url: "https://www.hrm.msstate.edu/forms/h1b-attestation-actual-wage-determination", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "H1B Attestation of Labor Condition Application", category: "employment", url: "https://www.hrm.msstate.edu/forms/h1b-attestation-labor-condition-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "H1B Comparison of Actual Wage Determination", category: "employment", url: "https://www.hrm.msstate.edu/forms/h1b-comparison-actual-wage-determination", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "H1B Direct Pay Attachment", category: "employment", url: "https://www.hrm.msstate.edu/forms/h1b-direct-pay-attachment", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "H1B Support Letter 1", category: "employment", url: "https://www.hrm.msstate.edu/forms/h1b-support-letter-1", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "H1B Support Letter 2", category: "employment", url: "https://www.hrm.msstate.edu/forms/h1b-support-letter-2", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "H1B Visa History", category: "employment", url: "https://www.hrm.msstate.edu/forms/h1b-visa-history", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Health Savings Account Enrollment/Change Application", category: "benefits", url: "https://www.hrm.msstate.edu/forms/health-savings-account-enrollmentchange-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "I-9 Instructions and Form", category: "employment", url: "https://www.hrm.msstate.edu/forms/i-9-instructions-and-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "I-9 Instructions and Form", category: "employment", url: "https://www.hrm.msstate.edu/forms/i-9-instructions-and-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Interim Offer Letter", category: "employment", url: "https://www.hrm.msstate.edu/forms/interim-offer-letter", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Leave: Application to Receive Donated Leave", category: "benefits", url: "https://www.hrm.msstate.edu/forms/leave-application-receive-donated-leave", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Marketplace Notice Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/marketplace-notice-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Medical Certification", category: "benefits", url: "https://www.hrm.msstate.edu/forms/medical-certification", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Mississippi Employee's Withholding Exemption Certificate", category: "employment", url: "https://www.hrm.msstate.edu/forms/mississippi-employees-withholding-exemption-certificate", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Mississippi Workers' Compensation Notice of Coverage", category: "compensation", url: "https://www.hrm.msstate.edu/forms/mississippi-workers-compensation-notice-coverage", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "MSU Career Ladder -- Promotion Request Form", category: "compensation", url: "https://www.hrm.msstate.edu/forms/msu-career-ladder-promotion-request-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "New MSU Performance Appraisal Form for Staff:  Goals and Objectives", category: "employment", url: "https://www.hrm.msstate.edu/forms/new-msu-performance-appraisal-form-staff-goals-and-objectives", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "New MSU Performance Appraisal Form for Staff:  Mid-Year Check-In", category: "employment", url: "https://www.hrm.msstate.edu/forms/new-msu-performance-appraisal-form-staff-mid-year-check", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "New MSU Performance Appraisal Form for Staff: Evaluation", category: "employment", url: "https://www.hrm.msstate.edu/forms/new-msu-performance-appraisal-form-staff-evaluation", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Oral Reminder Memorandum", category: "employment", url: "https://www.hrm.msstate.edu/forms/oral-reminder-memorandum", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "ORP Retirement Forms with Instructions", category: "benefits", url: "https://www.hrm.msstate.edu/forms/orp-retirement-forms-instructions", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "ORP Retirement Plan Election/Vendor Selection (Form 4E)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/orp-retirement-plan-electionvendor-selection-form-4e", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "ORP Vendor Selection Change (Form 4S)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/orp-vendor-selection-change-form-4s", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Performance Appraisal form in pdf format for handwritten drafts", category: "employment", url: "https://www.hrm.msstate.edu/forms/performance-appraisal-form-pdf-format-handwritten-drafts", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Performance Goals Worksheet", category: "employment", url: "https://www.hrm.msstate.edu/forms/performance-goals-worksheet", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Performance Improvement Plan", category: "employment", url: "https://www.hrm.msstate.edu/forms/performance-improvement-plan", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "PERS Application", category: "benefits", url: "https://www.hrm.msstate.edu/forms/pers-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "PERS Beneficiary Designation (Form 1B)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/pers-beneficiary-designation-form-1b", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "PERS Change of Information (Form 1C)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/pers-change-information-form-1c", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "PERS Classification Checklist", category: "employment", url: "https://www.hrm.msstate.edu/forms/pers-classification-checklist", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "PERS Forms Library", category: "benefits", url: "https://www.hrm.msstate.edu/forms/pers-forms-library", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "PERS: 4A Noncovered Employment Acknowledgment", category: "employment", url: "https://www.hrm.msstate.edu/forms/pers-4a-noncovered-employment-acknowledgment", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "PERS: 4B Certification/Acknowledgment of Reemployment of Retiree", category: "employment", url: "https://www.hrm.msstate.edu/forms/pers-4b-certificationacknowledgment-reemployment-retiree", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Personal Demographic Data", category: "employment", url: "https://www.hrm.msstate.edu/forms/personal-demographic-data", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Positive Direction Procedure Matrix", category: "employment", url: "https://www.hrm.msstate.edu/forms/positive-direction-procedure-matrix", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Pre-Tax Benefit Form (Section 125 Acknowledgement)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/pre-tax-benefit-form-section-125-acknowledgement", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "President Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/president-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Prevailing Wage Information Form", category: "employment", url: "https://www.hrm.msstate.edu/forms/prevailing-wage-information-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Progress Toward Promotion (For use by Supervisors of Research or Extension Associates)", category: "compensation", url: "https://www.hrm.msstate.edu/forms/progress-toward-promotion-use-supervisors-research-or-extension-associates", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Rates for State Health (Effective January 1, 2025)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/rates-state-health-effective-january-1-2025", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Rating Factors", category: "employment", url: "https://www.hrm.msstate.edu/forms/rating-factors", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Release of Employee Benefits Information (requires notary witness for completion outside HRM)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/release-employee-benefits-information-requires-notary-witness-completion-outside-hrm", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Request for Additional Pay (RAP)", category: "compensation", url: "https://www.hrm.msstate.edu/forms/request-additional-pay-rap", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Request for Additional Pay (RAP), for MAC, formally Request for Other University Employment Activity", category: "compensation", url: "https://www.hrm.msstate.edu/forms/request-additional-pay-rap-mac-formally-request-other-university-employment-activity", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Request for Additional Pay (RAP), formally Request for Other University Employment Activity", category: "compensation", url: "https://www.hrm.msstate.edu/forms/request-additional-pay-rap-formally-request-other-university-employment-activity", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Research Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/research-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Retiree Application for Dependent Child Tuition Remission", category: "benefits", url: "https://www.hrm.msstate.edu/forms/retiree-application-dependent-child-tuition-remission", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "S.M.A.R.T. Goal Worksheet", category: "employment", url: "https://www.hrm.msstate.edu/forms/smart-goal-worksheet", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "SABC Careflex & Mediflex Agreement", category: "benefits", url: "https://www.hrm.msstate.edu/forms/sabc-careflex-mediflex-agreement", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "SABC Flex Card Application", category: "benefits", url: "https://www.hrm.msstate.edu/forms/sabc-flex-card-application", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "SABC Flex Direct Deposit Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/sabc-flex-direct-deposit-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "SABC Reimbursement Request Form for Flexible Spending Account (Careflex/Mediflex)", category: "benefits", url: "https://www.hrm.msstate.edu/forms/sabc-reimbursement-request-form-flexible-spending-account-careflexmediflex", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Sample Non-Selection Letter", category: "employment", url: "https://www.hrm.msstate.edu/forms/sample-non-selection-letter", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Self-Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/self-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Separation from Employment Information", category: "employment", url: "https://www.hrm.msstate.edu/forms/separation-employment-information", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Skilled Craft Performance Appraisal", category: "employment", url: "https://www.hrm.msstate.edu/forms/skilled-craft-performance-appraisal", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Staff Position Refill Request", category: "employment", url: "https://www.hrm.msstate.edu/forms/staff-position-refill-request", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "State and School Employees' Health Insurance Plan Application for Coverage", category: "benefits", url: "https://www.hrm.msstate.edu/forms/state-and-school-employees-health-insurance-plan-application-coverage", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "State Life Insurance Enrollment/Change Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/state-life-insurance-enrollmentchange-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Statement of Notification", category: "employment", url: "https://www.hrm.msstate.edu/forms/statement-notification", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Statement of Working Conditions", category: "employment", url: "https://www.hrm.msstate.edu/forms/statement-working-conditions", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Student Affairs Performance Appraisal for Non-Exempt Staff", category: "employment", url: "https://www.hrm.msstate.edu/forms/student-affairs-performance-appraisal-non-exempt-staff", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Student Affairs Performance Appraisal for Professional Staff", category: "employment", url: "https://www.hrm.msstate.edu/forms/student-affairs-performance-appraisal-professional-staff", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Student Affairs Professional Development Plan", category: "employment", url: "https://www.hrm.msstate.edu/forms/student-affairs-professional-development-plan-0", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Summer Appointment Request Form, (SARF)", category: "employment", url: "https://www.hrm.msstate.edu/forms/summer-appointment-request-form-sarf", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Summer Appointment Request Form, (SARF), for MAC", category: "employment", url: "https://www.hrm.msstate.edu/forms/summer-appointment-request-form-sarf-mac", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Suspension Memorandum", category: "employment", url: "https://www.hrm.msstate.edu/forms/suspension-memorandum", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Time Report or Timesheet:  Staff - Semi-Monthly Time Report (FY 2026)", category: "compensation", url: "https://www.hrm.msstate.edu/forms/time-report-or-timesheet-staff-semi-monthly-time-report-fy-2026", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Time Report:  Students and Intermittent-By Overtime Dates (FY 2026)", category: "compensation", url: "https://www.hrm.msstate.edu/forms/time-report-students-and-intermittent-overtime-dates-fy-2026", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Time Report:  Students and Intermittent-By Pull Time Dates (FY 2026)", category: "compensation", url: "https://www.hrm.msstate.edu/forms/time-report-students-and-intermittent-pull-time-dates-fy-2026", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Time Report: Non-Exempt Employee Semi-Monthly Time Report", category: "compensation", url: "https://www.hrm.msstate.edu/forms/time-report-non-exempt-employee-semi-monthly-time-report", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Time Report: Students and Intermittent - One Page Blank Template", category: "compensation", url: "https://www.hrm.msstate.edu/forms/time-report-students-and-intermittent-one-page-blank-template", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "UNUM Change Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/unum-change-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "UNUM Long Term Disability Application Form with Instructions", category: "benefits", url: "https://www.hrm.msstate.edu/forms/unum-long-term-disability-application-form-instructions", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "UNUM Term Life Enrollment Form", category: "benefits", url: "https://www.hrm.msstate.edu/forms/unum-term-life-enrollment-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "UNUM Term Life Plan Highlights and Premiums", category: "benefits", url: "https://www.hrm.msstate.edu/forms/unum-term-life-plan-highlights-and-premiums", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Veterans Post-Offer Self-Identification Form", category: "employment", url: "https://www.hrm.msstate.edu/forms/veterans-post-offer-self-identification-form", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Voluntary Self Identification of a Disability", category: "employment", url: "https://www.hrm.msstate.edu/forms/voluntary-self-identification-disability", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "W-4 Form: Employee's Withholding Allowance Certificate", category: "employment", url: "https://www.hrm.msstate.edu/forms/w-4-form-employees-withholding-allowance-certificate", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Waiver of optional insurance coverage", category: "benefits", url: "https://www.hrm.msstate.edu/forms/waiver-optional-insurance-coverage", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Work Record: Exempt Rehired Retiree", category: "compensation", url: "https://www.hrm.msstate.edu/forms/work-record-exempt-rehired-retiree", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Workers' Compensation: First Report of Injury or Illness", category: "benefits", url: "https://www.hrm.msstate.edu/forms/workers-compensation-first-report-injury-or-illness", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }, { name: "Written Reminder Memorandum", category: "employment", url: "https://www.hrm.msstate.edu/forms/written-reminder-memorandum", format: "workflow", retrieved_at: "2026-05-20T15:45:53.899Z" }], contacts: [{ name: "Emily Berryhill", title: "Human Resources Assistant", email: "eplunkett@hrm.msstate.edu", phone: null, office: "Benefits", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Leslie Bolton", title: "Human Resources Coordinator", email: "bolton@hrm.msstate.edu", phone: null, office: "HRIS", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Amy Bostick", title: "Manager, HRIS", email: "abostick@hrm.msstate.edu", phone: null, office: "HRIS", role_keywords: ["manager_resources"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Bill Branch", title: "Sr. Human Resources Business Partner", email: "web197@msstate.edu", phone: null, office: "HRM Consulting", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Aprile Coker", title: "Benefits Specialist", email: "ac3690@msstate.edu", phone: null, office: "Benefits", role_keywords: ["benefits_coordinator"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Rachael Conerly", title: "Coordinator, Employment Services", email: "rconerly@hrm.msstate.edu", phone: null, office: "Employment", role_keywords: ["talent_acquisition"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Leslie Corey", title: "Chief Human Resources Officer", email: "lcorey@hrm.msstate.edu", phone: null, office: "Director\u2019s Office", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Amanda Eddington", title: "Coordinator, Employment Services", email: "aeddington@hrm.msstate.edu", phone: null, office: "Employment", role_keywords: ["talent_acquisition"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Bonnie Fulgham", title: "HRIS Specialist", email: "bf732@msstate.edu", phone: null, office: "HRIS", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Sutton Holcomb", title: "Sr. Human Resources Business Partner", email: "sholcomb@hrm.msstate.edu", phone: null, office: "HRM Consulting", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Amanda Jacobs", title: "Benefits Manager", email: "ajacobs@hrm.msstate.edu", phone: null, office: "Benefits", role_keywords: ["benefits_coordinator", "manager_resources"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Charlotte Jones", title: "HRIS Specialist", email: "cjones@hrm.msstate.edu", phone: null, office: "HRIS", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Kyle Mitchell", title: "Sr. Human Resources Business Partner", email: "kmitchell@hrm.msstate.edu", phone: null, office: "HRM Consulting", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Julia Morrison", title: "Sr. Human Resources Business Partner", email: "jmorrison@hrm.msstate.edu", phone: null, office: "HRM Consulting", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "LaKitha Murray", title: "Assistant Athletic Director for Human Resources Management", email: "lmurray@athletics.msstate.edu", phone: "662-325-4625", office: "Athletics Consulting", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Kourtney Neely", title: "HRIS Specialist", email: "kneely@hrm.msstate.edu", phone: null, office: "HRIS", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Vanessa Reaves", title: "Leave Specialist", email: "vreaves@hrm.msstate.edu", phone: null, office: "Leave/HRIS", role_keywords: ["leave_administrator"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Lyndsey Reid", title: "Benefits Manager", email: "lreid@hrm.msstate.edu", phone: null, office: "Benefits", role_keywords: ["benefits_coordinator", "manager_resources"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Juli Rester", title: "Deputy Director, HRM", email: "rester@hrm.msstate.edu", phone: null, office: "Director\u2019s Office", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Taryn Rhodes", title: "HRIS Specialist", email: "trhodes@hrm.msstate.edu", phone: null, office: "HRIS", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Summer Rhodes", title: "Human Resources Specialist", email: "sr2048@msstate.edu", phone: null, office: "Benefits", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Pat Robinson", title: "Retirement Coordinator", email: "par151@msstate.edu", phone: null, office: "Benefits", role_keywords: ["retirement"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Sandy Simpson-Helms", title: "Benefits Specialist", email: "sbs105@msstate.edu", phone: null, office: "Benefits", role_keywords: ["benefits_coordinator"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Emily Smitherman", title: "Business Manager II", email: "ees4@msstate.edu", phone: null, office: "Director\u2019s Office", role_keywords: ["manager_resources"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Hannah Spence", title: "Benefits Accountant", email: "hspence@hrm.msstate.edu", phone: null, office: "Benefits", role_keywords: ["benefits_coordinator"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Tamara Verdell", title: "Human Resources Assistant", email: "tlw60@msstate.edu", phone: null, office: "Benefits", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Laura Watson", title: "Benefits Specialist", email: "let261@msstate.edu", phone: null, office: "Benefits", role_keywords: ["benefits_coordinator"], retrieved_at: "2026-05-20T15:46:00.751Z" }, { name: "Wanda Woods", title: "Human Resources Coordinator", email: "ww724@msstate.edu", phone: null, office: "Director\u2019s Office", role_keywords: [], retrieved_at: "2026-05-20T15:46:00.751Z" }], benefit_structured: { leave: { accruals: [], fmla_eligibility_months: null, paid_holiday_count_annual: null, parse_warnings: ["leave_accrual_rate_not_found"] }, retirement: { plans: [{ name: "PERS", mandatory: true, employer_contribution_pct: null, employee_contribution_pct: null, eligibility_note: "are required to participate in a retirement plan, PERS or ORP. Additionally, supplemental retirement plans include the Mississippi Deferred Compensation Plan and Trust 457 for all benefits-eligible em" }, { name: "ORP", mandatory: false, employer_contribution_pct: null, employee_contribution_pct: null, eligibility_note: "ired to participate in a retirement plan, PERS or ORP. Additionally, supplemental retirement plans include the Mississippi Deferred Compensation Plan and Trust 457 for all benefits-eligible employees." }, { name: "Supplemental", mandatory: false, employer_contribution_pct: null, employee_contribution_pct: null, eligibility_note: "(current) Plans Eligibility Requirements Medicare Supplemental Options Association of Retired Faculty Submit Your Forms Online Onboarding I-9 and E-Verify Information Onboarding Resources Manager Reso" }], supplemental_options: ["Supplemental"], parse_warnings: ["retirement_match_not_found"] }, holidays_ref: "university_holidays" }, parse_warnings_summary: { page_body_truncated: 5, form_format_unrecognized: 0, contact_email_missing: 0, contact_phone_missing: 27, leave_accrual_rate_not_found: 1, retirement_match_not_found: 1, structured_extractor_skipped: 0 } };
   }
 });
 
@@ -1122,6 +1130,7 @@ var require_code = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -1281,6 +1290,7 @@ var require_scope = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -1431,6 +1441,7 @@ var require_codegen = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2156,6 +2167,7 @@ var require_util = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2328,6 +2340,7 @@ var require_names = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2372,6 +2385,7 @@ var require_errors = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2499,6 +2513,7 @@ var require_boolSchema = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2555,6 +2570,7 @@ var require_rules = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2591,6 +2607,7 @@ var require_applicability = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2619,6 +2636,7 @@ var require_dataType = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2808,6 +2826,7 @@ var require_defaults = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2850,6 +2869,7 @@ var require_code2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2988,6 +3008,7 @@ var require_keyword = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -3111,6 +3132,7 @@ var require_subschema = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -3199,6 +3221,7 @@ var require_fast_deep_equal = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports = function equal(a, b) {
@@ -3239,6 +3262,7 @@ var require_json_schema_traverse = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var traverse = module2.exports = function(schema, opts, cb) {
@@ -3332,6 +3356,7 @@ var require_resolve = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -3493,6 +3518,7 @@ var require_validate = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -4006,6 +4032,7 @@ var require_validation_error = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -4027,6 +4054,7 @@ var require_ref_error = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -4049,6 +4077,7 @@ var require_compile = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -4297,6 +4326,7 @@ var require_utils = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
@@ -4615,6 +4645,7 @@ var require_schemes = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { isUUID } = require_utils();
@@ -4830,6 +4861,7 @@ var require_fast_uri = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { normalizeIPv6, removeDotSegments, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, escapePreservingEscapes, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
@@ -5121,6 +5153,7 @@ var require_uri = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5137,6 +5170,7 @@ var require_core = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5753,6 +5787,7 @@ var require_id = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5773,6 +5808,7 @@ var require_ref = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5900,6 +5936,7 @@ var require_core2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5926,6 +5963,7 @@ var require_limitNumber = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5963,6 +6001,7 @@ var require_multipleOf = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5996,6 +6035,7 @@ var require_ucs2length = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6027,6 +6067,7 @@ var require_limitLength = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6064,6 +6105,7 @@ var require_pattern = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6106,6 +6148,7 @@ var require_limitProperties = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6140,6 +6183,7 @@ var require_required = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6227,6 +6271,7 @@ var require_limitItems = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6261,6 +6306,7 @@ var require_equal = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6277,6 +6323,7 @@ var require_uniqueItems = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6349,6 +6396,7 @@ var require_const = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6383,6 +6431,7 @@ var require_enum = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6437,6 +6486,7 @@ var require_validation = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6480,6 +6530,7 @@ var require_additionalItems = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6538,6 +6589,7 @@ var require_items = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6600,6 +6652,7 @@ var require_prefixItems = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6622,6 +6675,7 @@ var require_items2020 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6662,6 +6716,7 @@ var require_contains = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6761,6 +6816,7 @@ var require_dependencies = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6860,6 +6916,7 @@ var require_propertyNames = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6908,6 +6965,7 @@ var require_additionalProperties = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7019,6 +7077,7 @@ var require_properties = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7082,6 +7141,7 @@ var require_patternProperties = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7161,6 +7221,7 @@ var require_not = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7197,6 +7258,7 @@ var require_anyOf = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7219,6 +7281,7 @@ var require_oneOf = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7282,6 +7345,7 @@ var require_allOf = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7314,6 +7378,7 @@ var require_if = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7388,6 +7453,7 @@ var require_thenElse = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7411,6 +7477,7 @@ var require_applicator = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7464,6 +7531,7 @@ var require_format = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7559,6 +7627,7 @@ var require_format2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7575,6 +7644,7 @@ var require_metadata = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7603,6 +7673,7 @@ var require_draft7 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7630,6 +7701,7 @@ var require_types = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7649,6 +7721,7 @@ var require_discriminator = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7916,6 +7989,7 @@ var require_ajv = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7991,6 +8065,7 @@ var require_formats = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -8199,6 +8274,7 @@ var require_limit = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -8276,6 +8352,7 @@ var require_dist = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -8323,6 +8400,7 @@ var require_types2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -8368,6 +8446,7 @@ var require_parse = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -8728,6 +8807,7 @@ var require_stringify = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
@@ -8857,6 +8937,7 @@ var require_commonjs = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -8898,6 +8979,7 @@ var require_boolbase = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports = {
@@ -8918,6 +9000,7 @@ var require_safer = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var buffer = require("buffer");
@@ -8991,6 +9074,7 @@ var require_bom_handling = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var BOMChar = "\uFEFF";
@@ -9040,6 +9124,7 @@ var require_internal = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -9197,6 +9282,7 @@ var require_utf32 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -9421,6 +9507,7 @@ var require_utf16 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -9560,6 +9647,7 @@ var require_utf7 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -9766,6 +9854,7 @@ var require_sbcs_codec = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -9827,6 +9916,7 @@ var require_sbcs_data = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports = {
@@ -9985,6 +10075,7 @@ var require_sbcs_data_generated = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports = {
@@ -10445,6 +10536,7 @@ var require_dbcs_codec = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -12115,6 +12207,7 @@ var require_dbcs_data = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports = {
@@ -12367,6 +12460,7 @@ var require_encodings = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var modules = [
@@ -12399,6 +12493,7 @@ var require_streams = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -12499,6 +12594,7 @@ var require_lib = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Buffer2 = require_safer().Buffer;
@@ -12891,6 +12987,7 @@ var require_whatwg_encoding = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var iconvLite = require_lib();
@@ -12946,6 +13043,7 @@ var require_symbols = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports = {
@@ -13031,6 +13129,7 @@ var require_timers = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var fastNow = 0;
@@ -13265,6 +13364,7 @@ var require_errors2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var kUndiciError = /* @__PURE__ */ Symbol.for("undici.error.UND_ERR");
@@ -13679,6 +13779,7 @@ var require_constants = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var wellknownHeaderNames = (
@@ -13812,6 +13913,7 @@ var require_tree = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -13959,6 +14061,7 @@ var require_util2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -14785,6 +14888,7 @@ var require_stats = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -14824,6 +14928,7 @@ var require_diagnostics = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var diagnosticsChannel = require("node:diagnostics_channel");
@@ -15046,6 +15151,7 @@ var require_request = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -15411,6 +15517,7 @@ var require_wrap_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { InvalidArgumentError } = require_errors2();
@@ -15499,6 +15606,7 @@ var require_dispatcher = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var EventEmitter = require("node:events");
@@ -15546,6 +15654,7 @@ var require_unwrap_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { parseHeaders } = require_util2();
@@ -15634,6 +15743,7 @@ var require_dispatcher_base = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Dispatcher = require_dispatcher();
@@ -15773,6 +15883,7 @@ var require_connect = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var net = require("node:net");
@@ -15890,6 +16001,7 @@ var require_utils2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -15911,6 +16023,7 @@ var require_constants2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -16539,6 +16652,7 @@ var require_llhttp_wasm = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Buffer: Buffer2 } = require("node:buffer");
@@ -16559,6 +16673,7 @@ var require_llhttp_simd_wasm = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Buffer: Buffer2 } = require("node:buffer");
@@ -16579,6 +16694,7 @@ var require_constants3 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var corsSafeListedMethods = (
@@ -16808,6 +16924,7 @@ var require_global = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var globalOrigin = /* @__PURE__ */ Symbol.for("undici.globalOrigin.1");
@@ -16849,6 +16966,7 @@ var require_encoding = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var textDecoder = new TextDecoder();
@@ -16875,6 +16993,7 @@ var require_infra = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -16993,6 +17112,7 @@ var require_data_url = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -17277,6 +17397,7 @@ var require_runtime_features = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var lazyLoaders = {
@@ -17384,6 +17505,7 @@ var require_webidl = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -17991,6 +18113,7 @@ var require_util3 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Transform } = require("node:stream");
@@ -18763,6 +18886,7 @@ var require_formdata = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { iteratorMixin } = require_util3();
@@ -18930,6 +19054,7 @@ var require_formdata_parser = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { bufferToLowerCasedHeaderName } = require_util2();
@@ -19259,6 +19384,7 @@ var require_promise = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     function createDeferredPromise() {
@@ -19283,6 +19409,7 @@ var require_body = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var util2 = require_util2();
@@ -19571,6 +19698,7 @@ var require_client_h1 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -20742,6 +20870,7 @@ var require_client_h2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -21474,6 +21603,7 @@ var require_client = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -22001,6 +22131,7 @@ var require_fixed_queue = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var kSize = 2048;
@@ -22077,6 +22208,7 @@ var require_pool_base = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { PoolStats } = require_stats();
@@ -22258,6 +22390,7 @@ var require_pool = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -22365,6 +22498,7 @@ var require_balanced_pool = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -22518,6 +22652,7 @@ var require_round_robin_pool = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -22640,6 +22775,7 @@ var require_agent = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { InvalidArgumentError, MaxOriginsReachedError } = require_errors2();
@@ -22778,6 +22914,7 @@ var require_socks5_utils = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Buffer: Buffer2 } = require("node:buffer");
@@ -22935,6 +23072,7 @@ var require_socks5_client = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { EventEmitter } = require("node:events");
@@ -23260,6 +23398,7 @@ var require_socks5_proxy_agent = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var net = require("node:net");
@@ -23454,6 +23593,7 @@ var require_proxy_agent = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { kProxy, kClose, kDestroy, kDispatch } = require_symbols();
@@ -23715,6 +23855,7 @@ var require_env_http_proxy_agent = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var DispatcherBase = require_dispatcher_base();
@@ -23843,6 +23984,7 @@ var require_retry_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -24157,6 +24299,7 @@ var require_retry_agent = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Dispatcher = require_dispatcher();
@@ -24197,6 +24340,7 @@ var require_h2c_client = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { InvalidArgumentError } = require_errors2();
@@ -24245,6 +24389,7 @@ var require_readable = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -24652,6 +24797,7 @@ var require_api_request = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -24835,6 +24981,7 @@ var require_abort_signal = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { addAbortListener } = require_util2();
@@ -24892,6 +25039,7 @@ var require_api_stream = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -25058,6 +25206,7 @@ var require_api_pipeline = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -25264,6 +25413,7 @@ var require_api_upgrade = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { InvalidArgumentError, SocketError } = require_errors2();
@@ -25363,6 +25513,7 @@ var require_api_connect = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -25459,6 +25610,7 @@ var require_api = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports.request = require_api_request();
@@ -25476,6 +25628,7 @@ var require_mock_errors = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { UndiciError } = require_errors2();
@@ -25507,6 +25660,7 @@ var require_mock_symbols = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     module2.exports = {
@@ -25549,6 +25703,7 @@ var require_mock_utils = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { MockNotMatchedError } = require_mock_errors();
@@ -25931,6 +26086,7 @@ var require_mock_interceptor = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { getResponseData, buildKey, addMockDispatch } = require_mock_utils();
@@ -26100,6 +26256,7 @@ var require_mock_client = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { promisify } = require("node:util");
@@ -26166,6 +26323,7 @@ var require_mock_call_history = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { kMockCallHistoryAddLog } = require_mock_symbols();
@@ -26371,6 +26529,7 @@ var require_mock_pool = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { promisify } = require("node:util");
@@ -26437,6 +26596,7 @@ var require_pending_interceptors_formatter = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Transform } = require("node:stream");
@@ -26483,6 +26643,7 @@ var require_mock_agent = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { kClients } = require_symbols();
@@ -26672,6 +26833,7 @@ var require_snapshot_utils = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { InvalidArgumentError } = require_errors2();
@@ -26763,6 +26925,7 @@ var require_snapshot_recorder = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { writeFile, readFile, mkdir } = require("node:fs/promises");
@@ -27144,6 +27307,7 @@ var require_snapshot_agent = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Agent = require_agent();
@@ -27436,6 +27600,7 @@ var require_global2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var globalDispatcher = /* @__PURE__ */ Symbol.for("undici.globalDispatcher.1");
@@ -27488,6 +27653,7 @@ var require_decorator_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -27549,6 +27715,7 @@ var require_redirect_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var util2 = require_util2();
@@ -27714,6 +27881,7 @@ var require_redirect = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var RedirectHandler = require_redirect_handler();
@@ -27741,6 +27909,7 @@ var require_response_error = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var DecoratorHandler = require_decorator_handler();
@@ -27828,6 +27997,7 @@ var require_retry = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var RetryHandler = require_retry_handler();
@@ -27857,6 +28027,7 @@ var require_dump = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { InvalidArgumentError, RequestAbortedError } = require_errors2();
@@ -27948,6 +28119,7 @@ var require_dns = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { isIP } = require("node:net");
@@ -28392,6 +28564,7 @@ var require_cache = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -28667,6 +28840,7 @@ var require_date = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     function parseHttpDate(date3) {
@@ -29168,6 +29342,7 @@ var require_cache_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var util2 = require_util2();
@@ -29552,6 +29727,7 @@ var require_memory_cache_store = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Writable } = require("node:stream");
@@ -29734,6 +29910,7 @@ var require_cache_revalidation_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -29826,6 +30003,7 @@ var require_cache2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -30167,6 +30345,7 @@ var require_decompress = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { createInflate, createGunzip, createBrotliDecompress, createZstdDecompress } = require("node:zlib");
@@ -30386,6 +30565,7 @@ var require_deduplication_handler = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { RequestAbortedError } = require_errors2();
@@ -30750,6 +30930,7 @@ var require_deduplicate = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var diagnosticsChannel = require("node:diagnostics_channel");
@@ -30840,6 +31021,7 @@ var require_sqlite_cache_store = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Writable } = require("node:stream");
@@ -31204,6 +31386,7 @@ var require_headers = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { kConstruct } = require_symbols();
@@ -31670,6 +31853,7 @@ var require_response = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Headers: Headers2, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = require_headers();
@@ -32097,6 +32281,7 @@ var require_request2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { extractBody, mixinBody, cloneBody, bodyUnusable } = require_body();
@@ -32858,6 +33043,7 @@ var require_subresource_integrity = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -33002,6 +33188,7 @@ var require_fetch = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -34151,6 +34338,7 @@ var require_util4 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -34186,6 +34374,7 @@ var require_cache3 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var assert2 = require("node:assert");
@@ -34740,6 +34929,7 @@ var require_cachestorage = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Cache } = require_cache3();
@@ -34855,6 +35045,7 @@ var require_constants4 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var maxAttributeValueSize = 1024;
@@ -34873,6 +35064,7 @@ var require_util5 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     function isCTLExcludingHtab(value) {
@@ -35048,6 +35240,7 @@ var require_parse2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { collectASequenceOfCodePointsFast } = require_infra();
@@ -35194,6 +35387,7 @@ var require_cookies = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { parseSetCookie } = require_parse2();
@@ -35334,6 +35528,7 @@ var require_events = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { webidl } = require_webidl();
@@ -35607,6 +35802,7 @@ var require_constants5 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var uid = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
@@ -35668,6 +35864,7 @@ var require_util6 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { states, opcodes } = require_constants5();
@@ -35850,6 +36047,7 @@ var require_frame = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { runtimeFeatures } = require_runtime_features();
@@ -35960,6 +36158,7 @@ var require_connection = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { uid, states, sentCloseFrameState, emptyBuffer, opcodes } = require_constants5();
@@ -36121,6 +36320,7 @@ var require_permessage_deflate = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { createInflateRaw, Z_DEFAULT_WINDOWBITS } = require("node:zlib");
@@ -36219,6 +36419,7 @@ var require_receiver = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Writable } = require("node:stream");
@@ -36542,6 +36743,7 @@ var require_sender = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { WebsocketFrameSend } = require_frame();
@@ -36634,6 +36836,7 @@ var require_websocket = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { isArrayBuffer } = require("node:util/types");
@@ -37123,6 +37326,7 @@ var require_websocketerror = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { webidl } = require_webidl();
@@ -37208,6 +37412,7 @@ var require_websocketstream = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { createDeferredPromise } = require_promise();
@@ -37525,6 +37730,7 @@ var require_util7 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     function isValidLastEventId(value) {
@@ -37551,6 +37757,7 @@ var require_eventsource_stream = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { Transform } = require("node:stream");
@@ -37787,6 +37994,7 @@ var require_eventsource = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { pipeline } = require("node:stream");
@@ -38109,6 +38317,7 @@ var require_undici = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var Client2 = require_client();
@@ -38309,6 +38518,7 @@ var require_utils3 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     exports2.removeLeadingAndTrailingHTTPWhitespace = (string3) => {
@@ -38365,6 +38575,7 @@ var require_mime_type_parameters = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -38431,6 +38642,7 @@ var require_parser = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var {
@@ -38521,6 +38733,7 @@ var require_serializer = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var { solelyContainsHTTPTokenCodePoints } = require_utils3();
@@ -38551,6 +38764,7 @@ var require_mime_type = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var MIMETypeParameters = require_mime_type_parameters();
@@ -38670,6 +38884,7 @@ var require_node_ensure = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     function ensure(modules, callback) {
@@ -38685,6 +38900,7 @@ var require_pdf_worker = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -56590,11 +56806,11 @@ var require_pdf_worker = __commonJS({
                   var composite = false;
                   var uint8array;
                   if (type.name === "Type0") {
-                    var df4 = dict.get("DescendantFonts");
-                    if (!df4) {
+                    var df5 = dict.get("DescendantFonts");
+                    if (!df5) {
                       throw new _util.FormatError("Descendant fonts are not specified");
                     }
-                    dict = Array.isArray(df4) ? this.xref.fetchIfRef(df4[0]) : df4;
+                    dict = Array.isArray(df5) ? this.xref.fetchIfRef(df5[0]) : df5;
                     type = dict.get("Subtype");
                     if (!(0, _primitives.isName)(type)) {
                       throw new _util.FormatError("invalid font Subtype");
@@ -83055,6 +83271,7 @@ var require_pdf = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -100903,6 +101120,7 @@ var require_pdf_worker2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -118804,11 +119022,11 @@ var require_pdf_worker2 = __commonJS({
                   var composite = false;
                   var uint8array;
                   if (type.name === "Type0") {
-                    var df4 = dict.get("DescendantFonts");
-                    if (!df4) {
+                    var df5 = dict.get("DescendantFonts");
+                    if (!df5) {
                       throw new _util.FormatError("Descendant fonts are not specified");
                     }
-                    dict = Array.isArray(df4) ? this.xref.fetchIfRef(df4[0]) : df4;
+                    dict = Array.isArray(df5) ? this.xref.fetchIfRef(df5[0]) : df5;
                     type = dict.get("Subtype");
                     if (!(0, _primitives.isName)(type)) {
                       throw new _util.FormatError("invalid font Subtype");
@@ -145267,6 +145485,7 @@ var require_pdf2 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -162749,6 +162968,7 @@ var require_pdf_worker3 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -180915,11 +181135,11 @@ var require_pdf_worker3 = __commonJS({
                   var composite = false;
                   var uint8array;
                   if (type.name === "Type0") {
-                    var df4 = dict.get("DescendantFonts");
-                    if (!df4) {
+                    var df5 = dict.get("DescendantFonts");
+                    if (!df5) {
                       throw new _util.FormatError("Descendant fonts are not specified");
                     }
-                    dict = (0, _util.isArray)(df4) ? this.xref.fetchIfRef(df4[0]) : df4;
+                    dict = (0, _util.isArray)(df5) ? this.xref.fetchIfRef(df5[0]) : df5;
                     type = dict.get("Subtype");
                     if (!(0, _primitives.isName)(type)) {
                       throw new _util.FormatError("invalid font Subtype");
@@ -203670,6 +203890,7 @@ var require_pdf3 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -217241,6 +217462,7 @@ var require_pdf_worker4 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -240800,11 +241022,11 @@ var require_pdf_worker4 = __commonJS({
                   var composite = false;
                   var uint8array;
                   if (type.name === "Type0") {
-                    var df4 = dict.get("DescendantFonts");
-                    if (!df4) {
+                    var df5 = dict.get("DescendantFonts");
+                    if (!df5) {
                       throw new _util.FormatError("Descendant fonts are not specified");
                     }
-                    dict = Array.isArray(df4) ? this.xref.fetchIfRef(df4[0]) : df4;
+                    dict = Array.isArray(df5) ? this.xref.fetchIfRef(df5[0]) : df5;
                     type = dict.get("Subtype");
                     if (!(0, _primitives.isName)(type)) {
                       throw new _util.FormatError("invalid font Subtype");
@@ -261189,6 +261411,7 @@ var require_pdf4 = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     (function webpackUniversalModuleDefinition(root2, factory) {
@@ -278087,6 +278310,7 @@ var require_pdf_parse = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     init_();
@@ -278169,6 +278393,7 @@ var require_env_paths = __commonJS({
     init_define_COURSE_CORPUS();
     init_define_DINING_CORPUS();
     init_define_EMERGENCY_CORPUS();
+    init_define_HR_CORPUS();
     init_define_ONLINE_CORPUS();
     init_define_TUITION_CORPUS();
     var path = require("path");
@@ -278234,6 +278459,7 @@ var require_env_paths = __commonJS({
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278241,6 +278467,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278248,6 +278475,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278255,6 +278483,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278372,6 +278601,7 @@ __export(external_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278379,6 +278609,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278386,6 +278617,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278393,6 +278625,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278400,6 +278633,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var util;
@@ -278769,6 +279003,7 @@ function getErrorMap() {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var makeIssue = (params) => {
@@ -278884,6 +279119,7 @@ var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -278891,6 +279127,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var errorUtil;
@@ -282351,6 +282588,7 @@ var NEVER = INVALID;
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -282358,6 +282596,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var NEVER2 = Object.freeze({
@@ -282422,6 +282661,7 @@ function config(newConfig) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -282429,6 +282669,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -282488,6 +282729,7 @@ __export(util_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function assertEqual(val2) {
@@ -283087,6 +283329,7 @@ var safeParseAsync = /* @__PURE__ */ _safeParseAsync($ZodRealError);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -283094,6 +283337,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -283101,6 +283345,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var cuid = /^[cC][^\s-]{8,}$/;
@@ -283549,6 +283794,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Doc = class {
@@ -283590,6 +283836,7 @@ var Doc = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var version = {
@@ -284840,6 +285087,7 @@ function handleRefineResult(result, payload, input, inst) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var parsedType = (data2) => {
@@ -284963,6 +285211,7 @@ function en_default2() {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var $ZodRegistry = class {
@@ -285016,6 +285265,7 @@ var globalRegistry = /* @__PURE__ */ registry();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function _string(Class2, params) {
@@ -285460,6 +285710,7 @@ function _refine(Class2, fn, _params) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -285530,6 +285781,7 @@ function getLiteralValue(schema) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -285537,6 +285789,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -285544,6 +285797,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -285551,6 +285805,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -285569,6 +285824,7 @@ __export(iso_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ZodISODateTime = /* @__PURE__ */ $constructor("ZodISODateTime", (inst, def) => {
@@ -285604,6 +285860,7 @@ function duration2(params) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -285611,6 +285868,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var initializer2 = (inst, issues) => {
@@ -287789,6 +288047,7 @@ var UrlElicitationRequiredError = class extends McpError {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function isTerminal(status) {
@@ -287799,6 +288058,7 @@ function isTerminal(status) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -287806,6 +288066,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -287813,6 +288074,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ignoreOverride = /* @__PURE__ */ Symbol("Let zodToJsonSchema decide on which parser to use");
@@ -287852,6 +288114,7 @@ var getDefaultOptions = (options) => typeof options === "string" ? {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var getRefs = (options) => {
@@ -287878,6 +288141,7 @@ var getRefs = (options) => {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function addErrorMessage(res, key, errorMessage, refs) {
@@ -287899,6 +288163,7 @@ function setResponseValueAndErrors(res, key, value, errorMessage, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var getRelativePath = (pathA, pathB) => {
@@ -287914,6 +288179,7 @@ var getRelativePath = (pathA, pathB) => {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -287921,6 +288187,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -287928,6 +288195,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseAnyDef(refs) {
@@ -287949,6 +288217,7 @@ function parseAnyDef(refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseArrayDef(def, refs) {
@@ -287978,6 +288247,7 @@ function parseArrayDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseBigintDef(def, refs) {
@@ -288029,6 +288299,7 @@ function parseBigintDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseBooleanDef() {
@@ -288041,6 +288312,7 @@ function parseBooleanDef() {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseBrandedDef(_def, refs) {
@@ -288051,6 +288323,7 @@ function parseBrandedDef(_def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var parseCatchDef = (def, refs) => {
@@ -288061,6 +288334,7 @@ var parseCatchDef = (def, refs) => {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseDateDef(def, refs, overrideDateStrategy) {
@@ -288125,6 +288399,7 @@ var integerDateParser = (def, refs) => {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseDefaultDef(_def, refs) {
@@ -288138,6 +288413,7 @@ function parseDefaultDef(_def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseEffectsDef(_def, refs) {
@@ -288148,6 +288424,7 @@ function parseEffectsDef(_def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseEnumDef(def) {
@@ -288161,6 +288438,7 @@ function parseEnumDef(def) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var isJsonSchema7AllOfType = (type) => {
@@ -288208,6 +288486,7 @@ function parseIntersectionDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseLiteralDef(def, refs) {
@@ -288233,6 +288512,7 @@ function parseLiteralDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -288240,6 +288520,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -288247,6 +288528,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var emojiRegex2 = void 0;
@@ -288654,6 +288936,7 @@ function parseMapDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseNativeEnumDef(def) {
@@ -288673,6 +288956,7 @@ function parseNativeEnumDef(def) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseNeverDef(refs) {
@@ -288688,6 +288972,7 @@ function parseNeverDef(refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseNullDef(refs) {
@@ -288703,6 +288988,7 @@ function parseNullDef(refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -288710,6 +288996,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var primitiveMappings = {
@@ -288815,6 +289102,7 @@ function parseNullableDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseNumberDef(def, refs) {
@@ -288869,6 +289157,7 @@ function parseNumberDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseObjectDef(def, refs) {
@@ -288944,6 +289233,7 @@ function safeIsOptional(schema) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var parseOptionalDef = (def, refs) => {
@@ -288968,6 +289258,7 @@ var parseOptionalDef = (def, refs) => {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var parsePipelineDef = (def, refs) => {
@@ -288993,6 +289284,7 @@ var parsePipelineDef = (def, refs) => {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parsePromiseDef(def, refs) {
@@ -289003,6 +289295,7 @@ function parsePromiseDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseSetDef(def, refs) {
@@ -289028,6 +289321,7 @@ function parseSetDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseTupleDef(def, refs) {
@@ -289061,6 +289355,7 @@ function parseTupleDef(def, refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseUndefinedDef(refs) {
@@ -289073,6 +289368,7 @@ function parseUndefinedDef(refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseUnknownDef(refs) {
@@ -289083,6 +289379,7 @@ function parseUnknownDef(refs) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var parseReadonlyDef = (def, refs) => {
@@ -289225,6 +289522,7 @@ var addMeta = (def, refs, jsonSchema) => {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -289232,6 +289530,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var zodToJsonSchema = (schema, options) => {
@@ -290274,6 +290573,7 @@ function mergeCapabilities(base, additional) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_ajv = __toESM(require_ajv(), 1);
@@ -290347,6 +290647,7 @@ var AjvJsonSchemaValidator = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ExperimentalServerTasks = class {
@@ -290565,6 +290866,7 @@ var ExperimentalServerTasks = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function assertToolsCallTaskCapability(requests, method, entityName) {
@@ -290985,6 +291287,7 @@ var Server = class extends Protocol {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_node_process = __toESM(require("node:process"), 1);
@@ -290993,6 +291296,7 @@ var import_node_process = __toESM(require("node:process"), 1);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ReadBuffer = class {
@@ -291087,6 +291391,7 @@ var StdioServerTransport = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var LEVELS = {
@@ -291115,6 +291420,7 @@ function log(level, msg, fields) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291122,6 +291428,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291129,6 +291436,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291136,6 +291444,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291143,6 +291452,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var defaultOpts = {
@@ -291184,6 +291494,7 @@ __export(static_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291236,6 +291547,7 @@ __export(esm_exports2, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291243,6 +291555,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291250,6 +291563,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291271,6 +291585,7 @@ __export(esm_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ElementType;
@@ -291302,6 +291617,7 @@ var Doctype = ElementType.Doctype;
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Node = class {
@@ -291704,6 +292020,7 @@ var DomHandler = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291711,6 +292028,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291718,6 +292036,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -291725,6 +292044,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var decode_data_html_default = new Uint16Array(
@@ -291736,6 +292056,7 @@ var decode_data_html_default = new Uint16Array(
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var decode_data_xml_default = new Uint16Array(
@@ -291747,6 +292068,7 @@ var decode_data_xml_default = new Uint16Array(
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var _a;
@@ -292170,6 +292492,7 @@ var xmlDecoder = getDecoder(decode_data_xml_default);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -292177,6 +292500,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function restoreDiff(arr) {
@@ -292191,6 +292515,7 @@ var encode_html_default = new Map(/* @__PURE__ */ restoreDiff([[9, "&Tab;"], [0,
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var xmlReplacer = /["&'<>$\x80-\uFFFF]/g;
@@ -292273,6 +292598,7 @@ var EncodingMode;
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var elementNames = new Map([
@@ -292567,6 +292893,7 @@ function innerText(node) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function getChildren(elem) {
@@ -292618,6 +292945,7 @@ function prevElementSibling(elem) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function removeElement(elem) {
@@ -292714,6 +293042,7 @@ function prepend(elem, prev2) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function filter(test, node, recurse = true, limit = Infinity) {
@@ -292792,6 +293121,7 @@ function findAll(test, nodes) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Checks = {
@@ -292859,6 +293189,7 @@ function getElementsByTagType(type, nodes, recurse = true, limit = Infinity) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function removeSubsets(nodes) {
@@ -292943,6 +293274,7 @@ function uniqueSort(nodes) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function getFeed(doc) {
@@ -293159,6 +293491,7 @@ function isArrayLike(item) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -293178,6 +293511,7 @@ __export(attributes_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -293185,6 +293519,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function isCheerio(maybeCheerio) {
@@ -293225,6 +293560,7 @@ function isHtml(str) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -293232,6 +293568,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -293239,6 +293576,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -293246,6 +293584,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -293253,6 +293592,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var _a2;
@@ -293312,6 +293652,7 @@ function replaceCodePoint2(codePoint) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -293319,6 +293660,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function decodeBase64(input) {
@@ -293357,6 +293699,7 @@ var htmlDecodeTree = /* @__PURE__ */ decodeBase64("QR08ALkAAgH6AYsDNQR2BO0EPgXZB
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var xmlDecodeTree = /* @__PURE__ */ decodeBase64("AAJhZ2xxBwARABMAFQBtAg0AAAAAAA8AcAAmYG8AcwAnYHQAPmB0ADxg9SFvdCJg");
@@ -293365,6 +293708,7 @@ var xmlDecodeTree = /* @__PURE__ */ decodeBase64("AAJhZ2xxBwARABMAFQBtAg0AAAAAAA
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var BinTrieFlags2;
@@ -295330,6 +295674,7 @@ __export(traversing_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -295337,6 +295682,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_css_what5 = __toESM(require_commonjs(), 1);
@@ -295345,6 +295691,7 @@ var import_css_what5 = __toESM(require_commonjs(), 1);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_boolbase6 = __toESM(require_boolbase(), 1);
@@ -295353,6 +295700,7 @@ var import_boolbase6 = __toESM(require_boolbase(), 1);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_css_what4 = __toESM(require_commonjs(), 1);
@@ -295362,6 +295710,7 @@ var import_boolbase5 = __toESM(require_boolbase(), 1);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_css_what = __toESM(require_commonjs(), 1);
@@ -295429,6 +295778,7 @@ function getProcedure(token) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -295436,6 +295786,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_boolbase = __toESM(require_boolbase(), 1);
@@ -295619,6 +295970,7 @@ var attributeRules = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_css_what2 = __toESM(require_commonjs(), 1);
@@ -295627,6 +295979,7 @@ var import_css_what2 = __toESM(require_commonjs(), 1);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -295634,6 +295987,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -295641,6 +295995,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var whitespace = /* @__PURE__ */ new Set([9, 10, 12, 13, 32]);
@@ -295703,6 +296058,7 @@ function parse3(formula) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_boolbase2 = __toESM(require_boolbase(), 1);
@@ -295863,6 +296219,7 @@ function dynamicStatePseudo(name) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var pseudos = {
@@ -295937,6 +296294,7 @@ function verifyPseudoArgs(func, name, subselect, argIndex) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var aliases = {
@@ -295975,6 +296333,7 @@ var aliases = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_boolbase4 = __toESM(require_boolbase(), 1);
@@ -296352,6 +296711,7 @@ var boolbase7 = __toESM(require_boolbase(), 1);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -296359,6 +296719,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var filterNames = /* @__PURE__ */ new Set([
@@ -296891,6 +297252,7 @@ __export(manipulation_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -296898,6 +297260,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function getParse(parser) {
@@ -297269,6 +297632,7 @@ __export(css_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function css(prop2, val2) {
@@ -297354,6 +297718,7 @@ __export(forms_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var submittableSelector = "input,select,textarea,keygen";
@@ -297400,6 +297765,7 @@ __export(extract_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function getExtractDescr(descr) {
@@ -297553,6 +297919,7 @@ function isNode(obj) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -297560,6 +297927,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -297567,6 +297935,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -297574,6 +297943,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -297581,6 +297951,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -297588,6 +297959,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var UNDEFINED_CODE_POINTS = /* @__PURE__ */ new Set([
@@ -297684,6 +298056,7 @@ function isUndefinedCodePoint(cp) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ERR;
@@ -297923,6 +298296,7 @@ var Preprocessor = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TokenType;
@@ -297950,6 +298324,7 @@ function getTokenAttr(token, attrName) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -297957,6 +298332,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var htmlDecodeTree2 = /* @__PURE__ */ new Uint16Array(
@@ -297968,6 +298344,7 @@ var htmlDecodeTree2 = /* @__PURE__ */ new Uint16Array(
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -297975,6 +298352,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var _a4;
@@ -298382,6 +298760,7 @@ __export(html_exports, {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var NS;
@@ -301517,6 +301896,7 @@ var Tokenizer2 = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var IMPLICIT_END_TAG_REQUIRED = /* @__PURE__ */ new Set([TAG_ID.DD, TAG_ID.DT, TAG_ID.LI, TAG_ID.OPTGROUP, TAG_ID.OPTION, TAG_ID.P, TAG_ID.RB, TAG_ID.RP, TAG_ID.RT, TAG_ID.RTC]);
@@ -301839,6 +302219,7 @@ var OpenElementStack = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var NOAH_ARK_CAPACITY = 3;
@@ -301949,6 +302330,7 @@ var FormattingElementList = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var defaultTreeAdapter = {
@@ -302126,6 +302508,7 @@ var defaultTreeAdapter = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var VALID_DOCTYPE_NAME = "html";
@@ -302240,6 +302623,7 @@ function getDocumentMode(token) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var MIME_TYPES = {
@@ -305490,6 +305874,7 @@ function endTagInForeignContent(p, token) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -305497,6 +305882,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var getCodePoint2 = (
@@ -305657,6 +306043,7 @@ function parseFragment(fragmentContext, html3, options) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function enquoteDoctypeId(id) {
@@ -305900,6 +306287,7 @@ var load = getLoad(parse9, (dom, options) => options._useHtmlParser2 ? esm_defau
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -305907,6 +306295,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_iconv_lite = __toESM(require_lib(), 1);
@@ -305915,6 +306304,7 @@ var import_iconv_lite = __toESM(require_lib(), 1);
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_whatwg_encoding = __toESM(require_whatwg_encoding(), 1);
@@ -306043,6 +306433,7 @@ var import_pdf_parse = __toESM(require_pdf_parse());
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_node_fs = require("node:fs");
@@ -306127,6 +306518,7 @@ var TTLCache = class {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -306134,6 +306526,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var WAFChallengeError = class extends Error {
@@ -306549,6 +306942,7 @@ async function fetchLandingFallback(entry) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_node_fs2 = require("node:fs");
@@ -306558,6 +306952,7 @@ var import_node_path2 = require("node:path");
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var EMBED_MODEL = "text-embedding-3-small";
@@ -306622,7 +307017,7 @@ function attachBody(slug, bodyText) {
   recomputeStats();
 }
 function recomputeStats() {
-  const df4 = /* @__PURE__ */ new Map();
+  const df5 = /* @__PURE__ */ new Map();
   let totalLen = 0;
   for (const d of fieldDocs) {
     const seen = /* @__PURE__ */ new Set();
@@ -306630,7 +307025,7 @@ function recomputeStats() {
     totalLen += all.length;
     for (const t of all) {
       if (!seen.has(t)) {
-        df4.set(t, (df4.get(t) ?? 0) + 1);
+        df5.set(t, (df5.get(t) ?? 0) + 1);
         seen.add(t);
       }
     }
@@ -306638,7 +307033,7 @@ function recomputeStats() {
   stats = {
     N: fieldDocs.length,
     avgLen: fieldDocs.length ? totalLen / fieldDocs.length : 0,
-    df: df4
+    df: df5
   };
 }
 function bm25TermScore(tf, dl, idfV) {
@@ -306647,9 +307042,9 @@ function bm25TermScore(tf, dl, idfV) {
   return idfV * (tf * (BM25_K1 + 1) / denom);
 }
 function idf(token) {
-  const df4 = stats.df.get(token) ?? 0;
-  if (df4 === 0 || stats.N === 0) return 0;
-  return Math.log(1 + (stats.N - df4 + 0.5) / (df4 + 0.5));
+  const df5 = stats.df.get(token) ?? 0;
+  if (df5 === 0 || stats.N === 0) return 0;
+  return Math.log(1 + (stats.N - df5 + 0.5) / (df5 + 0.5));
 }
 function bm25Search(query, limit = 50) {
   const qTokens = tokenize(query);
@@ -306914,6 +307309,7 @@ function gateRetrieval(fused, thresholds = {}) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -306921,6 +307317,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -306928,6 +307325,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_env_paths2 = __toESM(require_env_paths());
@@ -307067,6 +307465,7 @@ var search_policies = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var GetInput = external_exports.object({
@@ -307134,6 +307533,7 @@ var get_policy = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ChainInput = external_exports.object({
@@ -307142,12 +307542,12 @@ var ChainInput = external_exports.object({
     "How many top policies to fetch in full. Default 2 keeps response under ~16k tokens."
   )
 });
-function buildEvidenceResult(question, k, docs4) {
+function buildEvidenceResult(question, k, docs5) {
   const queryTokens = tokenize(question);
   return {
     question,
     k,
-    results: docs4.map((d) => ({
+    results: docs5.map((d) => ({
       number: d.number,
       title: d.title,
       url: d.landingUrl,
@@ -307192,8 +307592,8 @@ var chain_find_relevant_policies = {
         ]
       };
     }
-    const docs4 = await getPolicies(gate.accept.map((h) => h.slug));
-    const payload = buildEvidenceResult(input.question, input.k, docs4);
+    const docs5 = await getPolicies(gate.accept.map((h) => h.slug));
+    const payload = buildEvidenceResult(input.question, input.k, docs5);
     return {
       content: [
         {
@@ -307209,6 +307609,7 @@ var chain_find_relevant_policies = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var CiteInput = external_exports.object({
@@ -307236,6 +307637,7 @@ var cite_policy = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -307243,6 +307645,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TOKEN_SPLIT2 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
@@ -307331,6 +307734,7 @@ function getAllCalendarRows() {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_node_fs4 = require("node:fs");
@@ -307340,6 +307744,7 @@ var import_node_path4 = require("node:path");
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_node_crypto = require("node:crypto");
@@ -307352,6 +307757,7 @@ function contentHash(row) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var CALENDAR_SOURCES = [
@@ -307390,6 +307796,7 @@ function formatCitation(event, term, source_url) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var import_pdf_parse2 = __toESM(require_pdf_parse());
@@ -307398,6 +307805,7 @@ var import_pdf_parse2 = __toESM(require_pdf_parse());
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var MONTHS = {
@@ -307538,6 +307946,7 @@ function parseDateTable(html3, source) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TERM_INDEX_CONFIG = {
@@ -307694,6 +308103,7 @@ function capitalizeTerm(t) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function parseHousingEvents(html3) {
@@ -307753,6 +308163,7 @@ function parseHousingDate(raw) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var GRAD_PDF_HREF_RE = /\/sites\/www\.grad\.msstate\.edu\/files\/\d{4}-\d{2}\/[^"]+\.pdf$/i;
@@ -308286,6 +308697,7 @@ function buildNotes(matches, fallbackTriggered, term) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var GetMsuCalendarInput = external_exports.object({
@@ -308338,6 +308750,7 @@ var get_msu_calendar = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -308345,6 +308758,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TOKEN_SPLIT3 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
@@ -308425,6 +308839,7 @@ function searchCourses(query, limit = 10) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -308432,6 +308847,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var CATALOG_ROOTS = Object.freeze([
@@ -308545,6 +308961,7 @@ var search_msu_courses = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input2 = external_exports.object({ code: external_exports.string().min(1).max(MAX_QUERY_CHARS) }).strict();
@@ -308592,6 +309009,7 @@ var get_msu_course = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -308599,6 +309017,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function clampDepth(d) {
@@ -308723,6 +309142,7 @@ var get_msu_course_graph = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -308730,6 +309150,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function normalize(code) {
@@ -308901,6 +309322,7 @@ var plan_semester = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -308908,6 +309330,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -308915,6 +309338,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var EMERGENCY_ROOTS = Object.freeze([
@@ -309140,6 +309564,7 @@ function findRefugeArea(query) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var CORPUS2 = null;
@@ -309239,6 +309664,7 @@ var get_msu_emergency_guideline = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input6 = external_exports.object({}).strict();
@@ -309275,6 +309701,7 @@ var list_msu_emergency_types = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input7 = external_exports.object({ building_name: external_exports.string().min(1).max(MAX_QUERY_CHARS2) }).strict();
@@ -309331,6 +309758,7 @@ var find_msu_severe_weather_refuge = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input8 = external_exports.object({
@@ -309392,6 +309820,7 @@ var get_msu_emergency_contacts = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -309399,6 +309828,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -309406,6 +309836,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TOKEN_SPLIT5 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
@@ -309545,6 +309976,7 @@ function getCampuses() {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TUITION_ROOTS = Object.freeze([
@@ -309606,6 +310038,7 @@ var get_msu_tuition_rate = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input10 = external_exports.object({
@@ -309641,6 +310074,7 @@ var get_msu_enrollment_fees = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input11 = external_exports.object({
@@ -309682,6 +310116,7 @@ var find_msu_tuition_faq = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input12 = external_exports.object({}).strict();
@@ -309712,6 +310147,7 @@ var list_msu_tuition_campuses = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -309719,6 +310155,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -309726,6 +310163,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TOKEN_SPLIT6 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
@@ -309749,9 +310187,9 @@ function flattenStaffAsDoc(staff) {
   };
 }
 function indexInfoPages(info_pages, staff) {
-  const docs4 = [...info_pages];
-  if (staff.length > 0) docs4.push(flattenStaffAsDoc(staff));
-  infoDocs = docs4.map((row) => {
+  const docs5 = [...info_pages];
+  if (staff.length > 0) docs5.push(flattenStaffAsDoc(staff));
+  infoDocs = docs5.map((row) => {
     const titleTokens = tokenize6(row.title);
     const bodyTokens = tokenize6(row.body_markdown);
     return { row, titleTokens, bodyTokens, dl: titleTokens.length + bodyTokens.length };
@@ -309806,9 +310244,9 @@ function trigramScore(a, b) {
 function bm25SearchInfo(query, k, scope) {
   const qTokens = tokenize6(query);
   if (qTokens.length === 0) return [];
-  const docs4 = scope === "all" ? infoDocs : infoDocs.filter((d) => d.row.slug === scope);
+  const docs5 = scope === "all" ? infoDocs : infoDocs.filter((d) => d.row.slug === scope);
   const out = [];
-  for (const d of docs4) {
+  for (const d of docs5) {
     let s = 0;
     for (const q of qTokens) {
       const idfQ = idf6(q);
@@ -310012,6 +310450,7 @@ function getStaffToProgramsIndex() {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ONLINE_ROOTS = Object.freeze([
@@ -310072,6 +310511,7 @@ var list_online_programs = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input14 = external_exports.object({
@@ -310124,6 +310564,7 @@ var get_online_program = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input15 = external_exports.object({
@@ -310182,6 +310623,7 @@ var get_online_admissions_process = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input16 = external_exports.object({
@@ -310231,6 +310673,7 @@ var find_online_info = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input17 = external_exports.object({
@@ -310277,6 +310720,7 @@ var list_programs_by_staff = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -310284,6 +310728,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 function defaultCreditsFor(level) {
@@ -310475,6 +310920,7 @@ var match_online_program = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input19 = external_exports.object({
@@ -310527,6 +310973,7 @@ var estimate_program_cost = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -310534,6 +310981,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -310541,6 +310989,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var ALL_DOMAINS = Object.freeze([
@@ -310561,6 +311010,7 @@ var CITATION_DISCLAIMER = "Citations are matched against MSU's published corpora
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var CORPUS5 = null;
@@ -310923,6 +311373,7 @@ var citation_card = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 
@@ -310930,6 +311381,7 @@ init_define_TUITION_CORPUS();
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TOKEN_SPLIT8 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
@@ -311036,6 +311488,7 @@ function computeOpenStatus(location, now) {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var DINING_ROOTS = Object.freeze([
@@ -311099,6 +311552,7 @@ var list_msu_dining_locations = {
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var Input22 = external_exports.object({
@@ -311148,10 +311602,60 @@ var get_msu_dining_hours = {
   }
 };
 
+// src/hr/corpus.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+
+// src/hr/search.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+var TOKEN_SPLIT9 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
+function tokenize9(s) {
+  return s.normalize("NFKC").toLowerCase().split(TOKEN_SPLIT9).filter((t) => t.length > 0);
+}
+var docs4 = [];
+var df4 = /* @__PURE__ */ new Map();
+var avgLen4 = 0;
+function indexHrPages(pages) {
+  docs4 = pages.map((row) => {
+    const titleTokens = tokenize9(row.title);
+    const bodyTokens = tokenize9(row.body_markdown);
+    return { row, titleTokens, bodyTokens, dl: titleTokens.length + bodyTokens.length };
+  });
+  df4 = /* @__PURE__ */ new Map();
+  let total = 0;
+  for (const d of docs4) {
+    total += d.dl;
+    const seen = /* @__PURE__ */ new Set();
+    for (const t of [...d.titleTokens, ...d.bodyTokens]) {
+      if (seen.has(t)) continue;
+      seen.add(t);
+      df4.set(t, (df4.get(t) ?? 0) + 1);
+    }
+  }
+  avgLen4 = docs4.length > 0 ? total / docs4.length : 0;
+}
+
+// src/hr/corpus.ts
+var CORPUS6 = null;
+function setHrCorpus(c) {
+  CORPUS6 = c;
+  indexHrPages(c.pages);
+}
+
 // src/tools/health_check.ts
 init_define_COURSE_CORPUS();
 init_define_DINING_CORPUS();
 init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var HealthInput = external_exports.object({}).strict();
@@ -311331,6 +311835,18 @@ function loadBakedDiningCorpus() {
     log("warn", "no baked dining corpus available; dining tools will return empty results");
   }
 }
+function loadBakedHrCorpus() {
+  if (typeof define_HR_CORPUS_default !== "undefined" && define_HR_CORPUS_default) {
+    setHrCorpus(define_HR_CORPUS_default);
+    log("info", "hr corpus loaded", {
+      pages: define_HR_CORPUS_default.pages.length,
+      forms: define_HR_CORPUS_default.forms.length,
+      contacts: define_HR_CORPUS_default.contacts.length
+    });
+  } else {
+    log("warn", "no baked hr corpus available; hr tools will return empty results");
+  }
+}
 async function main() {
   const version2 = safeVersion() || "unknown";
   const gitSha = safeGitSha() || "unknown";
@@ -311409,6 +311925,7 @@ async function main() {
   loadBakedTuitionCorpus();
   loadBakedOnlineCorpus();
   loadBakedDiningCorpus();
+  loadBakedHrCorpus();
   const transport = new StdioServerTransport();
   await server.connect(transport);
   log("info", "msstate-policies-mcp ready");

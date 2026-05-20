@@ -654,11 +654,72 @@ async function scrapeDiningViaSubprocess() {
   return parsed;
 }
 
+async function scrapeHrViaSubprocess() {
+  const { execFileSync } = await import("node:child_process");
+  console.error("[build-worker-corpus] scraping hrm.msstate.edu...");
+  let raw;
+  try {
+    raw = execFileSync(
+      "npx",
+      ["--yes", "tsx", "scripts/_scrape-hr.ts"],
+      { cwd: process.cwd(), stdio: ["ignore", "pipe", "inherit"], maxBuffer: 32 * 1024 * 1024 },
+    );
+  } catch (err) {
+    throw new Error(
+      `hr scrape subprocess failed (${err.message ?? err}) — refusing to ship a poisoned HR corpus`,
+    );
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw.toString("utf8"));
+  } catch {
+    throw new Error(
+      "hr scrape subprocess produced unparseable JSON — refusing to ship a poisoned HR corpus",
+    );
+  }
+  if (!parsed || !Array.isArray(parsed.pages) || !Array.isArray(parsed.forms) || !Array.isArray(parsed.contacts) || !parsed.benefit_structured) {
+    throw new Error(
+      "hr scrape: malformed payload — refusing to ship a poisoned HR corpus",
+    );
+  }
+  if (parsed.pages.length < 15) {
+    throw new Error(
+      `hr scrape: only ${parsed.pages.length} pages (need >= 15) — refusing to ship a poisoned HR corpus`,
+    );
+  }
+  if (parsed.forms.length < 50) {
+    throw new Error(
+      `hr scrape: only ${parsed.forms.length} forms (need >= 50) — refusing to ship a poisoned HR corpus`,
+    );
+  }
+  if (parsed.contacts.length < 5) {
+    throw new Error(
+      `hr scrape: only ${parsed.contacts.length} contacts (need >= 5) — refusing to ship a poisoned HR corpus`,
+    );
+  }
+  if (!parsed.benefit_structured.leave) {
+    throw new Error(
+      "hr scrape: missing structured leave — refusing to ship a poisoned HR corpus",
+    );
+  }
+  if (!parsed.benefit_structured.retirement) {
+    throw new Error(
+      "hr scrape: missing structured retirement — refusing to ship a poisoned HR corpus",
+    );
+  }
+  console.error(
+    `[build-worker-corpus]   hr: ${parsed.pages.length} pages, ${parsed.forms.length} forms, ${parsed.contacts.length} contacts`,
+  );
+  return parsed;
+}
+
 async function main() {
   const skipCatalog = process.argv.includes("--skip-catalog");
   const skipCalendars = process.argv.includes("--skip-calendars");
   const skipDining = process.argv.includes("--skip-dining");
+  const skipHr = process.argv.includes("--skip-hr");
   const onlyDining = process.argv.includes("--only-dining");
+  if (skipHr) console.error("build-worker-corpus: --skip-hr enabled (reusing hr block from existing corpus)");
   console.error("build-worker-corpus: fetching index...");
   if (skipCatalog) console.error("build-worker-corpus: --skip-catalog enabled (reusing courses block)");
   if (skipCalendars) console.error("build-worker-corpus: --skip-calendars enabled (reusing calendar block from existing corpus)");
@@ -998,6 +1059,34 @@ process.stdout.write(JSON.stringify(breakdown));
       throw new Error("--skip-dining: no dining block on disk - refusing to ship a poisoned dining corpus");
     }
     out.dining_services = existingDining;
+  }
+
+  if (!skipHr) {
+    const hrPayload = await scrapeHrViaSubprocess();
+    out.hr_services = {
+      builtAt,
+      source: "https://www.hrm.msstate.edu",
+      pages: hrPayload.pages,
+      forms: hrPayload.forms,
+      contacts: hrPayload.contacts,
+      benefit_structured: hrPayload.benefit_structured,
+      parse_warnings_summary: hrPayload.parse_warnings_summary,
+    };
+  } else {
+    console.error("[build-worker-corpus] --skip-hr: reusing hr block from disk");
+    let existingHr = null;
+    try {
+      const prior = JSON.parse(readFileSync(outPath, "utf8"));
+      existingHr = prior.hr_services ?? null;
+    } catch (err) {
+      throw new Error(
+        `--skip-hr: failed to read existing corpus.json (${err.message ?? err}) — refusing to ship a poisoned HR corpus`,
+      );
+    }
+    if (!existingHr) {
+      throw new Error("--skip-hr: no hr block on disk — refusing to ship a poisoned HR corpus");
+    }
+    out.hr_services = existingHr;
   }
 
   // ---- v0.5.0: bake synonyms ---------------------------------------------

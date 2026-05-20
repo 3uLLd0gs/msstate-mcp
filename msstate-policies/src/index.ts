@@ -59,6 +59,8 @@ import { list_msu_dining_locations } from "./tools/list_msu_dining_locations.js"
 import { get_msu_dining_hours } from "./tools/get_msu_dining_hours.js";
 import { setDiningCorpus } from "./dining/corpus.js";
 import type { DiningCorpus } from "./dining/types.js";
+import { setHrCorpus } from "./hr/corpus.js";
+import type { HrCorpus } from "./hr/types.js";
 import { health_check } from "./tools/health_check.js";
 
 /**
@@ -144,6 +146,7 @@ declare const __EMERGENCY_CORPUS__: EmergencyCorpus | undefined;
 declare const __TUITION_CORPUS__: TuitionCorpus | undefined;
 declare const __ONLINE_CORPUS__: OnlineCorpus | undefined;
 declare const __DINING_CORPUS__: DiningCorpus | undefined;
+declare const __HR_CORPUS__: HrCorpus | undefined;
 
 function safeVersion(): string {
   return typeof __VERSION__ !== "undefined" ? __VERSION__ : "";
@@ -212,6 +215,19 @@ function loadBakedDiningCorpus(): void {
     });
   } else {
     log("warn", "no baked dining corpus available; dining tools will return empty results");
+  }
+}
+
+function loadBakedHrCorpus(): void {
+  if (typeof __HR_CORPUS__ !== "undefined" && __HR_CORPUS__) {
+    setHrCorpus(__HR_CORPUS__);
+    log("info", "hr corpus loaded", {
+      pages: __HR_CORPUS__.pages.length,
+      forms: __HR_CORPUS__.forms.length,
+      contacts: __HR_CORPUS__.contacts.length,
+    });
+  } else {
+    log("warn", "no baked hr corpus available; hr tools will return empty results");
   }
 }
 
@@ -307,6 +323,7 @@ async function main(): Promise<void> {
   loadBakedTuitionCorpus();
   loadBakedOnlineCorpus();
   loadBakedDiningCorpus();
+  loadBakedHrCorpus();
 
   const transport = new StdioServerTransport();
   await server.connect(transport);

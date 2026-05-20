@@ -22,6 +22,7 @@ let emergencyCorpus = null;
 let tuitionCorpus = null;
 let onlineCorpus = null;
 let diningCorpus = null;
+let hrCorpus = null;
 try {
   const j = JSON.parse(readFileSync(workerCorpusPath, "utf8"));
   courseCorpus = j.courses ?? null;
@@ -29,6 +30,7 @@ try {
   tuitionCorpus = j.tuition ?? null;
   onlineCorpus = j.online_education ?? null;
   diningCorpus = j.dining_services ?? null;
+  hrCorpus = j.hr_services ?? null;
 } catch {
   // fine — initial build before corpus.json exists.
 }
@@ -48,6 +50,7 @@ await build({
     __TUITION_CORPUS__: JSON.stringify(tuitionCorpus),
     __ONLINE_CORPUS__: JSON.stringify(onlineCorpus),
     __DINING_CORPUS__: JSON.stringify(diningCorpus),
+    __HR_CORPUS__: JSON.stringify(hrCorpus),
   },
   banner: {
     js: [

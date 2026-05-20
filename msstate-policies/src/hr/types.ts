@@ -41,9 +41,12 @@ export type HrFormCategory =
 export type HrFormFormat = "pdf" | "workflow" | "external_vendor";
 
 /**
- * Categories for get_msu_hr_benefit. Locked from initial reconnaissance
- * of /benefits/. Verify at first scrape; drop slugs that turn out to be
- * pure redirects (see Open Question #1 in the spec).
+ * Categories for get_msu_hr_benefit. Locked after live scrape (2026-05-20).
+ * Dropped: release_of_benefits_info (404), submit_forms_online (404).
+ * Occasionally-truncated pages (employee_assistance_program, employee_perks,
+ * new_employee_forms, tax_forms, manager_resources) are real pages that
+ * sometimes return antibot challenge responses mid-scrape — they are retained
+ * in the enum because they map to real hrm.msstate.edu URLs.
  */
 export type HrBenefitCategory =
   | "new_employee_forms"
@@ -55,8 +58,6 @@ export type HrBenefitCategory =
   | "tax_forms"
   | "dual_career_program"
   | "employee_holidays"
-  | "release_of_benefits_info"
-  | "submit_forms_online"
   | "retirement";
 
 export type HrParseWarning =
