@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// msstate-policies-mcp 1.2.5 dad63b7 built 2026-05-20T16:32:12.112Z
+// msstate-policies-mcp 1.2.6 c21e9c9 built 2026-05-20T16:56:05.043Z
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;

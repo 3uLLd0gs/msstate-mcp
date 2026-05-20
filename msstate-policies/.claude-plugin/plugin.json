@@ -1,6 +1,6 @@
 {
   "name": "msstate-policies",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Mississippi State University Operating Policies via MCP. Unofficial.",
   "mcpServers": {
     "msstate-policies": {

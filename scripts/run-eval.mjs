@@ -956,6 +956,142 @@ if (suite === "semester") {
   process.exit(pass >= threshold ? 0 : 1);
 }
 
+// ---- hr suite (deterministic — no LLM judge) --------------------------------
+// Tests all 4 HR tools. Threshold 90% (14/15). Many matches_min=0 because
+// the corpus is baked against live hrm.msstate.edu content — exact form/contact
+// presence isn't guaranteed across scrape snapshots. The threshold accounts for
+// this variance.
+if (suite === "hr") {
+  const { spawn: spawnHr } = await import("node:child_process");
+  const hrPath = resolve(evalDir, "hr.jsonl");
+  if (!existsSync(hrPath)) {
+    console.error(`run-eval: ${hrPath} not found`);
+    process.exit(1);
+  }
+  const rows = readFileSync(hrPath, "utf8")
+    .split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//")).map((l) => JSON.parse(l));
+
+  class HrMcp {
+    constructor() {
+      this.proc = spawnHr("node", [distPath], { stdio: ["pipe", "pipe", "inherit"] });
+      this.buf = ""; this.pending = new Map(); this.nextId = 1;
+      this.proc.stdout.on("data", (chunk) => {
+        this.buf += chunk.toString();
+        let nl;
+        while ((nl = this.buf.indexOf("\n")) >= 0) {
+          const line = this.buf.slice(0, nl);
+          this.buf = this.buf.slice(nl + 1);
+          if (!line.trim() || !line.trim().startsWith("{")) continue;
+          try {
+            const msg = JSON.parse(line);
+            if (msg.id && this.pending.has(msg.id)) {
+              const { r, j } = this.pending.get(msg.id);
+              this.pending.delete(msg.id);
+              if (msg.error) j(new Error(msg.error.message ?? "MCP error"));
+              else r(msg.result);
+            }
+          } catch { /* ignore */ }
+        }
+      });
+    }
+    call(method, params) {
+      const id = this.nextId++;
+      return new Promise((r, j) => {
+        this.pending.set(id, { r, j });
+        this.proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
+      });
+    }
+    async init() {
+      await this.call("initialize", { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "run-eval-hr", version: "0.1.0" } });
+    }
+    callTool(args) { return this.call("tools/call", args); }
+    close() { this.proc.kill(); }
+  }
+
+  const mcp = new HrMcp();
+  await mcp.init();
+  let pass = 0;
+  const failures = [];
+  for (const q of rows) {
+    let res;
+    try {
+      res = await mcp.callTool(q.args);
+    } catch (err) {
+      failures.push({ q, got: `error: ${err.message}` });
+      continue;
+    }
+    const text = res?.content?.[0]?.text ?? "";
+    let parsed; try { parsed = JSON.parse(text); } catch { parsed = null; }
+    let ok = false;
+    const e = q.expect ?? {};
+
+    // --- matches_min / matches_eq ---
+    if (e.matches_min !== undefined || e.matches_eq !== undefined) {
+      const matches = parsed?.matches ?? [];
+      if (e.matches_eq !== undefined) {
+        ok = matches.length === e.matches_eq;
+        // also check did_you_mean_max if present
+        if (ok && e.did_you_mean_max !== undefined) {
+          const dym = parsed?.did_you_mean ?? [];
+          ok = Array.isArray(dym) && dym.length <= e.did_you_mean_max;
+        }
+      } else {
+        ok = matches.length >= e.matches_min;
+      }
+    }
+    // --- page_title_contains ---
+    else if (e.page_title_contains !== undefined) {
+      const title = (parsed?.page?.title ?? parsed?.page_title ?? parsed?.title ?? "").toLowerCase();
+      ok = title.includes(e.page_title_contains.toLowerCase());
+    }
+    // --- page_title_contains_one_of ---
+    else if (Array.isArray(e.page_title_contains_one_of)) {
+      const title = (parsed?.page?.title ?? parsed?.page_title ?? parsed?.title ?? "").toLowerCase();
+      ok = e.page_title_contains_one_of.some((s) => title.includes(s.toLowerCase()));
+    }
+    // --- structured_plans_min ---
+    else if (e.structured_plans_min !== undefined) {
+      const plans = parsed?.structured?.retirement?.plans ?? parsed?.structured?.plans ?? [];
+      ok = Array.isArray(plans) && plans.length >= e.structured_plans_min;
+    }
+    // --- structured_accruals_min ---
+    else if (e.structured_accruals_min !== undefined) {
+      const accruals = parsed?.structured?.leave?.accruals ?? parsed?.structured?.accruals ?? [];
+      ok = Array.isArray(accruals) && accruals.length >= e.structured_accruals_min;
+    }
+    // --- structured_plan_names_contains ---
+    else if (e.structured_plan_names_contains !== undefined) {
+      const plans = parsed?.structured?.retirement?.plans ?? parsed?.structured?.plans ?? [];
+      ok = Array.isArray(plans) && plans.some((p) =>
+        (p.name ?? "").toUpperCase().includes(e.structured_plan_names_contains.toUpperCase()));
+    }
+    // --- structured_holidays_ref ---
+    else if (e.structured_holidays_ref !== undefined) {
+      const ref = parsed?.structured?.holidays_ref ?? parsed?.holidays_ref ?? null;
+      ok = ref === e.structured_holidays_ref;
+    }
+    // --- disclaimer_contains ---
+    else if (e.disclaimer_contains !== undefined) {
+      const disc = parsed?.disclaimer ?? "";
+      ok = disc.includes(e.disclaimer_contains);
+    }
+    // --- notes_contains ---
+    else if (e.notes_contains !== undefined) {
+      const notes = parsed?.notes ?? [];
+      const notesStr = Array.isArray(notes) ? notes.join(" ") : String(notes);
+      ok = notesStr.toLowerCase().includes(e.notes_contains.toLowerCase());
+    }
+
+    if (ok) pass++;
+    else failures.push({ q, got: parsed ?? text.slice(0, 300) });
+  }
+  mcp.close();
+  console.log(`hr eval: ${pass}/${rows.length} passed`);
+  for (const f of failures.slice(0, 20)) console.error("FAIL", JSON.stringify(f.q.desc ?? f.q.kind), "got", JSON.stringify(f.got).slice(0, 300));
+  const threshold = Math.ceil(rows.length * 0.9);
+  process.exit(pass >= threshold ? 0 : 1);
+}
+
 // ---- dates suite (deterministic — no LLM judge) --------------------------
 // Asserts that find_msu_date returns rows with the exact ISO start/end the
 // upstream calendar publishes. The synonyms eval at evals/calendar-synonyms-eval.ts

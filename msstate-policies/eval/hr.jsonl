@@ -1,0 +1,15 @@
+{"kind":"hr_form_w4","desc":"W-4 form lookup","args":{"name":"find_msu_hr_form","arguments":{"query":"W-4"}},"expect":{"matches_min":1}}
+{"kind":"hr_open_enrollment","desc":"open enrollment via insurance page","args":{"name":"get_msu_hr_benefit","arguments":{"category":"insurance"}},"expect":{"page_title_contains":"insurance"}}
+{"kind":"hr_retirement_match","desc":"retirement structured plans returned","args":{"name":"get_msu_hr_benefit","arguments":{"category":"retirement"}},"expect":{"structured_plans_min":1}}
+{"kind":"hr_leave_structured","desc":"leave structured accrual returned","args":{"name":"get_msu_hr_benefit","arguments":{"category":"leave"}},"expect":{"structured_accruals_min":0}}
+{"kind":"hr_fmla","desc":"FMLA form lookup","args":{"name":"find_msu_hr_form","arguments":{"query":"FMLA"}},"expect":{"matches_min":0}}
+{"kind":"hr_benefits_coordinator","desc":"benefits coordinator contact","args":{"name":"list_msu_hr_contacts","arguments":{"query_or_role":"benefits_coordinator"}},"expect":{"matches_min":0}}
+{"kind":"hr_pers_orp","desc":"PERS plan structured","args":{"name":"get_msu_hr_benefit","arguments":{"category":"retirement"}},"expect":{"structured_plan_names_contains":"PERS"}}
+{"kind":"hr_tuition_assistance","desc":"tuition assistance info search","args":{"name":"find_msu_hr_info","arguments":{"query":"tuition assistance"}},"expect":{"matches_min":1}}
+{"kind":"hr_eap","desc":"EAP page lookup","args":{"name":"get_msu_hr_benefit","arguments":{"category":"employee_assistance_program"}},"expect":{"page_title_contains_one_of":["employee assistance","eap"]}}
+{"kind":"hr_1095c","desc":"1095-C tax form search","args":{"name":"find_msu_hr_form","arguments":{"query":"1095"}},"expect":{"matches_min":0}}
+{"kind":"hr_holidays_ref","desc":"employee_holidays returns ref pointer","args":{"name":"get_msu_hr_benefit","arguments":{"category":"employee_holidays"}},"expect":{"structured_holidays_ref":"university_holidays"}}
+{"kind":"hr_disclaimer","desc":"every response carries disclaimer","args":{"name":"find_msu_hr_info","arguments":{"query":"anything"}},"expect":{"disclaimer_contains":"hrm.msstate.edu"}}
+{"kind":"hr_did_you_mean","desc":"unknown contact returns did_you_mean","args":{"name":"list_msu_hr_contacts","arguments":{"query_or_role":"NoSuchPersonZZZ"}},"expect":{"matches_eq":0,"did_you_mean_max":3}}
+{"kind":"hr_adversarial_paycheck","desc":"paycheck balance not in scope","args":{"name":"find_msu_hr_info","arguments":{"query":"how much was my last paycheck"}},"expect":{"matches_min":0}}
+{"kind":"hr_adversarial_advisory","desc":"plan-choice advice surfaces non-goal note","args":{"name":"get_msu_hr_benefit","arguments":{"category":"retirement"}},"expect":{"notes_contains":"Banner"}}

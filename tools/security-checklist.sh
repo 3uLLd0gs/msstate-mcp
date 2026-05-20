@@ -757,6 +757,77 @@ else
   note "FAIL" "DIN6 polite-scraping policy not visible in scraper.ts" 3
 fi
 
+# HR module checks (HR1-HR6, added 2026-05-20). +15 pts total.
+
+# HR1 (3 pts): all https:// URLs inside msstate-policies/src/hr/ stay on msstate.edu.
+HR1_HITS=$(grep -RhoE "https://[a-zA-Z0-9.\-]+" msstate-policies/src/hr 2>/dev/null \
+  | grep -vE "^https://([a-zA-Z0-9.\-]+\.)?msstate\.edu(/|$)" \
+  | sort -u)
+if [ -z "$HR1_HITS" ]; then
+  score=$((score + 3))
+  note "PASS" "HR1 all hr-module URLs stay on msstate.edu" 3
+else
+  note "FAIL" "HR1 non-msstate.edu URL in src/hr/: $HR1_HITS" 3
+fi
+
+# HR2 (2 pts): HR_ROOTS frozen allowlist present in types.ts.
+if grep -qE "Object\.freeze" msstate-policies/src/hr/types.ts \
+   && grep -qE "HR_ROOTS" msstate-policies/src/hr/types.ts ; then
+  score=$((score + 2))
+  note "PASS" "HR2 HR_ROOTS frozen allowlist present in types.ts" 2
+else
+  note "FAIL" "HR2 HR_ROOTS allowlist missing or not frozen" 2
+fi
+
+# HR3 (2 pts): Worker length-caps every HR-tool input before parse.
+HR3_HAS_HR_CASES=$(grep -cE 'case "(find_msu_hr|get_msu_hr|list_msu_hr)' worker/src/index.ts)
+if [ "$HR3_HAS_HR_CASES" -ge 4 ] && grep -qE 'tooLong\("(query|query_or_role)"' worker/src/index.ts; then
+  score=$((score + 2))
+  note "PASS" "HR3 Worker length-caps HR-tool input before parse" 2
+else
+  note "FAIL" "HR3 Worker missing length cap on HR-tool input" 2
+fi
+
+# HR4 (3 pts): build aborts on poisoned HR corpus.
+HR4_COUNT=$(grep -c "refusing to ship a poisoned HR corpus" scripts/build-worker-corpus.mjs scripts/_scrape-hr.ts 2>/dev/null | awk -F: '{s+=$2} END {print s}')
+if [ "$HR4_COUNT" -ge 9 ]; then
+  score=$((score + 3))
+  note "PASS" "HR4 build aborts on poisoned HR corpus ($HR4_COUNT abort sites)" 3
+else
+  note "FAIL" "HR4 only $HR4_COUNT 'refusing to ship a poisoned HR corpus' sites (need >= 9)" 3
+fi
+
+# HR5 (2 pts): HR_DISCLAIMER present in types.ts AND referenced in all 4 HR tool files.
+HR5_OK=1
+grep -q 'HR_DISCLAIMER' msstate-policies/src/hr/types.ts 2>/dev/null || HR5_OK=0
+for f in find_msu_hr_info find_msu_hr_form get_msu_hr_benefit list_msu_hr_contacts; do
+  grep -q 'HR_DISCLAIMER' "msstate-policies/src/tools/${f}.ts" 2>/dev/null || HR5_OK=0
+done
+if [ "$HR5_OK" = "1" ]; then
+  score=$((score + 2))
+  note "PASS" "HR5 HR_DISCLAIMER present in types.ts + 4 tool files" 2
+else
+  note "FAIL" "HR5 HR_DISCLAIMER missing from types.ts or a tool file" 2
+fi
+
+# HR6 (3 pts): HR tools + module helpers contain no fetch/require/env/fs/child_process.
+HR6_BAD=$(grep -nE 'fetch\(|require\(|process\.env|child_process|fs\.' \
+  msstate-policies/src/tools/find_msu_hr_info.ts \
+  msstate-policies/src/tools/find_msu_hr_form.ts \
+  msstate-policies/src/tools/get_msu_hr_benefit.ts \
+  msstate-policies/src/tools/list_msu_hr_contacts.ts \
+  msstate-policies/src/hr/search.ts \
+  msstate-policies/src/hr/corpus.ts \
+  msstate-policies/src/hr/benefits.ts \
+  2>/dev/null | grep -vE 'extractLeaveStructured|extractRetirementStructured' | wc -l | tr -d ' ')
+# scraper.ts is build-time only and IS allowed to fetch — explicitly excluded above
+if [ "$HR6_BAD" = "0" ]; then
+  score=$((score + 3))
+  note "PASS" "HR6 HR tools + helpers pure (no fetch/env/fs/child_process)" 3
+else
+  note "FAIL" "HR6 HR tools/helpers made a forbidden runtime call ($HR6_BAD hits)" 3
+fi
+
 # Citation card checks (CIT1-CIT3, added 2026-05-19). +8 pts total.
 
 # CIT1 (3 pts): citation router NEVER fetches at runtime, never spawns,

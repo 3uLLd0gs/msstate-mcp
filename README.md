@@ -4,7 +4,7 @@
 
 > ⚠️ **Unofficial.** Not affiliated with, endorsed by, or sponsored by Mississippi State University. Always verify against the official MSU source before acting on any answer — see [Always double-check](#always-double-check).
 
-**29 MCP tools across 7 MSU content domains, plus a trust-surface meta-tool.** Current version: **v1.2.5** (2026-05-19). Works with Claude, ChatGPT, Cursor, Claude Desktop, Windsurf, Zed, the OpenAI API, and the Claude Code plugin marketplace. The hosted Cloudflare Worker ships routing instructions over MCP — the model picks the right tool without per-session prompting.
+**33 MCP tools across 8 MSU content domains, plus a trust-surface meta-tool.** Current version: **v1.2.6** (2026-05-20). Works with Claude, ChatGPT, Cursor, Claude Desktop, Windsurf, Zed, the OpenAI API, and the Claude Code plugin marketplace. The hosted Cloudflare Worker ships routing instructions over MCP — the model picks the right tool without per-session prompting.
 
 | Domain | Coverage | Source |
 |---|---|---|
@@ -15,7 +15,8 @@
 | **Tuition & fees** | 74 rate rows × 5 campuses + 23 fees + 14 FAQs | `controller.msstate.edu` + `vetmed.msstate.edu` |
 | **Online programs + matcher** | 114 programs + admissions + 23 staff + 5 support pages + profile-fit + cost rollup | `online.msstate.edu` |
 | **Dining** | 24 venues + per-day hours + live open-now status | `dining.msstate.edu` → `msstatedining.mydininghub.com` |
-| **Citation card (meta)** | Splits answer text → routes each claim → returns receipts across all 7 corpora | all of the above |
+| **HR / employees** | ~16 HR pages + ~138 forms + ~28 contacts + structured leave/retirement | `hrm.msstate.edu` |
+| **Citation card (meta)** | Splits answer text → routes each claim → returns receipts across all 8 corpora | all of the above |
 
 ---
 
@@ -42,6 +43,12 @@
 **Anyone, on safety**
 - *"Severe weather refuge for McCool Hall?"* → building-aware refuge area + 911 reminder on every code path
 - *"What's the number for MSU PD?"* → 662-325-2121, with structured contact metadata
+
+**HR / employees**
+- *"What insurance options does MSU offer employees?"* → insurance page content + structured plan highlights
+- *"Where do I find the FMLA leave form?"* → form catalog lookup with URL and format
+- *"Who handles benefits coordination in HR?"* → contact directory with role-keyword resolver
+- *"What retirement plans are available to MSU staff?"* → structured plan list (PERS/ORP) + contribution notes
 
 **The trust surface (`citation_card`) works on any of these answers** — pass the model's reply back through `citation_card(text)` and get one card per claim with `source_url`, `last_updated`, `confidence`, and `reason`. Claims it can't trace to an MSU page get `confidence: "none"` with `null` URL — never a fabricated citation.
 
@@ -96,7 +103,7 @@ Fastest path. Works in the browser and Claude iOS/Android. Requires a paid Claud
 1. Sign in at <https://claude.ai>
 2. **Settings → Connectors → Add custom connector**
 3. **Name:** `MSU` &nbsp; **URL:** `https://msstate-policies-mcp.mminsub90.workers.dev/mcp`
-4. Save. You should see **29 tools** appear.
+4. Save. You should see **33 tools** appear.
 5. New chat, enable the connector, ask a question.
 
 Mobile apps pick up the connector automatically once set up on web.
@@ -108,7 +115,7 @@ Same flow as claude.ai. Free-tier ChatGPT can't add connectors — use the [Open
 1. Sign in at <https://chatgpt.com>
 2. **Settings → Connectors → Add custom connector**
 3. **Name:** `MSU` &nbsp; **URL:** `https://msstate-policies-mcp.mminsub90.workers.dev/mcp`
-4. Save → 29 tools available.
+4. Save → 33 tools available.
 
 ChatGPT routing used to be hit-or-miss because there was no way to inject a system prompt through the connector. Since v0.8.0 the server provides routing rules via MCP's `InitializeResult.instructions` field, so GPT picks the right tool out of the box.
 
@@ -151,7 +158,7 @@ You need [Node.js 18+](https://nodejs.org).
 
 **3.** Fully quit the client (Cmd+Q / right-click tray → Quit) and reopen.
 
-**4.** Verify the `msstate-policies` server shows **29 tools**. First call takes ~5 seconds (cold fetch); later calls reuse cached data.
+**4.** Verify the `msstate-policies` server shows **33 tools**. First call takes ~5 seconds (cold fetch); later calls reuse cached data.
 
 Ready-to-paste snippet at [`examples/claude_desktop_config.json`](examples/claude_desktop_config.json).
 
@@ -201,7 +208,7 @@ Free claude.ai can't add MCP connectors. Use a curated **starter zip** of 22 hig
 
 ---
 
-## The 29 tools
+## The 33 tools
 
 | Tool | Use it for |
 |---|---|
@@ -239,6 +246,11 @@ Free claude.ai can't add MCP connectors. Use a curated **starter zip** of 22 hig
 | **Dining (2)** | |
 | `list_msu_dining_locations` | Browse/filter dining venues; open-now filter; substring match. Returns 24 venues with today's hours. |
 | `get_msu_dining_hours` | Full per-venue hours (all 7 days) + `status_now` (open / closed / unknown) computed in America/Chicago. Slug or fuzzy name. |
+| **HR (4, v1.2.6)** | |
+| `find_msu_hr_info` | BM25 search across HR pages (benefits, retirement, onboarding, forms, about). Returns top-k page snippets with source URLs and the HR disclaimer. |
+| `find_msu_hr_form` | Search the ~138-form catalog by keyword (e.g., "W-4", "FMLA", "1095"). Returns form name, category, URL, and format (PDF/workflow/external). |
+| `get_msu_hr_benefit` | Hybrid page + structured data for a benefit category (insurance, leave, retirement, EAP, employee_holidays, etc.). Structured blocks for leave accruals, retirement plan names + contribution percentages, and holidays pointer. |
+| `list_msu_hr_contacts` | Directory lookup over ~28 HR contacts with role-keyword filtering and did_you_mean suggestions for no-match queries. |
 | **Citation card (1 — meta-tool)** | |
 | `citation_card` | **v1.2.3.** Given any answer `text`, splits it into sentence-level claims, routes each claim to one of the 7 corpora via keyword heuristics (overridable via `domain_hints`), delegates to the matching per-corpus search helper, returns one card per claim — `{claim, domain, source_url, source_title, last_updated, snippet, confidence, reason}`. `confidence='none'` cards carry null URL — **never a fabricated citation**. |
 | **Diagnostic (1)** | |
@@ -441,7 +453,9 @@ Self-hosters rebuilding the corpus additionally need `ANTHROPIC_API_KEY` for the
 | Dates (manual) | 13 ISO-date assertions across spring break / Thanksgiving / Labor Day / finals / classes-begin / graduation | 13 / 13 |
 | Adversarial (CI-gated) | 13 moat-defense cases across online / emergency / tuition / courses | 13 / 13 |
 
-**Security score: 315 / 315** — `tools/security-checklist.sh` gates on `>= 100` in CI; current head must be at the documented target. See [`CLAUDE.md`](CLAUDE.md) § Security notes for the per-version history (192 → 220 → 230 → 235 → 245 → 257 → 269 → 284 → 292 → 300 → 310 → 315).
+| **HR module (v1.2.6)** | 15 questions (form lookup / benefit page / structured leave + retirement / contact resolver / disclaimer / adversarial) | 14 / 15 |
+
+**Security score: 330 / 330** — `tools/security-checklist.sh` gates on `>= 100` in CI; current head must be at the documented target. See [`CLAUDE.md`](CLAUDE.md) § Security notes for the per-version history (192 → 220 → 230 → 235 → 245 → 257 → 269 → 284 → 292 → 300 → 310 → 315 → 330).
 
 Run locally:
 
@@ -455,6 +469,7 @@ node ../scripts/run-eval.mjs --suite=online                   # online (includes
 node ../scripts/run-eval.mjs --suite=dining                   # dining
 node ../scripts/run-eval.mjs --suite=citation                 # citation card
 node ../scripts/run-eval.mjs --suite=semester                 # semester planner
+node ../scripts/run-eval.mjs --suite=hr                       # HR module
 node ../scripts/run-eval.mjs --suite=dates                    # dates (manual — live-scrapes calendars)
 node ../scripts/run-eval.mjs --suite=adversarial              # adversarial moat defense (CI-gated)
 ```

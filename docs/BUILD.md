@@ -48,7 +48,7 @@ msstate-mcp/                              # repo root = Claude Code marketplace
 │   ├── run-eval.mjs                      # MCP-driven eval harness
 │   └── sync-version.mjs                  # syncs package.json -> plugin.json
 ├── worker/                               # Cloudflare Worker variant (HTTP/JSON-RPC)
-│   ├── src/index.ts                      # MCP-over-HTTP, all 29 tools, BM25 only
+│   ├── src/index.ts                      # MCP-over-HTTP, all 33 tools, BM25 only
 │   ├── corpus.json                       # pre-extracted policies + academic_calendar block
 │   ├── wrangler.toml                     # Cloudflare deploy config
 │   ├── package.json                      # devDeps: wrangler, workers-types
@@ -72,7 +72,7 @@ msstate-mcp/                              # repo root = Claude Code marketplace
     │   ├── index.js                      # COMMITTED bundle (~14 MB)
     │   └── embeddings.json               # COMMITTED embeddings (~24 MB)
     └── src/
-        ├── index.ts                      # MCP server entry (stdio) — registers all 29 tools
+        ├── index.ts                      # MCP server entry (stdio) — registers all 33 tools
         ├── log.ts                        # stderr-only structured logger
         ├── types.ts                      # PolicyEntry, PolicyDocument, PolicyIndex, HealthState
         ├── cache.ts                      # TTLCache<T> (mem + opt-in disk)
@@ -976,3 +976,26 @@ SERVER_INSTRUCTIONS rule 3 expanded to mention the planner. New eval
 suite at eval/semester.jsonl (12 cases, 90% gate; current pass rate 12/12).
 Tool count 28 -> 29. Security score 310 -> 315 (+5 via new CAT5 check on
 planner purity + input caps).
+
+### v1.2.6 (2026-05-20) — HR module
+
+Adds 4 new tools over a new baked `hr_services` corpus block scraped from
+hrm.msstate.edu: `find_msu_hr_info` (BM25 across HR pages),
+`find_msu_hr_form` (catalog over ~138 forms), `get_msu_hr_benefit` (hybrid
+page + structured for leave/retirement/holidays_ref pointer),
+`list_msu_hr_contacts` (directory with role-keyword + did_you_mean).
+
+No corpus-rule expansion needed — hrm.msstate.edu is already *.msstate.edu
+(we already scrape /benefits/holidays/ for the calendar). Adds
+w.msstate.edu/hrm/online-files/ to HR_ROOTS for hosted form PDFs.
+
+Build-time scraper (`scripts/_scrape-hr.ts`) with polite policy (UA pool,
+1500-3500ms jitter, retry with backoff, sequential). New eval suite
+`eval/hr.jsonl` (15 cases, 90% gate; current pass rate 14/15 — one EAP
+page WAF-blocked at scrape time, noted in types.ts). Worker mirror inlines
+all 4 dispatchers + helpers with `Hr*Worker` suffix. SERVER_INSTRUCTIONS
+rule 9 added on both surfaces.
+
+Tool count 29 -> 33. Security score 315 -> 330 (+15 via HR1-HR6: URL
+allowlist, frozen HR_ROOTS, Worker length caps, build-time corpus aborts,
+HR_DISCLAIMER consistency, runtime purity of tools + helpers).
