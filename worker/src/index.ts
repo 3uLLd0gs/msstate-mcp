@@ -1716,6 +1716,177 @@ const PLAN_NON_GOAL_NOTES = [
   "Plan does NOT predict admission to restricted courses (e.g., major-restricted, instructor-permission).",
 ];
 
+// ---- HR module (inline mirror of src/hr/) ----------------------------------
+// Re-implemented here because the Worker is a separate bundle from
+// msstate-policies/. Keep field/accessor names aligned with the worker's own
+// corpus accessors. When updating the stdio HR module, mirror the changes here.
+
+type HrScopeWorker = "benefits" | "retirement" | "onboarding" | "manager_resources" | "learn_grow" | "forms" | "about";
+type HrFormCategoryWorker = "benefits" | "compensation" | "development" | "employment" | "student_affairs";
+type HrFormFormatWorker = "pdf" | "workflow" | "external_vendor";
+
+interface HrPageWorker { slug: string; scope: HrScopeWorker; title: string; url: string; body_markdown: string; retrieved_at: string; parse_warnings: string[]; }
+interface HrFormWorker { name: string; category: HrFormCategoryWorker; url: string; format: HrFormFormatWorker; retrieved_at: string; }
+interface HrContactWorker { name: string; title: string; email: string | null; phone: string | null; office: string; role_keywords: string[]; retrieved_at: string; }
+
+interface HrServicesBlock {
+  builtAt: string;
+  source: string;
+  pages: HrPageWorker[];
+  forms: HrFormWorker[];
+  contacts: HrContactWorker[];
+  benefit_structured: { leave: unknown; retirement: unknown; holidays_ref: "university_holidays" };
+  parse_warnings_summary: Record<string, number>;
+}
+
+const HR: HrServicesBlock | null =
+  (corpus as unknown as { hr_services?: HrServicesBlock }).hr_services ?? null;
+
+const HR_DISCLAIMER_WORKER =
+  "HR benefits, forms, retirement plans, and contact details on hrm.msstate.edu can change between releases. Accrual rates, contribution percentages, and open-enrollment windows are particularly time-sensitive — verify against the source URL before relying on a specific figure for a financial or benefits decision. For personal balances and current enrollment, log in to Banner via my.msstate.edu.";
+
+const HR_NON_GOAL_NOTES_WORKER = [
+  "This tool returns the published benefits page content + structured highlights where extractable. It does NOT return personal balances (sick days used, retirement balance, current enrollment) — those live in Banner, log in at my.msstate.edu.",
+  "Structured fields (leave accrual, retirement contribution %) are extracted from MSU's page at corpus-build time and may lag the live site. For financial / benefits decisions, verify against the source URL.",
+  "This tool does NOT submit enrollment changes. Use the form / portal linked from the page to make changes.",
+];
+
+// BM25 over HrPageWorker — mirrors src/hr/search.ts indexHrPages + bm25SearchHrPages
+const HR_TOKEN_SPLIT_W = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
+const HR_BM25_K1_W = 1.2;
+const HR_BM25_B_W = 0.75;
+const HR_FIELD_WEIGHTS_W = { title: 3, body: 1 };
+
+function hrTokenize(s: string): string[] {
+  return s.normalize("NFKC").toLowerCase().split(HR_TOKEN_SPLIT_W).filter((t) => t.length > 0);
+}
+
+interface IndexedHrDocWorker { row: HrPageWorker; titleTokens: string[]; bodyTokens: string[]; dl: number; }
+
+let hrDocs: IndexedHrDocWorker[] = [];
+let hrDf = new Map<string, number>();
+let hrAvgLen = 0;
+let hrIndexed = false;
+
+function ensureHrIndexed(): void {
+  if (hrIndexed) return;
+  if (!HR) { hrIndexed = true; return; }
+  hrDocs = HR.pages.map((row) => {
+    const titleTokens = hrTokenize(row.title);
+    const bodyTokens = hrTokenize(row.body_markdown);
+    return { row, titleTokens, bodyTokens, dl: titleTokens.length + bodyTokens.length };
+  });
+  hrDf = new Map();
+  let total = 0;
+  for (const d of hrDocs) {
+    total += d.dl;
+    const seen = new Set<string>();
+    for (const t of [...d.titleTokens, ...d.bodyTokens]) {
+      if (seen.has(t)) continue;
+      seen.add(t);
+      hrDf.set(t, (hrDf.get(t) ?? 0) + 1);
+    }
+  }
+  hrAvgLen = hrDocs.length > 0 ? total / hrDocs.length : 0;
+  hrIndexed = true;
+}
+
+function hrIdf(token: string): number {
+  const n = hrDocs.length;
+  const dfi = hrDf.get(token) ?? 0;
+  if (dfi === 0 || n === 0) return 0;
+  return Math.log(1 + (n - dfi + 0.5) / (dfi + 0.5));
+}
+
+function hrBm25Term(tf: number, dl: number, idfV: number): number {
+  if (tf <= 0) return 0;
+  const denom = tf + HR_BM25_K1_W * (1 - HR_BM25_B_W + (HR_BM25_B_W * dl) / (hrAvgLen || 1));
+  return idfV * ((tf * (HR_BM25_K1_W + 1)) / denom);
+}
+
+function hrCountOf(token: string, arr: string[]): number {
+  let c = 0;
+  for (const t of arr) if (t === token) c++;
+  return c;
+}
+
+function bm25SearchHrPagesWorker(query: string, k: number, scope: HrScopeWorker | "all"): { row: HrPageWorker; score: number }[] {
+  ensureHrIndexed();
+  const qTokens = hrTokenize(query);
+  if (qTokens.length === 0) return [];
+  const docs = scope === "all" ? hrDocs : hrDocs.filter((d) => d.row.scope === scope);
+  const out: { row: HrPageWorker; score: number }[] = [];
+  for (const d of docs) {
+    let s = 0;
+    for (const q of qTokens) {
+      const idfQ = hrIdf(q);
+      if (idfQ === 0) continue;
+      s += HR_FIELD_WEIGHTS_W.title * hrBm25Term(hrCountOf(q, d.titleTokens), d.dl, idfQ);
+      s += HR_FIELD_WEIGHTS_W.body * hrBm25Term(hrCountOf(q, d.bodyTokens), d.dl, idfQ);
+    }
+    if (s > 0) out.push({ row: d.row, score: s });
+  }
+  out.sort((a, b) => b.score - a.score);
+  return out.slice(0, Math.max(1, Math.min(k, out.length)));
+}
+
+function filterHrFormsWorker(req: { query?: string; category?: HrFormCategoryWorker | "all"; limit?: number }): { matches: HrFormWorker[]; total: number; filtered_total: number } {
+  const forms = HR?.forms ?? [];
+  let filtered = forms;
+  if (req.category && req.category !== "all") filtered = filtered.filter((f) => f.category === req.category);
+  if (req.query && req.query.trim().length > 0) {
+    const q = req.query.trim().toLowerCase();
+    filtered = filtered.filter((f) => f.name.toLowerCase().includes(q));
+  }
+  const limit = Math.max(1, Math.min(req.limit ?? 10, 50));
+  return { matches: filtered.slice(0, limit), total: forms.length, filtered_total: filtered.length };
+}
+
+function hrTrigrams(s: string): Set<string> {
+  const padded = ` ${s.toLowerCase()} `;
+  const out = new Set<string>();
+  for (let i = 0; i <= padded.length - 3; i++) out.add(padded.slice(i, i + 3));
+  return out;
+}
+
+function hrTrigramScore(a: string, b: string): number {
+  const A = hrTrigrams(a);
+  const B = hrTrigrams(b);
+  if (A.size === 0 || B.size === 0) return 0;
+  let inter = 0;
+  for (const t of A) if (B.has(t)) inter++;
+  const union = A.size + B.size - inter;
+  return union === 0 ? 0 : inter / union;
+}
+
+function resolveHrContactWorker(query: string): { matches: HrContactWorker[]; did_you_mean: string[] } {
+  const contacts = HR?.contacts ?? [];
+  const q = query.trim().toLowerCase();
+  if (q.length === 0) return { matches: contacts.slice(0, 20), did_you_mean: [] };
+  const direct: HrContactWorker[] = [];
+  for (const c of contacts) {
+    if (c.role_keywords.some((k) => k.toLowerCase() === q || k.toLowerCase().includes(q))) { direct.push(c); continue; }
+    if (c.name.toLowerCase().includes(q)) { direct.push(c); continue; }
+  }
+  if (direct.length > 0) return { matches: direct, did_you_mean: [] };
+  const scored = contacts.map((c) => ({ name: c.name, score: hrTrigramScore(q, c.name) }));
+  scored.sort((a, b) => b.score - a.score);
+  return { matches: [], did_you_mean: scored.filter((s) => s.score > 0.2).slice(0, 3).map((s) => s.name) };
+}
+
+const HR_BENEFIT_SLUG_BY_CATEGORY_W: Record<string, string> = {
+  new_employee_forms: "benefits/new-employee-forms",
+  insurance: "benefits/insurance",
+  employee_perks: "benefits/employee-perks",
+  work_life_balance: "benefits/work-life-balance",
+  leave: "benefits/leave",
+  employee_assistance_program: "benefits/employee-assistance-program",
+  tax_forms: "benefits/tax-forms",
+  dual_career_program: "benefits/dual-career-program",
+  employee_holidays: "benefits/holidays",
+  retirement: "retirement",
+};
+
 // ---- Citation router (inline mirror of src/citation/router.ts) -------------
 // Re-implemented here because the Worker is a separate bundle from
 // msstate-policies/. Keep the field/accessor names in this block aligned with
@@ -2379,6 +2550,53 @@ const TOOLS = [
         },
       },
       required: ["text"],
+    },
+  },
+  {
+    name: "find_msu_hr_info",
+    description: "BM25 search across MSU HR pages (hrm.msstate.edu): benefits, retirement, onboarding, manager resources, learn & grow, forms-index, about. `scope` (optional) restricts to one section: 'benefits' / 'retirement' / 'onboarding' / 'manager_resources' / 'learn_grow' / 'forms' / 'about' / 'all' (default). `limit` (default 5, max 20). Returns top-k {page_title, snippet, url, last_updated, scope, score}. Carries the HR disclaimer. Use when the user's question doesn't map cleanly to a specific benefit or form (catch-all). For benefit pages with structured fields (leave, retirement), prefer get_msu_hr_benefit.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", minLength: 1, maxLength: 4096 },
+        scope: { type: "string", enum: ["benefits", "retirement", "onboarding", "manager_resources", "learn_grow", "forms", "about", "all"] },
+        limit: { type: "integer", minimum: 1, maximum: 20 },
+      },
+      required: ["query"],
+    },
+  },
+  {
+    name: "find_msu_hr_form",
+    description: "Search/filter over MSU HR's ~170 forms (hrm.msstate.edu/forms). `query` (optional) substring-matches the form name. `category` (optional) filters by one of: 'benefits' / 'compensation' / 'development' / 'employment' / 'student_affairs' / 'all' (default). `limit` (default 10, max 50). Returns top-k {form_name, category, url, format ('pdf' | 'workflow' | 'external_vendor'), retrieved_at}. 'external_vendor' formats link to third-party sites (CVS Caremark, Delta Dental, AFLAC, etc.) — the user is leaving msstate.edu. Carries the HR disclaimer.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", maxLength: 4096 },
+        category: { type: "string", enum: ["benefits", "compensation", "development", "employment", "student_affairs", "all"] },
+        limit: { type: "integer", minimum: 1, maximum: 50 },
+      },
+    },
+  },
+  {
+    name: "get_msu_hr_benefit",
+    description: "Get one MSU HR Benefits sub-page (or the retirement page) with hybrid output: page-level body for every category; structured fields layered on top for `leave` (accrual rates, FMLA eligibility), `retirement` (plan list with employer/employee %), and `employee_holidays` (pointer to the existing university_holidays calendar — use find_msu_date or get_msu_calendar for the actual list). Categories: new_employee_forms | insurance | employee_perks | work_life_balance | leave | employee_assistance_program | tax_forms | dual_career_program | employee_holidays | retirement. Returns {page, structured, related_forms, related_contacts, notes}. EXPLICIT NON-GOALS: does NOT return personal balances (Banner only), does NOT submit enrollment changes (use the linked form), does NOT advise on plan choice. Surfaced in every response's `notes` field.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        category: { type: "string", enum: ["new_employee_forms", "insurance", "employee_perks", "work_life_balance", "leave", "employee_assistance_program", "tax_forms", "dual_career_program", "employee_holidays", "retirement"] },
+      },
+      required: ["category"],
+    },
+  },
+  {
+    name: "list_msu_hr_contacts",
+    description: "Look up MSU HR staff by name substring OR role keyword. `query_or_role` (optional): substring on name, or exact role keyword (e.g., 'benefits_coordinator', 'payroll', 'talent_acquisition', 'leave_administrator', 'learn_grow', 'retirement', 'eap', 'onboarding', 'manager_resources'). If omitted, returns the directory paginated. `limit` default 20, max 50. Returns {matches: [{name, title, email, phone, office, role_keywords}], total, filtered_total, did_you_mean: string[]}. did_you_mean is populated via trigram similarity when no direct match is found. Carries the HR disclaimer.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query_or_role: { type: "string", maxLength: 4096 },
+        limit: { type: "integer", minimum: 1, maximum: 50 },
+      },
     },
   },
   {
@@ -3216,6 +3434,92 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Mc
         by_domain_counts: counts,
       });
     }
+    case "find_msu_hr_info": {
+      const query = typeof args?.query === "string" ? args.query : "";
+      if (query.length === 0) return errorContent("find_msu_hr_info requires a `query` argument.");
+      if (query.length > MAX_QUERY_CHARS) return tooLong("query", query);
+      const scope = (typeof args?.scope === "string" && ["benefits", "retirement", "onboarding", "manager_resources", "learn_grow", "forms", "about", "all"].includes(args.scope))
+        ? (args.scope as HrScopeWorker | "all") : "all";
+      const limit = typeof args?.limit === "number" ? Math.max(1, Math.min(20, args.limit | 0)) : 5;
+      const hits = bm25SearchHrPagesWorker(query, limit, scope);
+      return jsonContent({
+        disclaimer: HR_DISCLAIMER_WORKER,
+        matches: hits.map((h) => ({
+          page_title: h.row.title,
+          snippet: h.row.body_markdown.slice(0, 240),
+          url: h.row.url,
+          last_updated: h.row.retrieved_at,
+          scope: h.row.scope,
+          score: h.score,
+        })),
+        total: hits.length,
+        corpus_built_at: HR?.builtAt ?? null,
+      });
+    }
+    case "find_msu_hr_form": {
+      const query = typeof args?.query === "string" ? args.query : undefined;
+      if (query !== undefined && query.length > MAX_QUERY_CHARS) return tooLong("query", query);
+      const category = (typeof args?.category === "string" && ["benefits", "compensation", "development", "employment", "student_affairs", "all"].includes(args.category))
+        ? (args.category as HrFormCategoryWorker | "all") : undefined;
+      const limit = typeof args?.limit === "number" ? Math.max(1, Math.min(50, args.limit | 0)) : undefined;
+      const result = filterHrFormsWorker({ query, category, limit });
+      return jsonContent({
+        disclaimer: HR_DISCLAIMER_WORKER,
+        matches: result.matches,
+        total: result.total,
+        filtered_total: result.filtered_total,
+        corpus_built_at: HR?.builtAt ?? null,
+      });
+    }
+    case "get_msu_hr_benefit": {
+      const category = typeof args?.category === "string" ? args.category : "";
+      if (!HR_BENEFIT_SLUG_BY_CATEGORY_W[category]) return errorContent(`get_msu_hr_benefit: unknown category '${category}'.`);
+      const slug = HR_BENEFIT_SLUG_BY_CATEGORY_W[category];
+      const page = (HR?.pages ?? []).find((p) => p.slug === slug);
+      let structured: unknown = null;
+      if (category === "leave") structured = HR?.benefit_structured?.leave ?? null;
+      else if (category === "retirement") structured = HR?.benefit_structured?.retirement ?? null;
+      else if (category === "employee_holidays") {
+        structured = { holidays_ref: HR?.benefit_structured?.holidays_ref ?? "university_holidays" };
+      }
+      const kw = category.split("_")[0];
+      const related_forms = (HR?.forms ?? []).filter((f) => f.name.toLowerCase().includes(kw)).slice(0, 5);
+      const target = category === "leave" ? "leave_administrator"
+        : category === "retirement" ? "retirement"
+        : category === "employee_assistance_program" ? "eap"
+        : "benefits_coordinator";
+      const related_contacts = (HR?.contacts ?? []).filter((c) => c.role_keywords.includes(target)).slice(0, 3);
+      return jsonContent({
+        disclaimer: HR_DISCLAIMER_WORKER,
+        category,
+        page: page ? {
+          title: page.title,
+          url: page.url,
+          body_markdown: page.body_markdown,
+          retrieved_at: page.retrieved_at,
+        } : null,
+        structured,
+        related_forms,
+        related_contacts,
+        notes: HR_NON_GOAL_NOTES_WORKER,
+        corpus_built_at: HR?.builtAt ?? null,
+      });
+    }
+    case "list_msu_hr_contacts": {
+      const query_or_role = typeof args?.query_or_role === "string" ? args.query_or_role : undefined;
+      if (query_or_role !== undefined && query_or_role.length > MAX_QUERY_CHARS) return tooLong("query_or_role", query_or_role);
+      const limit = typeof args?.limit === "number" ? Math.max(1, Math.min(50, args.limit | 0)) : 20;
+      const contacts = HR?.contacts ?? [];
+      const result = query_or_role ? resolveHrContactWorker(query_or_role) : { matches: contacts.slice(0, limit), did_you_mean: [] as string[] };
+      return jsonContent({
+        disclaimer: HR_DISCLAIMER_WORKER,
+        matches: result.matches.slice(0, limit),
+        total: contacts.length,
+        filtered_total: result.matches.length,
+        did_you_mean: result.did_you_mean,
+        corpus_built_at: HR?.builtAt ?? null,
+      });
+    }
     case "health_check": {
       return jsonContent({
         runtime: "cloudflare-workers",
@@ -3288,6 +3592,7 @@ Routing rules — pick the tool whose CATEGORY matches the question. If your fir
 6. Online-program / online-admissions / online-student-services questions ("does MSU have an online MBA?", "how do I apply to MSU online?", "who's the advisor for the online psychology program?", "what's the application deadline for the online MS in Cybersecurity?", "does MSU online operate in my state?", "military assistance for MSU online", "which online program fits me?", "how much does an online master's cost?") → list_online_programs / get_online_program / get_online_admissions_process / find_online_info / list_programs_by_staff / match_online_program / estimate_program_cost, picked by question shape. Use match_online_program when the user describes a profile (career goal, budget, level, state) and wants a shortlist; use estimate_program_cost when the user names a specific program and asks "how much". Distinction from policies/courses/tuition: the online module covers MSU's ONLINE program offerings via online.msstate.edu — distinct from the broader policy/course/tuition corpus. Online-specific tuition rates from controller.msstate.edu stay under get_msu_tuition_rate.
 7. Dining / food / meal-hour questions ("is Perry open?", "what time does Chick-fil-A close?", "where can I get coffee right now?", "list dining halls", "what's open at 9 pm") → get_msu_dining_hours for a specific venue (slug or fuzzy name), list_msu_dining_locations for browse/filter. Always surface corpus_built_at and the disclaimer - dining hours change frequently and the local-install snapshot may be days-months old. Distinct from meal-plan-cost questions which are not yet covered.
 8. Citation / "where did you get that?" / "is this true?" / trust questions, OR when the model has just composed an MSU-related answer and wants to attach receipts → citation_card(text=…). Pass the full answer text. Returns one card per claim with source_url + last_updated + confidence. Confidence='none' = could not verify; surface the claim as unverified, do NOT fabricate a URL.
+9. Employee HR / benefits / leave / retirement / forms / payroll-process questions ("how much sick leave do I get", "when's open enrollment", "how do I update my W-4 or direct deposit", "who's the benefits coordinator", "what's the retirement match", "PERS vs ORP", "tuition assistance for staff", "FMLA workflow") → find_msu_hr_info / get_msu_hr_benefit / find_msu_hr_form / list_msu_hr_contacts, picked by question shape. Use get_msu_hr_benefit when the user names a benefit category and wants the page content (plus structured fields for leave/retirement). Use find_msu_hr_form when they ask "where's the form for X". Use list_msu_hr_contacts when they ask "who do I email about Y". Use find_msu_hr_info as the catch-all for fuzzy phrasings. Distinct from policies/OPs: HR site covers operational layer (forms, contacts, benefit details, structured accrual rates); OPs cover policy text. For personal balances (sick leave used, paycheck stubs, current enrollment) say "that lives in Banner — log in at my.msstate.edu".
 
 Anti-hallucination rules — load-bearing:
 - Use ONLY data returned by the tools. Never substitute training-data knowledge of "what universities usually have" for actual tool results.

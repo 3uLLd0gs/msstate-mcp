@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// msstate-policies-mcp 1.2.5 217eedc built 2026-05-20T15:47:00.107Z
+// msstate-policies-mcp 1.2.5 dad63b7 built 2026-05-20T16:32:12.112Z
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -311618,6 +311618,9 @@ init_define_HR_CORPUS();
 init_define_ONLINE_CORPUS();
 init_define_TUITION_CORPUS();
 var TOKEN_SPLIT9 = /[\s\-_/.,;:()\[\]{}!?"'`<>|@#$%^&*=+]+/;
+var BM25_K17 = 1.2;
+var BM25_B7 = 0.75;
+var FIELD_WEIGHTS7 = { title: 3, body: 1 };
 function tokenize9(s) {
   return s.normalize("NFKC").toLowerCase().split(TOKEN_SPLIT9).filter((t) => t.length > 0);
 }
@@ -311643,6 +311646,93 @@ function indexHrPages(pages) {
   }
   avgLen4 = docs4.length > 0 ? total / docs4.length : 0;
 }
+function idf7(token) {
+  const n = docs4.length;
+  const dfi = df4.get(token) ?? 0;
+  if (dfi === 0 || n === 0) return 0;
+  return Math.log(1 + (n - dfi + 0.5) / (dfi + 0.5));
+}
+function bm25Term6(tf, dl, idfV) {
+  if (tf <= 0) return 0;
+  const denom = tf + BM25_K17 * (1 - BM25_B7 + BM25_B7 * dl / (avgLen4 || 1));
+  return idfV * (tf * (BM25_K17 + 1) / denom);
+}
+function countOf5(token, arr) {
+  let c = 0;
+  for (const t of arr) if (t === token) c++;
+  return c;
+}
+function bm25SearchHrPages(query, k, scope) {
+  const qTokens = tokenize9(query);
+  if (qTokens.length === 0) return [];
+  const corpus = scope === "all" ? docs4 : docs4.filter((d) => d.row.scope === scope);
+  const out = [];
+  for (const d of corpus) {
+    let s = 0;
+    for (const q of qTokens) {
+      const idfQ = idf7(q);
+      if (idfQ === 0) continue;
+      s += FIELD_WEIGHTS7.title * bm25Term6(countOf5(q, d.titleTokens), d.dl, idfQ);
+      s += FIELD_WEIGHTS7.body * bm25Term6(countOf5(q, d.bodyTokens), d.dl, idfQ);
+    }
+    if (s > 0) out.push({ row: d.row, score: s });
+  }
+  out.sort((a, b) => b.score - a.score);
+  return out.slice(0, Math.max(1, Math.min(k, out.length)));
+}
+function filterHrForms(forms, req) {
+  let filtered = forms;
+  if (req.category && req.category !== "all") {
+    filtered = filtered.filter((f) => f.category === req.category);
+  }
+  if (req.query && req.query.trim().length > 0) {
+    const q = req.query.trim().toLowerCase();
+    filtered = filtered.filter((f) => f.name.toLowerCase().includes(q));
+  }
+  const limit = Math.max(1, Math.min(req.limit ?? 10, 50));
+  return {
+    matches: filtered.slice(0, limit),
+    total: forms.length,
+    filtered_total: filtered.length
+  };
+}
+function trigrams2(s) {
+  const padded = ` ${s.toLowerCase()} `;
+  const out = /* @__PURE__ */ new Set();
+  for (let i = 0; i <= padded.length - 3; i++) out.add(padded.slice(i, i + 3));
+  return out;
+}
+function trigramScore2(a, b) {
+  const A = trigrams2(a);
+  const B = trigrams2(b);
+  if (A.size === 0 || B.size === 0) return 0;
+  let inter = 0;
+  for (const t of A) if (B.has(t)) inter++;
+  const union2 = A.size + B.size - inter;
+  return union2 === 0 ? 0 : inter / union2;
+}
+function resolveHrContact(contacts, query) {
+  const q = query.trim().toLowerCase();
+  if (q.length === 0) return { matches: contacts.slice(0, 20), did_you_mean: [] };
+  const direct = [];
+  for (const c of contacts) {
+    if (c.role_keywords.some((k) => k.toLowerCase() === q || k.toLowerCase().includes(q))) {
+      direct.push(c);
+      continue;
+    }
+    if (c.name.toLowerCase().includes(q)) {
+      direct.push(c);
+      continue;
+    }
+  }
+  if (direct.length > 0) return { matches: direct, did_you_mean: [] };
+  const scored = contacts.map((c) => ({ name: c.name, score: trigramScore2(q, c.name) }));
+  scored.sort((a, b) => b.score - a.score);
+  return {
+    matches: [],
+    did_you_mean: scored.filter((s) => s.score > 0.2).slice(0, 3).map((s) => s.name)
+  };
+}
 
 // src/hr/corpus.ts
 var CORPUS6 = null;
@@ -311650,6 +311740,256 @@ function setHrCorpus(c) {
   CORPUS6 = c;
   indexHrPages(c.pages);
 }
+function getHrCorpus() {
+  return CORPUS6;
+}
+function getHrPages() {
+  return CORPUS6?.pages ?? [];
+}
+function getHrForms() {
+  return CORPUS6?.forms ?? [];
+}
+function getHrContacts() {
+  return CORPUS6?.contacts ?? [];
+}
+function getHrBenefitStructured() {
+  return CORPUS6?.benefit_structured ?? null;
+}
+
+// src/tools/find_msu_hr_info.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+
+// src/hr/types.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+var HR_ROOTS = Object.freeze([
+  "https://www.hrm.msstate.edu/",
+  "https://w.msstate.edu/hrm/online-files/"
+]);
+var HR_DISCLAIMER = "HR benefits, forms, retirement plans, and contact details on hrm.msstate.edu can change between releases. Accrual rates, contribution percentages, and open-enrollment windows are particularly time-sensitive \u2014 verify against the source URL before relying on a specific figure for a financial or benefits decision. For personal balances and current enrollment, log in to Banner via my.msstate.edu.";
+var MAX_QUERY_CHARS6 = 4096;
+
+// src/tools/find_msu_hr_info.ts
+var Input23 = external_exports.object({
+  query: external_exports.string().min(1).max(MAX_QUERY_CHARS6),
+  scope: external_exports.enum(["benefits", "retirement", "onboarding", "manager_resources", "learn_grow", "forms", "about", "all"]).optional(),
+  limit: external_exports.number().int().min(1).max(20).optional()
+}).strict();
+var find_msu_hr_info = {
+  name: "find_msu_hr_info",
+  description: "BM25 search across MSU HR pages (hrm.msstate.edu): benefits, retirement, onboarding, manager resources, learn & grow, forms-index, about. `scope` (optional) restricts to one section: 'benefits' / 'retirement' / 'onboarding' / 'manager_resources' / 'learn_grow' / 'forms' / 'about' / 'all' (default). `limit` (default 5, max 20). Returns top-k {page_title, snippet, url, last_updated, scope, score}. Carries the HR disclaimer. Use when the user's question doesn't map cleanly to a specific benefit or form (catch-all). For benefit pages with structured fields (leave, retirement), prefer get_msu_hr_benefit.",
+  inputSchema: zodToJsonSchema(Input23, { target: "openApi3" }),
+  zodSchema: Input23,
+  async handler(rawInput) {
+    const input = Input23.parse(rawInput);
+    const limit = input.limit ?? 5;
+    const scope = input.scope ?? "all";
+    const hits = bm25SearchHrPages(input.query, limit, scope);
+    const corpus = getHrCorpus();
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({
+            disclaimer: HR_DISCLAIMER,
+            matches: hits.map((h) => ({
+              page_title: h.row.title,
+              snippet: h.row.body_markdown.slice(0, 240),
+              url: h.row.url,
+              last_updated: h.row.retrieved_at,
+              scope: h.row.scope,
+              score: h.score
+            })),
+            total: hits.length,
+            corpus_built_at: corpus?.builtAt ?? null
+          }, null, 2)
+        }
+      ]
+    };
+  }
+};
+
+// src/tools/find_msu_hr_form.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+var Input24 = external_exports.object({
+  query: external_exports.string().max(MAX_QUERY_CHARS6).optional(),
+  category: external_exports.enum(["benefits", "compensation", "development", "employment", "student_affairs", "all"]).optional(),
+  limit: external_exports.number().int().min(1).max(50).optional()
+}).strict();
+var find_msu_hr_form = {
+  name: "find_msu_hr_form",
+  description: "Search/filter over MSU HR's ~170 forms (hrm.msstate.edu/forms). `query` (optional) substring-matches the form name. `category` (optional) filters by one of: 'benefits' / 'compensation' / 'development' / 'employment' / 'student_affairs' / 'all' (default). `limit` (default 10, max 50). Returns top-k {form_name, category, url, format ('pdf' | 'workflow' | 'external_vendor'), retrieved_at}. 'external_vendor' formats link to third-party sites (CVS Caremark, Delta Dental, AFLAC, etc.) \u2014 the user is leaving msstate.edu. Carries the HR disclaimer.",
+  inputSchema: zodToJsonSchema(Input24, { target: "openApi3" }),
+  zodSchema: Input24,
+  async handler(rawInput) {
+    const input = Input24.parse(rawInput);
+    const result = filterHrForms(getHrForms(), {
+      query: input.query,
+      category: input.category,
+      limit: input.limit
+    });
+    const corpus = getHrCorpus();
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({
+            disclaimer: HR_DISCLAIMER,
+            matches: result.matches,
+            total: result.total,
+            filtered_total: result.filtered_total,
+            corpus_built_at: corpus?.builtAt ?? null
+          }, null, 2)
+        }
+      ]
+    };
+  }
+};
+
+// src/tools/get_msu_hr_benefit.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+var Input25 = external_exports.object({
+  category: external_exports.enum([
+    "new_employee_forms",
+    "insurance",
+    "employee_perks",
+    "work_life_balance",
+    "leave",
+    "employee_assistance_program",
+    "tax_forms",
+    "dual_career_program",
+    "employee_holidays",
+    "retirement"
+  ])
+}).strict();
+var SLUG_BY_CATEGORY = {
+  new_employee_forms: "benefits/new-employee-forms",
+  insurance: "benefits/insurance",
+  employee_perks: "benefits/employee-perks",
+  work_life_balance: "benefits/work-life-balance",
+  leave: "benefits/leave",
+  employee_assistance_program: "benefits/employee-assistance-program",
+  tax_forms: "benefits/tax-forms",
+  dual_career_program: "benefits/dual-career-program",
+  employee_holidays: "benefits/holidays",
+  retirement: "retirement"
+};
+var NON_GOAL_NOTES2 = [
+  "This tool returns the published benefits page content + structured highlights where extractable. It does NOT return personal balances (sick days used, retirement balance, current enrollment) \u2014 those live in Banner, log in at my.msstate.edu.",
+  "Structured fields (leave accrual, retirement contribution %) are extracted from MSU's page at corpus-build time and may lag the live site. For financial / benefits decisions, verify against the source URL.",
+  "This tool does NOT submit enrollment changes. Use the form / portal linked from the page to make changes."
+];
+function findPage(category) {
+  const slug = SLUG_BY_CATEGORY[category];
+  return getHrPages().find((p) => p.slug === slug) ?? null;
+}
+function relatedForms(category) {
+  const kw = category.split("_")[0];
+  return getHrForms().filter((f) => f.name.toLowerCase().includes(kw)).slice(0, 5);
+}
+function relatedContacts(category) {
+  const target = category === "leave" ? "leave_administrator" : category === "retirement" ? "retirement" : category === "employee_assistance_program" ? "eap" : "benefits_coordinator";
+  return getHrContacts().filter((c) => c.role_keywords.includes(target)).slice(0, 3);
+}
+var get_msu_hr_benefit = {
+  name: "get_msu_hr_benefit",
+  description: "Get one MSU HR Benefits sub-page (or the retirement page) with hybrid output: page-level body for every category; structured fields layered on top for `leave` (accrual rates, FMLA eligibility), `retirement` (plan list with employer/employee %), and `employee_holidays` (pointer to the existing university_holidays calendar \u2014 use find_msu_date or get_msu_calendar for the actual list). Categories: new_employee_forms | insurance | employee_perks | work_life_balance | leave | employee_assistance_program | tax_forms | dual_career_program | employee_holidays | retirement. Returns {page, structured, related_forms, related_contacts, notes}. EXPLICIT NON-GOALS: does NOT return personal balances (Banner only), does NOT submit enrollment changes (use the linked form), does NOT advise on plan choice. Surfaced in every response's `notes` field.",
+  inputSchema: zodToJsonSchema(Input25, { target: "openApi3" }),
+  zodSchema: Input25,
+  async handler(rawInput) {
+    const input = Input25.parse(rawInput);
+    const page = findPage(input.category);
+    const structuredBundle = getHrBenefitStructured();
+    let structured = null;
+    if (input.category === "leave") structured = structuredBundle?.leave ?? null;
+    else if (input.category === "retirement") structured = structuredBundle?.retirement ?? null;
+    else if (input.category === "employee_holidays") {
+      structured = { holidays_ref: structuredBundle?.holidays_ref ?? "university_holidays" };
+    }
+    const corpus = getHrCorpus();
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({
+            disclaimer: HR_DISCLAIMER,
+            category: input.category,
+            page: page ? {
+              title: page.title,
+              url: page.url,
+              body_markdown: page.body_markdown,
+              retrieved_at: page.retrieved_at
+            } : null,
+            structured,
+            related_forms: relatedForms(input.category),
+            related_contacts: relatedContacts(input.category),
+            notes: NON_GOAL_NOTES2,
+            corpus_built_at: corpus?.builtAt ?? null
+          }, null, 2)
+        }
+      ]
+    };
+  }
+};
+
+// src/tools/list_msu_hr_contacts.ts
+init_define_COURSE_CORPUS();
+init_define_DINING_CORPUS();
+init_define_EMERGENCY_CORPUS();
+init_define_HR_CORPUS();
+init_define_ONLINE_CORPUS();
+init_define_TUITION_CORPUS();
+var Input26 = external_exports.object({
+  query_or_role: external_exports.string().max(MAX_QUERY_CHARS6).optional(),
+  limit: external_exports.number().int().min(1).max(50).optional()
+}).strict();
+var list_msu_hr_contacts = {
+  name: "list_msu_hr_contacts",
+  description: "Look up MSU HR staff by name substring OR role keyword. `query_or_role` (optional): substring on name, or exact role keyword (e.g., 'benefits_coordinator', 'payroll', 'talent_acquisition', 'leave_administrator', 'learn_grow', 'retirement', 'eap', 'onboarding', 'manager_resources'). If omitted, returns the directory paginated. `limit` default 20, max 50. Returns {matches: [{name, title, email, phone, office, role_keywords}], total, filtered_total, did_you_mean: string[]}. did_you_mean is populated via trigram similarity when no direct match is found. Carries the HR disclaimer.",
+  inputSchema: zodToJsonSchema(Input26, { target: "openApi3" }),
+  zodSchema: Input26,
+  async handler(rawInput) {
+    const input = Input26.parse(rawInput);
+    const limit = input.limit ?? 20;
+    const contacts = getHrContacts();
+    const result = input.query_or_role ? resolveHrContact(contacts, input.query_or_role) : { matches: contacts.slice(0, limit), did_you_mean: [] };
+    const corpus = getHrCorpus();
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({
+            disclaimer: HR_DISCLAIMER,
+            matches: result.matches.slice(0, limit),
+            total: contacts.length,
+            filtered_total: result.matches.length,
+            did_you_mean: result.did_you_mean,
+            corpus_built_at: corpus?.builtAt ?? null
+          }, null, 2)
+        }
+      ]
+    };
+  }
+};
 
 // src/tools/health_check.ts
 init_define_COURSE_CORPUS();
@@ -311732,6 +312072,7 @@ Routing rules \u2014 pick the tool whose CATEGORY matches the question. If your 
 6. Online-program / online-admissions / online-student-services questions ("does MSU have an online MBA?", "how do I apply to MSU online?", "who's the advisor for the online psychology program?", "what's the application deadline for the online MS in Cybersecurity?", "does MSU online operate in my state?", "military assistance for MSU online", "which online program fits me?", "how much does an online master's cost?") \u2192 list_online_programs / get_online_program / get_online_admissions_process / find_online_info / list_programs_by_staff / match_online_program / estimate_program_cost, picked by question shape. Use match_online_program when the user describes a profile (career goal, budget, level, state) and wants a shortlist; use estimate_program_cost when the user names a specific program and asks "how much". Distinction from policies/courses/tuition: the online module covers MSU's ONLINE program offerings via online.msstate.edu \u2014 distinct from the broader policy/course/tuition corpus. Online-specific tuition rates from controller.msstate.edu stay under get_msu_tuition_rate.
 7. Dining / food / meal-hour questions ("is Perry open?", "what time does Chick-fil-A close?", "where can I get coffee right now?", "list dining halls", "what's open at 9 pm") \u2192 get_msu_dining_hours for a specific venue (slug or fuzzy name), list_msu_dining_locations for browse/filter. Always surface corpus_built_at and the disclaimer - dining hours change frequently and the local-install snapshot may be days-months old. Distinct from meal-plan-cost questions which are not yet covered.
 8. Citation / "where did you get that?" / "is this true?" / trust questions, OR when the model has just composed an MSU-related answer and wants to attach receipts \u2192 citation_card(text=\u2026). Pass the full answer text. Returns one card per claim with source_url + last_updated + confidence. Confidence='none' = could not verify; surface the claim as unverified, do NOT fabricate a URL.
+9. Employee HR / benefits / leave / retirement / forms / payroll-process questions ("how much sick leave do I get", "when's open enrollment", "how do I update my W-4 or direct deposit", "who's the benefits coordinator", "what's the retirement match", "PERS vs ORP", "tuition assistance for staff", "FMLA workflow") \u2192 find_msu_hr_info / get_msu_hr_benefit / find_msu_hr_form / list_msu_hr_contacts, picked by question shape. Use get_msu_hr_benefit when the user names a benefit category and wants the page content (plus structured fields for leave/retirement). Use find_msu_hr_form when they ask "where's the form for X". Use list_msu_hr_contacts when they ask "who do I email about Y". Use find_msu_hr_info as the catch-all for fuzzy phrasings. Distinct from policies/OPs: HR site covers operational layer (forms, contacts, benefit details, structured accrual rates); OPs cover policy text. For personal balances (sick leave used, paycheck stubs, current enrollment) say "that lives in Banner \u2014 log in at my.msstate.edu".
 
 Anti-hallucination rules \u2014 load-bearing:
 - Use ONLY data returned by the tools. Never substitute training-data knowledge of "what universities usually have" for actual tool results.
@@ -311767,6 +312108,10 @@ var TOOLS = [
   list_msu_dining_locations,
   get_msu_dining_hours,
   citation_card,
+  find_msu_hr_info,
+  find_msu_hr_form,
+  get_msu_hr_benefit,
+  list_msu_hr_contacts,
   health_check
 ];
 var TOOLS_BY_NAME = new Map(
