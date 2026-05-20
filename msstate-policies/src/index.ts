@@ -2,7 +2,8 @@
  * msstate-policies MCP server entry point.
  *
  *  - Stdio transport. stdout is JSON-RPC framing; all logging goes to stderr.
- *  - Deterministic tools/list (5 tools, fixed order).
+ *  - Deterministic tools/list — order is load-bearing (referenced in README's
+ *    tool table). Current count: 29 (see TOOLS array below).
  *  - Errors thrown by handlers are caught and returned as { isError: true }
  *    so the LLM never sees a raw stack trace across the MCP boundary.
  */

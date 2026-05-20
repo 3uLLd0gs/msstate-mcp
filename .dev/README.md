@@ -4,10 +4,11 @@ Working directory for the maintainer's spec/plan artifacts. Visible in the repo 
 
 ## What lives here
 
-- **`.dev/specs/`** — design specs from `superpowers:brainstorming` runs. One file per project, named `YYYY-MM-DD-<topic>-design.md`.
-- **`.dev/plans/`** — task-by-task implementation plans from `superpowers:writing-plans` runs, named `YYYY-MM-DD-<feature-name>.md`. Each plan is consumed by `superpowers:subagent-driven-development` or `superpowers:executing-plans` to drive execution.
+- **`.dev/research/`** — exploratory analysis and tool-ideation runs, named `YYYY-MM-DD-<topic>.md`. Captures the "why" behind a feature push before any code is written.
+- **`.dev/strategy/`** — multi-perspective evaluations and strategy decks, named `YYYY-MM-DD-<topic>.md`. Used to align on direction before brainstorming concrete features.
+- **Implementation plans** — currently saved by `superpowers:writing-plans` to `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md` (skill default). Plans for the v1.2.3–v1.2.5 features (citation card, program matcher, semester planner) live there. Moving plans to `.dev/plans/` to match the research/strategy convention is a future cleanup; it requires either overriding the skill's default save path or relocating after-the-fact.
 
-After a project ships, its spec and plan files in here can be deleted in a cleanup pass — the implementation history lives in `git log`. Keeping them around is optional, useful only when the "why" is non-obvious from commit messages.
+After a project ships, the research / strategy / plan files in here can be deleted — the implementation history lives in `git log`. Keeping them around is optional, useful only when the "why" is non-obvious from commit messages.
 
 ## What does NOT live here
 

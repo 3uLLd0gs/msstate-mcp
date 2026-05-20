@@ -44,7 +44,7 @@
 {"kind":"staff_name_ambiguous","desc":"staff: ambiguous last name -> Smith (4 distinct staff in live index)","args":{"name":"list_programs_by_staff","arguments":{"query":"Smith"}},"expect":{"match_count":4}}
 {"kind":"staff_no_match","desc":"staff: no-match query, did_you_mean returns 0-3 names","args":{"name":"list_programs_by_staff","arguments":{"query":"NoSuchPersonZZZ"}},"expect":{"match_count":0,"did_you_mean_max":3}}
 {"kind":"program_match","desc":"business career → MBA top","args":{"name":"match_online_program","arguments":{"career_goal":"business","level_preference":"master"}},"expect":{"top_slug_one_of":["mba","bba"]}}
-{"kind":"program_match","desc":"cybersecurity master","args":{"name":"match_online_program","arguments":{"career_goal":"cyber security","level_preference":"master"}},"expect":{"top_slug_one_of":["mscyso","bas-cyber","cybersecurity"]}}
+{"kind":"program_match","desc":"cybersecurity master","args":{"name":"match_online_program","arguments":{"career_goal":"cyber security","level_preference":"master"}},"expect":{"top_slug_one_of":["mscyso","bas-cyber"]}}
 {"kind":"program_match","desc":"data analytics master","args":{"name":"match_online_program","arguments":{"career_goal":"data analytics"}},"expect":{"matches_min":1}}
 {"kind":"program_match","desc":"engineering bachelor filter","args":{"name":"match_online_program","arguments":{"career_goal":"engineering","level_preference":"bachelor"}},"expect":{"all_match_level":"bachelor"}}
 {"kind":"program_match","desc":"empty profile returns >=1","args":{"name":"match_online_program","arguments":{}},"expect":{"matches_min":1}}
