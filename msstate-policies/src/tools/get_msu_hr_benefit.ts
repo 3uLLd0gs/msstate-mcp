@@ -22,15 +22,15 @@ const Input = z
   .strict();
 
 const SLUG_BY_CATEGORY: Record<HrBenefitCategory, string> = {
-  new_employee_forms: "benefits/new-employee-forms",
+  new_employee_forms: "benefits/new-employee",             // was benefits/new-employee-forms (404 as of 2026-05-20)
   insurance: "benefits/insurance",
-  employee_perks: "benefits/employee-perks",
+  employee_perks: "benefits/perks",                       // was benefits/employee-perks (404 as of 2026-05-20)
   work_life_balance: "benefits/work-life-balance",
   leave: "benefits/leave",
-  employee_assistance_program: "benefits/employee-assistance-program",
-  tax_forms: "benefits/tax-forms",
+  employee_assistance_program: "benefits/eap",            // was benefits/employee-assistance-program (404 as of 2026-05-20)
+  tax_forms: "benefits/form-information",                 // was benefits/tax-forms (404 as of 2026-05-20; covers 1095-C/W-2)
   dual_career_program: "benefits/dual-career-program",
-  employee_holidays: "benefits/holidays",
+  employee_holidays: "benefits/employee-holidays",        // /benefits/holidays redirects here
   retirement: "retirement",
 };
 

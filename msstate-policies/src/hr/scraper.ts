@@ -7,7 +7,7 @@
  *
  * Polite-scraping policy (DIN6-style):
  *  - sequential (concurrency = 1)
- *  - 1500-3500ms jitter between fetches
+ *  - 2500-5500ms jitter between fetches
  *  - X-Source: msstate-policies-mcp header on plain HTTP
  *  - robots.txt honored
  *  - realistic Chrome UA pool
@@ -266,7 +266,7 @@ function pickUa(): string {
 }
 
 async function politeJitter(): Promise<void> {
-  const ms = 1500 + Math.floor(Math.random() * 2000);
+  const ms = 2500 + Math.floor(Math.random() * 3000);
   await new Promise((r) => setTimeout(r, ms));
 }
 
@@ -308,17 +308,17 @@ const PAGE_URLS: string[] = [
   "https://www.hrm.msstate.edu/",
   "https://www.hrm.msstate.edu/benefits/",
   "https://www.hrm.msstate.edu/benefits/insurance/",
-  "https://www.hrm.msstate.edu/benefits/employee-perks/",
+  "https://www.hrm.msstate.edu/benefits/perks/",           // was /benefits/employee-perks/ (404 as of 2026-05-20)
   "https://www.hrm.msstate.edu/benefits/work-life-balance/",
   "https://www.hrm.msstate.edu/benefits/leave/",
-  "https://www.hrm.msstate.edu/benefits/employee-assistance-program/",
-  "https://www.hrm.msstate.edu/benefits/tax-forms/",
+  "https://www.hrm.msstate.edu/benefits/eap/",             // was /benefits/employee-assistance-program/ (404 as of 2026-05-20)
+  "https://www.hrm.msstate.edu/benefits/form-information/", // was /benefits/tax-forms/ (404 as of 2026-05-20; covers 1095-C/W-2)
   "https://www.hrm.msstate.edu/benefits/dual-career-program/",
-  "https://www.hrm.msstate.edu/benefits/holidays/",
-  "https://www.hrm.msstate.edu/benefits/new-employee-forms/",
+  "https://www.hrm.msstate.edu/benefits/employee-holidays/", // /benefits/holidays/ redirects here
+  "https://www.hrm.msstate.edu/benefits/new-employee/",     // was /benefits/new-employee-forms/ (404 as of 2026-05-20)
   "https://www.hrm.msstate.edu/retirement/",
   "https://www.hrm.msstate.edu/onboarding/",
-  "https://www.hrm.msstate.edu/manager-resources/",
+  "https://www.hrm.msstate.edu/managers/",                  // was /manager-resources/ (404 as of 2026-05-20)
   "https://www.hrm.msstate.edu/learn-grow/",
   "https://www.hrm.msstate.edu/about/",
 ];
@@ -336,7 +336,7 @@ export async function scrapeHr(): Promise<HrCorpus> {
   for (const url of PAGE_URLS) {
     await politeJitter();
     try {
-      const html = await fetchHtml(url);
+      const html = await fetchHtmlWithRetry(url);
       if (url.replace(/\/$/, "").endsWith("/benefits/leave")) leaveHtml = html;
       if (url.replace(/\/$/, "").endsWith("/retirement")) retirementHtml = html;
       pages.push(parseHrPage({ html, url }));
