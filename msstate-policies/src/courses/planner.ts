@@ -69,7 +69,11 @@ export function filterCandidateCourses(
 
 import type { PlanCandidate, PlanCandidateCourse } from "./planner-types.js";
 
-const MAX_CANDIDATE_POOL = 80;
+// v1.2.8 (defect #3): tightened from 80 → 30 to keep the 5-deep enumeration
+// under the Cloudflare Workers CPU budget. C(30,5) = 142,506 tuples vs
+// C(80,5) ≈ 24M. Deterministic pre-sort below ensures the truncation is
+// reproducible and not insertion-order-dependent.
+const MAX_CANDIDATE_POOL = 30;
 const MAX_BUNDLES = 3;
 
 function numericHours(h: number | string): number {
@@ -92,15 +96,33 @@ function toCandidateCourse(c: Course): PlanCandidateCourse {
 }
 
 // Enumerate up-to-MAX_BUNDLE_SIZE-element subsets of candidates such that
-// the credit-hour sum falls in [minCr, maxCr]. To keep this O(N^5) bounded,
-// the candidate pool is sliced to MAX_CANDIDATE_POOL first.
+// the credit-hour sum falls in [minCr, maxCr]. To keep this within the
+// Cloudflare Workers CPU budget the candidate pool is deterministically
+// sorted (numeric-hours-first, then by course number) and sliced to
+// MAX_CANDIDATE_POOL = 30 first. C(30,5) = 142,506 tuples worst-case.
+//
+// KEEP IN SYNC with worker/src/index.ts generateBundlesWorker (same cap,
+// same pre-sort comparator).
 export function generateBundles(
   candidates: Course[],
   minCr: number,
   maxCr: number,
 ): PlanCandidate[] {
   if (minCr < 0 || maxCr < minCr) return [];
-  const pool = candidates.slice(0, MAX_CANDIDATE_POOL);
+  // v1.2.8: deterministic pre-sort by (a) numeric-hours present first (so
+  // string-hours courses don't fill the truncation), (b) lower course
+  // number first (intro courses preferred for sub-pools), (c) code
+  // tiebreaker — so MAX_CANDIDATE_POOL truncation is reproducible.
+  const sortedCandidates = [...candidates].sort((a, b) => {
+    const aN = typeof a.hours === "number" ? 0 : 1;
+    const bN = typeof b.hours === "number" ? 0 : 1;
+    if (aN !== bN) return aN - bN;
+    const aNum = parseInt(a.code.replace(/\D+/g, ""), 10) || 9999;
+    const bNum = parseInt(b.code.replace(/\D+/g, ""), 10) || 9999;
+    if (aNum !== bNum) return aNum - bNum;
+    return a.code.localeCompare(b.code);
+  });
+  const pool = sortedCandidates.slice(0, MAX_CANDIDATE_POOL);
   const bundles: Map<string, { courses: Course[]; total: number; stringCount: number }> = new Map();
   const N = pool.length;
 

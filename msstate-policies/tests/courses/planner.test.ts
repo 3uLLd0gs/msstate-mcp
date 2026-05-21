@@ -1,7 +1,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { prereqsSatisfied, normalizeCompleted } from "../../src/courses/planner.js";
-import { filterCandidateCourses } from "../../src/courses/planner.js";
+import { prereqsSatisfied, normalizeCompleted, filterCandidateCourses, generateBundles, scorePlan } from "../../src/courses/planner.js";
+import { getCourseCorpus } from "../../src/courses/corpus.js";
 import type { Course, Prereq } from "../../src/courses/types.js";
 
 function course(code: string, prereqs: Prereq | null = null, hours: number | string = 3): Course {
@@ -125,8 +125,6 @@ describe("filterCandidateCourses", () => {
   });
 });
 
-import { generateBundles, scorePlan } from "../../src/courses/planner.js";
-
 describe("generateBundles", () => {
   test("produces 2-3 distinct bundles within credit window", () => {
     const candidates = [
@@ -190,6 +188,30 @@ describe("scorePlan", () => {
     if (bundles.length >= 2) {
       // Score is monotonic-ish; both bundles in window should have score > 0
       for (const b of bundles) assert.ok(b.score > 0);
+    }
+  });
+});
+
+describe("planner enumeration budget (defect #3)", () => {
+  test("CSE pool with 4 completed courses finishes within budget", () => {
+    const corpus = getCourseCorpus();
+    if (!corpus) {
+      // Local-only courseload — corpus must be loaded by the test harness.
+      // If it isn't, that's a test-environment issue, not a planner bug. Skip.
+      return;
+    }
+    const completed = new Set(["CSE 1284", "CSE 2383", "MA 1713", "MA 1723"]);
+    const candidates = filterCandidateCourses(corpus, "CSE", completed, undefined, undefined);
+    const t0 = Date.now();
+    const bundles = generateBundles(candidates, 12, 18);
+    const elapsed = Date.now() - t0;
+    // Worker CPU budget proxy: must finish in well under 1 second on a developer machine.
+    // Node has more CPU than Cloudflare Workers, but a 1 s wall-clock budget on Node is
+    // strict enough to catch C(80,5)-style runaway.
+    assert.ok(elapsed < 1000, `generateBundles took ${elapsed}ms; must be < 1000ms`);
+    // Non-empty (sanity) if there were any candidates.
+    if (candidates.length > 0) {
+      assert.ok(bundles.length > 0, "expected ≥1 bundle when candidates non-empty");
     }
   });
 });

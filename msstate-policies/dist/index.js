@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// msstate-policies-mcp 1.2.7 e00ebca built 2026-05-21T20:07:17.557Z
+// msstate-policies-mcp 1.2.7 3e2fd5c built 2026-05-21T20:56:58.616Z
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -309195,7 +309195,7 @@ function filterCandidateCourses(corpus, department, completed, focusKeyword, lev
   }
   return out;
 }
-var MAX_CANDIDATE_POOL = 80;
+var MAX_CANDIDATE_POOL = 30;
 var MAX_BUNDLES = 3;
 function numericHours(h) {
   return typeof h === "number" ? h : 0;
@@ -309215,7 +309215,16 @@ function toCandidateCourse(c) {
 }
 function generateBundles(candidates, minCr, maxCr) {
   if (minCr < 0 || maxCr < minCr) return [];
-  const pool = candidates.slice(0, MAX_CANDIDATE_POOL);
+  const sortedCandidates = [...candidates].sort((a, b) => {
+    const aN = typeof a.hours === "number" ? 0 : 1;
+    const bN = typeof b.hours === "number" ? 0 : 1;
+    if (aN !== bN) return aN - bN;
+    const aNum = parseInt(a.code.replace(/\D+/g, ""), 10) || 9999;
+    const bNum = parseInt(b.code.replace(/\D+/g, ""), 10) || 9999;
+    if (aNum !== bNum) return aNum - bNum;
+    return a.code.localeCompare(b.code);
+  });
+  const pool = sortedCandidates.slice(0, MAX_CANDIDATE_POOL);
   const bundles = /* @__PURE__ */ new Map();
   const N = pool.length;
   function tryAdd(items) {

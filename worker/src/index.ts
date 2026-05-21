@@ -1565,7 +1565,11 @@ function parseStateAuthorizationWorker(): StateAuthorizationWorker | null {
 // stdio. Keep these helpers in sync with msstate-policies/src/courses/planner.ts.
 
 const PLAN_DEPT_RE = /^[A-Z]{2,4}$/;
-const PLAN_MAX_CANDIDATE_POOL = 80;
+// v1.2.8 (defect #3): tightened from 80 → 30 to keep the 5-deep enumeration
+// under the Cloudflare Workers CPU budget. C(30,5) = 142,506 tuples vs
+// C(80,5) ≈ 24M. Deterministic pre-sort in generateBundlesWorker ensures
+// the truncation is reproducible. KEEP IN SYNC with msstate-policies/src/courses/planner.ts.
+const PLAN_MAX_CANDIDATE_POOL = 30;
 const PLAN_MAX_BUNDLES = 3;
 
 interface PlanCandidateCourseWorker {
@@ -1658,7 +1662,21 @@ function generateBundlesWorker(
   maxCr: number,
 ): PlanCandidateWorker[] {
   if (minCr < 0 || maxCr < minCr) return [];
-  const pool = candidates.slice(0, PLAN_MAX_CANDIDATE_POOL);
+  // v1.2.8: deterministic pre-sort by (a) numeric-hours present first (so
+  // string-hours courses don't fill the truncation), (b) lower course
+  // number first (intro courses preferred for sub-pools), (c) code
+  // tiebreaker — so MAX_CANDIDATE_POOL truncation is reproducible.
+  // KEEP IN SYNC with msstate-policies/src/courses/planner.ts generateBundles.
+  const sortedCandidatesWorker = [...candidates].sort((a, b) => {
+    const aN = typeof a.hours === "number" ? 0 : 1;
+    const bN = typeof b.hours === "number" ? 0 : 1;
+    if (aN !== bN) return aN - bN;
+    const aNum = parseInt(a.code.replace(/\D+/g, ""), 10) || 9999;
+    const bNum = parseInt(b.code.replace(/\D+/g, ""), 10) || 9999;
+    if (aNum !== bNum) return aNum - bNum;
+    return a.code.localeCompare(b.code);
+  });
+  const pool = sortedCandidatesWorker.slice(0, PLAN_MAX_CANDIDATE_POOL);
   const bundles = new Map<string, { courses: Course[]; total: number; stringCount: number }>();
   const N = pool.length;
 
