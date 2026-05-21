@@ -1002,3 +1002,38 @@ rule 9 added on both surfaces.
 Tool count 29 -> 33. Security score 315 -> 330 (+15 via HR1-HR6: URL
 allowlist, frozen HR_ROOTS, Worker length caps, build-time corpus aborts,
 HR_DISCLAIMER consistency, runtime purity of tools + helpers).
+
+### v1.2.7 (2026-05-21) — Trust-surface follow-up
+
+No new tools, no corpus sources, no security-score change (still 330/330).
+Three findings from a systematic-debugging review pass after v1.2.6 shipped:
+
+**1. citation_card had zero HR coverage (HIGH).** citation_card (v1.2.3)
+covered 7 domains. The v1.2.6 HR module added an 8th content domain but
+the HR plan never extended citation_card. Every HR claim returned
+`confidence: "none"` with null URL — silently breaking the trust surface
+for HR. Fix: extend CitationDomain union + ALL_DOMAINS + routeClaim
+heuristics + searchInDomain switch + zod domain_hints enum +
+by_domain_counts initial object. Mirror in worker. 6 new HR router unit
+tests; citation eval 16/16 -> 19/19.
+
+**2. Worker HR slug-map drift (MEDIUM).** The Task 4 follow-up (commit
+4512f33) updated stdio's SLUG_BY_CATEGORY in
+src/tools/get_msu_hr_benefit.ts after MSU reorganized hrm.msstate.edu
+(5 URLs returned 404). The Worker mirror's HR_BENEFIT_SLUG_BY_CATEGORY_W
+was missed -> 5 of 10 HR categories returned `page: null` on the hosted
+Worker (claude.ai + ChatGPT custom connectors) while the same calls
+worked on the local stdio install. Fix: align the worker map with a
+KEEP IN SYNC marker.
+
+**3. relatedForms keyword over-matching (LOW, cosmetic).** Used
+`category.split("_")[0]`, collapsing 4 of 10 category names to noisy
+single keywords like "employee" or "work". Replaced with a per-category
+RELATED_FORM_KEYWORDS map.
+
+**Process safeguard:** CLAUDE.md "Build / run notes" now mandates that
+any new content domain (a new *.msstate.edu source with its own module)
+must include a citation_card extension step in its implementation plan.
+Prevents recurrence of finding 1.
+
+Tool count unchanged at 33. Security score unchanged at 330.

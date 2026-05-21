@@ -24,7 +24,7 @@ After any change in scope, run `bash tools/security-checklist.sh | tail -1` and 
 6. **Online programs** — `online.msstate.edu` (added in v1.0.0)
 7. **Dining** — `dining.msstate.edu` → `msstatedining.mydininghub.com` (added in v1.1.0)
 
-Tool count: **33** (4 policy + 2 calendar + 4 course + 4 emergency + 4 tuition + 7 online + 2 dining + 4 hr + 1 citation + 1 health). Current version: **v1.2.6** (2026-05-20) adds 4 new HR tools over a new baked `hr_services` corpus block scraped from hrm.msstate.edu: `find_msu_hr_info` (BM25 across HR pages), `find_msu_hr_form` (catalog over ~138 forms), `get_msu_hr_benefit` (hybrid page + structured for leave/retirement/holidays_ref pointer), `list_msu_hr_contacts` (directory with role-keyword + did_you_mean). Security score 315 → 330 via HR1-HR6. v1.2.5 (2026-05-19) adds the catalog-only `plan_semester` tool: given a department (CSE / MA / ENGL) + the student's completed courses, returns up to 3 candidate course bundles within a configurable credit-hour window. Prereq-validates each course (conservative AND on mixed/null logic; non_course gates like "instructor permission" exclude the course). Explicitly non-goal: no live section / seat availability, no degree-requirement check, no admission-probability prediction — every response surfaces these limits in the notes field. v1.2.4 (2026-05-19) adds two derived tools over the existing online corpus: `match_online_program` (profile → ranked program shortlist, scoring on career-goal keyword overlap, budget, time, state authorization) and `estimate_program_cost` (slug + credits → per-credit × credits + instructional fee + optional application fee, with degree-level credit defaults when credits aren't supplied). v1.2.3 (2026-05-19) — adds the `citation_card` meta-tool — splits an answer into sentence-level claims and returns one citation card per claim across all 7 corpora (policies, calendar, courses, emergency, tuition, online, dining); each card carries source_url + last_updated + confidence, with explicit confidence='none' for un-citable claims so the model surfaces them as unverified rather than fabricating a URL. v1.2.0 (2026-05-18) adds anonymous-aggregate Worker telemetry (Cloudflare Analytics Engine, k-anonymity enforced at query time) and the v1.2.1 development branch adds the `dates` + `adversarial` eval suites with deterministic suites CI-gated. v1.1.1 (2026-05-16) fixed the broken fuzzy program resolver (PROGRAM_STOP_WORDS + substring pre-stage), stripped analytics-injected HTML chrome from `tuition.raw_prose`, and added the `list_programs_by_staff` reverse-lookup tool. v1.1.0 (2026-05-14) added the dining module (2 tools, daily-refreshed corpus, Playwright modal-click for SPA-rendered hours, status_now computation in America/Chicago). v1.0.2 (2026-05-14) fixed the calendars stdio-bundle path + Worker fail-closed Content-Length. v1.0.1 (2026-05-13) fixed online parser admissions heading match + short_description sourcing. v1.0.0 (2026-05-13) shipped the online module (4 tools). v0.9.0 tightened the prereq parser (3 accuracy gaps closed, 2 new diagnostic fields, 3 new build-time ceilings). All sources serve a pre-baked corpus snapshot — zero runtime fetches to MSU at request time on the Worker; local stdio path live-scrapes policies. For project overview, architecture, decision history, eval methodology, and open issues, see [`docs/BUILD.md`](./docs/BUILD.md). Read it once before non-trivial work.
+Tool count: **33** (4 policy + 2 calendar + 4 course + 4 emergency + 4 tuition + 7 online + 2 dining + 4 hr + 1 citation + 1 health). Current version: **v1.2.7** (2026-05-21) is a trust-surface follow-up to v1.2.6: extends `citation_card` to know about the HR domain (was returning `confidence: "none"` for every HR claim despite the corpus being loaded), fixes a stale-slug drift in the Worker's `HR_BENEFIT_SLUG_BY_CATEGORY_W` (5 of 10 HR categories returned `page: null` on the hosted Worker after MSU reorganized its URLs), and tightens the `relatedForms` keyword extractor for `get_msu_hr_benefit`. No new tools; no security-score change (still 330/330); 6 new HR router unit tests + 3 new citation eval cases (16 → 19). Process safeguard added to "Build / run notes" below: adding any new content domain must include a citation_card extension step. v1.2.6 (2026-05-20) added 4 new HR tools over a new baked `hr_services` corpus block scraped from hrm.msstate.edu: `find_msu_hr_info` (BM25 across HR pages), `find_msu_hr_form` (catalog over ~138 forms), `get_msu_hr_benefit` (hybrid page + structured for leave/retirement/holidays_ref pointer), `list_msu_hr_contacts` (directory with role-keyword + did_you_mean). Security score 315 → 330 via HR1-HR6. v1.2.5 (2026-05-19) adds the catalog-only `plan_semester` tool: given a department (CSE / MA / ENGL) + the student's completed courses, returns up to 3 candidate course bundles within a configurable credit-hour window. Prereq-validates each course (conservative AND on mixed/null logic; non_course gates like "instructor permission" exclude the course). Explicitly non-goal: no live section / seat availability, no degree-requirement check, no admission-probability prediction — every response surfaces these limits in the notes field. v1.2.4 (2026-05-19) adds two derived tools over the existing online corpus: `match_online_program` (profile → ranked program shortlist, scoring on career-goal keyword overlap, budget, time, state authorization) and `estimate_program_cost` (slug + credits → per-credit × credits + instructional fee + optional application fee, with degree-level credit defaults when credits aren't supplied). v1.2.3 (2026-05-19) — adds the `citation_card` meta-tool — splits an answer into sentence-level claims and returns one citation card per claim across all 7 corpora (policies, calendar, courses, emergency, tuition, online, dining); each card carries source_url + last_updated + confidence, with explicit confidence='none' for un-citable claims so the model surfaces them as unverified rather than fabricating a URL. v1.2.0 (2026-05-18) adds anonymous-aggregate Worker telemetry (Cloudflare Analytics Engine, k-anonymity enforced at query time) and the v1.2.1 development branch adds the `dates` + `adversarial` eval suites with deterministic suites CI-gated. v1.1.1 (2026-05-16) fixed the broken fuzzy program resolver (PROGRAM_STOP_WORDS + substring pre-stage), stripped analytics-injected HTML chrome from `tuition.raw_prose`, and added the `list_programs_by_staff` reverse-lookup tool. v1.1.0 (2026-05-14) added the dining module (2 tools, daily-refreshed corpus, Playwright modal-click for SPA-rendered hours, status_now computation in America/Chicago). v1.0.2 (2026-05-14) fixed the calendars stdio-bundle path + Worker fail-closed Content-Length. v1.0.1 (2026-05-13) fixed online parser admissions heading match + short_description sourcing. v1.0.0 (2026-05-13) shipped the online module (4 tools). v0.9.0 tightened the prereq parser (3 accuracy gaps closed, 2 new diagnostic fields, 3 new build-time ceilings). All sources serve a pre-baked corpus snapshot — zero runtime fetches to MSU at request time on the Worker; local stdio path live-scrapes policies. For project overview, architecture, decision history, eval methodology, and open issues, see [`docs/BUILD.md`](./docs/BUILD.md). Read it once before non-trivial work.
 
 The server ships in two surfaces from one bundle:
 - **Claude Code plugin** (`/plugin install msstate-policies@msstate-mcp`)
@@ -344,6 +344,39 @@ with `Hr*Worker` suffix to avoid name collisions. SERVER_INSTRUCTIONS
 rule 9 added on both surfaces.
 
 Tool count 29 → 33.
+
+### Patch release (2026-05-21) — v1.2.7 trust-surface follow-up
+
+No new tools, no corpus sources, no security-score change. Three fixes
+caught in a systematic-debugging review pass after v1.2.6 shipped:
+
+**1. citation_card had zero HR coverage (HIGH).** citation_card was authored
+in v1.2.3 over 7 domains; the v1.2.6 HR module added an 8th content domain
+but the HR plan never extended citation_card. Every HR claim returned
+`confidence: "none"` with null URL — silently breaking the trust surface
+for HR. Fix: add `"hr"` to `CitationDomain` union + `ALL_DOMAINS`, add
+`HR_TERMS` keyword set + route step, add `searchHrDomain` helper delegating
+to `bm25SearchHrPages`, add `"hr"` case to `searchInDomain` switch, extend
+zod `domain_hints` enum + `by_domain_counts` initial object. Worker mirror
+gets the same. 6 new HR router unit tests; citation eval 16/16 → 19/19.
+
+**2. Worker HR slug-map drift (MEDIUM).** The Task 4 follow-up (commit
+`4512f33`) updated stdio's `SLUG_BY_CATEGORY` in
+`src/tools/get_msu_hr_benefit.ts` after MSU reorganized hrm.msstate.edu
+(5 URLs returned 404). The Worker mirror's `HR_BENEFIT_SLUG_BY_CATEGORY_W`
+was missed → 5 of 10 HR categories returned `page: null` on the hosted
+Worker (claude.ai + ChatGPT custom connectors) while the same calls worked
+on the local stdio install. Fix: align the worker map; add a "KEEP IN SYNC"
+marker.
+
+**3. `relatedForms` keyword over-matching (LOW, cosmetic).** Used
+`category.split("_")[0]`, collapsing 4 of 10 category names to noisy
+single keywords like "employee" or "work". Replaced with a per-category
+`RELATED_FORM_KEYWORDS` map.
+
+**Process safeguard:** the build/run notes section above now mandates that
+any new content domain (a new `*.msstate.edu` source with its own module)
+must include a citation_card extension step in its implementation plan.
 
 ### Corpus extension (2026-05-15) — online module fixes (v1.1.1)
 

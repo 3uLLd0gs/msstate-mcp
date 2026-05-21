@@ -4,7 +4,7 @@
 
 > ⚠️ **Unofficial.** Not affiliated with, endorsed by, or sponsored by Mississippi State University. Always verify against the official MSU source before acting — see [Always double-check](#always-double-check).
 
-**33 MCP tools across 8 MSU content domains, plus a trust-surface meta-tool.** Current version: **v1.2.6** (2026-05-20). Works with Claude (web/mobile/Code/Desktop), ChatGPT (Plus/Pro/API), Cursor, Windsurf, Zed, and any MCP-compatible client. The hosted Cloudflare Worker ships routing instructions over MCP — the model picks the right tool without per-session prompting.
+**33 MCP tools across 8 MSU content domains, plus a trust-surface meta-tool.** Current version: **v1.2.7** (2026-05-21). Works with Claude (web/mobile/Code/Desktop), ChatGPT (Plus/Pro/API), Cursor, Windsurf, Zed, and any MCP-compatible client. The hosted Cloudflare Worker ships routing instructions over MCP — the model picks the right tool without per-session prompting.
 
 ```
                                                                   MSU's site
