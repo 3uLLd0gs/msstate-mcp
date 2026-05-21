@@ -4,6 +4,8 @@ import { splitClaims, routeClaim, searchInDomain } from "../../src/citation/rout
 import { MAX_CLAIMS, MAX_CLAIM_CHARS } from "../../src/citation/types.js";
 import { setOnlineCorpus } from "../../src/online/corpus.js";
 import type { OnlineCorpus, OnlineInfoPage } from "../../src/online/types.js";
+import { indexCalendarRows } from "../../src/calendars/search.js";
+import type { CalendarRow } from "../../src/calendars/types.js";
 
 function infoPage(slug: string, title: string, body: string): OnlineInfoPage {
   return { slug, title, url: `https://www.online.msstate.edu/${slug}`, body_markdown: body, retrieved_at: "x" };
@@ -159,5 +161,66 @@ describe("searchInDomain", () => {
     assert.equal(card.domain, "hr");
     assert.equal(card.source_url, null);
     assert.equal(card.confidence, "none");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Overlap-gated confidence tests (Task 2 / v1.2.8)
+// ---------------------------------------------------------------------------
+
+function makeCalendarRow(event: string, term: string, start: string, end: string): CalendarRow {
+  return {
+    source: "registrar_academic" as const,
+    event,
+    term,
+    start,
+    end,
+    source_url: "https://www.registrar.msstate.edu/calendars/academic-calendar/2025-2026/spring",
+    retrieved_at: "2026-05-21T00:00:00.000Z",
+    citation: `[${event}, ${term}](https://www.registrar.msstate.edu/calendars/academic-calendar/2025-2026/spring)`,
+  };
+}
+
+describe("searchInDomain calendar: overlap-gated confidence", () => {
+  test("low-overlap match (only commencement row, spring-break claim) must not return high", async () => {
+    // Seed ONLY the commencement row. The claim is about spring break.
+    // Before the fix, any calendar match unconditionally returns confidence="high".
+    // After the fix, overlapRatio(claim, commencementRowText) is low, so confidence
+    // must be "medium" or "low" (not "high").
+    const rows: CalendarRow[] = [
+      makeCalendarRow("MSU-Meridian Commencement", "Spring 2026", "2026-05-08", "2026-05-08"),
+    ];
+    indexCalendarRows(rows);
+    const card = await searchInDomain("MSU spring break runs March 9-13, 2026", "calendar");
+    assert.ok(
+      ["high", "medium", "low", "none"].includes(card.confidence),
+      `confidence must be a valid level, got: ${card.confidence}`,
+    );
+    // The key regression-guard: commencement cited for a spring-break claim must NOT be "high"
+    assert.notEqual(
+      card.confidence,
+      "high",
+      `commencement row matched a spring-break claim — confidence must not be "high" (got "${card.confidence}")`,
+    );
+  });
+
+  test("high-overlap match (spring-break row vs spring-break claim) should return high", async () => {
+    // Seed only the spring break row. The claim is directly about spring break.
+    // After the fix, overlapRatio should be high enough to warrant confidence="high".
+    const rows: CalendarRow[] = [
+      makeCalendarRow("Spring Break - No Classes Scheduled", "Spring 2026", "2026-03-09", "2026-03-13"),
+    ];
+    indexCalendarRows(rows);
+    const card = await searchInDomain("MSU spring break is in March", "calendar");
+    assert.equal(card.domain, "calendar");
+    assert.ok(
+      ["high", "medium", "low", "none"].includes(card.confidence),
+      `confidence must be a valid level, got: ${card.confidence}`,
+    );
+    assert.equal(
+      card.confidence,
+      "high",
+      `spring-break row matched a spring-break claim — confidence should be "high" (got "${card.confidence}")`,
+    );
   });
 });

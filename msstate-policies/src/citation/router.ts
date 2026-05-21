@@ -145,6 +145,31 @@ function snippet(text: string): string {
   return cleaned.length > SNIPPET_MAX ? cleaned.slice(0, SNIPPET_MAX) + "…" : cleaned;
 }
 
+const STOPWORDS = new Set([
+  "the","a","an","of","for","to","in","on","at","is","are","was","were","be","been",
+  "and","or","but","this","that","these","those","msu","msstate","mississippi","state",
+  "university","i","it","its","you","your","not","no","yes","when","what","which","how",
+]);
+
+function contentTokens(s: string): Set<string> {
+  const out = new Set<string>();
+  for (const w of (s ?? "").toLowerCase().split(/[^a-z0-9]+/)) {
+    if (w.length < 3) continue;
+    if (STOPWORDS.has(w)) continue;
+    out.add(w);
+  }
+  return out;
+}
+
+function overlapRatio(claim: string, rowText: string): number {
+  const a = contentTokens(claim);
+  const b = contentTokens(rowText);
+  if (a.size === 0) return 0;
+  let hit = 0;
+  for (const t of a) if (b.has(t)) hit++;
+  return hit / a.size;
+}
+
 function none(claim: string, domain: CitationDomain | null, reason: string): CitationCard {
   return {
     claim, domain, source_url: null, source_title: null, last_updated: null,
@@ -201,13 +226,18 @@ async function searchCalendarDomain(claim: string): Promise<CitationCard> {
   const hits = searchCalendarRows(claim, 1);
   if (!hits || hits.length === 0) return none(claim, "calendar", "no calendar row matched");
   const row = hits[0].row;
+  const rowText = `${row.event ?? ""} ${row.term ?? ""} ${row.description ?? ""}`;
+  const ratio = overlapRatio(claim, rowText);
+  const conf: "high" | "medium" | "low" =
+    ratio >= 0.5 ? "high" : ratio >= 0.25 ? "medium" : "low";
   const dateText = row.end && row.end !== row.start ? `${row.start} → ${row.end}` : row.start;
   return {
     claim, domain: "calendar", source_url: row.source_url ?? null,
     source_title: row.event ?? row.source,
     last_updated: row.retrieved_at ?? null,
     snippet: snippet(`${row.event} (${dateText})${row.description ? ": " + row.description : ""}`),
-    confidence: "high", reason: `calendar match (source=${row.source}, score=${hits[0].score.toFixed(2)})`,
+    confidence: conf,
+    reason: `calendar match (source=${row.source}, score=${hits[0].score.toFixed(2)}, overlap=${ratio.toFixed(2)})`,
   };
 }
 
@@ -218,12 +248,17 @@ async function searchCoursesDomain(claim: string): Promise<CitationCard> {
   const course = getCourse(code);
   if (!course) return none(claim, "courses", `course ${code} not in catalog corpus`);
   const corpus = getCourseCorpus();
+  const rowText = `${course.code} ${course.title} ${course.description ?? ""}`;
+  const ratio = overlapRatio(claim, rowText);
+  const conf: "high" | "medium" | "low" =
+    ratio >= 0.3 ? "high" : ratio >= 0.1 ? "medium" : "low";
   return {
     claim, domain: "courses", source_url: course.source_url,
     source_title: `${course.code}: ${course.title}`,
     last_updated: corpus?.scraped_at ?? null,
     snippet: snippet(course.description),
-    confidence: "high", reason: `exact course-code match on ${code}`,
+    confidence: conf,
+    reason: `exact course-code match on ${code} (overlap=${ratio.toFixed(2)})`,
   };
 }
 
@@ -232,15 +267,16 @@ async function searchEmergencyDomain(claim: string): Promise<CitationCard> {
   if (!c) return none(claim, "emergency", "emergency corpus not loaded");
   const claimLower = claim.toLowerCase();
   const guideline = c.guidelines.find((g) => claimLower.includes(g.slug.replace(/-/g, " ")));
-  if (guideline) {
-    return {
-      claim, domain: "emergency", source_url: guideline.url, source_title: guideline.title,
-      last_updated: c.builtAt ?? null,
-      snippet: snippet(guideline.body_markdown), confidence: "high",
-      reason: `slug match in emergency guideline (${guideline.slug})`,
-    };
-  }
-  return none(claim, "emergency", "no slug match in emergency guidelines");
+  if (!guideline) return none(claim, "emergency", "no slug match in emergency guidelines");
+  const ratio = overlapRatio(claim, `${guideline.title} ${guideline.body_markdown}`);
+  const conf: "high" | "medium" | "low" =
+    ratio >= 0.3 ? "high" : ratio >= 0.1 ? "medium" : "low";
+  return {
+    claim, domain: "emergency", source_url: guideline.url, source_title: guideline.title,
+    last_updated: c.builtAt ?? null,
+    snippet: snippet(guideline.body_markdown), confidence: conf,
+    reason: `slug match in emergency guideline (${guideline.slug}, overlap=${ratio.toFixed(2)})`,
+  };
 }
 
 async function searchTuitionDomain(claim: string): Promise<CitationCard> {
@@ -267,11 +303,14 @@ async function searchDiningDomain(claim: string): Promise<CitationCard> {
   const claimLower = claim.toLowerCase();
   const loc = c.locations.find((l) => claimLower.includes(l.name.toLowerCase()));
   if (!loc) return none(claim, "dining", "no dining-location name found in claim");
+  const ratio = overlapRatio(claim, `${loc.name} ${loc.hours_raw_text ?? ""}`);
+  const conf: "high" | "medium" | "low" =
+    ratio >= 0.3 ? "high" : ratio >= 0.1 ? "medium" : "low";
   return {
     claim, domain: "dining", source_url: loc.url ?? null, source_title: loc.name,
     last_updated: c.builtAt ?? null,
-    snippet: snippet(loc.hours_raw_text ?? ""), confidence: "high",
-    reason: `dining-location name match (${loc.slug})`,
+    snippet: snippet(loc.hours_raw_text ?? ""), confidence: conf,
+    reason: `dining-location name match (${loc.slug}, overlap=${ratio.toFixed(2)})`,
   };
 }
 

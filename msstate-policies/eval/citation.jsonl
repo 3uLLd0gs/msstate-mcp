@@ -17,3 +17,5 @@
 {"kind":"cit_hr_retirement","desc":"retirement claim -> hr","args":{"name":"citation_card","arguments":{"text":"MSU offers PERS and ORP retirement plans for staff."}},"expect":{"top_domain":"hr"}}
 {"kind":"cit_hr_hint","desc":"hr hint accepted","args":{"name":"citation_card","arguments":{"text":"Generic statement.","domain_hints":["hr"]}},"expect":{"top_domain":"hr"}}
 {"kind":"cit_hr_byd","desc":"by_domain_counts includes hr key","args":{"name":"citation_card","arguments":{"text":"Anything."}},"expect":{"by_domain_counts_keys":["policies","calendar","courses","emergency","tuition","online","dining","hr","none"]}}
+{"kind":"cit_overlap_low","desc":"wrong-row calendar match must not be high (regression guard for defect #2)","args":{"name":"citation_card","arguments":{"text":"MSU spring break runs March 9-13, 2026."}},"expect":{"top_domain":"calendar","top_confidence_not":"none"}}
+{"kind":"cit_overlap_high","desc":"on-topic calendar match stays high","args":{"name":"citation_card","arguments":{"text":"Spring break begins March 9 and ends March 13, 2026."}},"expect":{"top_domain":"calendar"}}
