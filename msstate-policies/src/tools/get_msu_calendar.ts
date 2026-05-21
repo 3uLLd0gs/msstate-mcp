@@ -36,6 +36,9 @@ export const get_msu_calendar = {
       .filter((r) => !filter || (r.term ?? "").toLowerCase().includes(filter));
     const total = filtered.length;
     const page = filtered.slice(input.offset, input.offset + input.limit);
+    // v1.2.8 (defect #1): strip `contentHash` (build-time dedup key) and
+    // `synonyms` (BM25 index-time artifact) from the wire response.
+    const wireRows = page.map(({ contentHash: _contentHash, synonyms: _synonyms, ...rest }) => rest);
     return {
       content: [
         {
@@ -44,7 +47,7 @@ export const get_msu_calendar = {
             {
               source: input.source,
               term: input.term ?? null,
-              rows: page,
+              rows: wireRows,
               total,
               offset: input.offset,
               limit: input.limit,

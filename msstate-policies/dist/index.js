@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// msstate-policies-mcp 1.2.7 127726f built 2026-05-21T13:39:04.544Z
+// msstate-policies-mcp 1.2.7 da593be built 2026-05-21T19:02:17.026Z
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -308654,7 +308654,12 @@ var find_msu_date = {
         }
       }
     }
-    const wireMatches = matches.map(({ contentHash: _omit, ...rest }) => rest);
+    const wireMatches = matches.map(({
+      contentHash: _contentHash,
+      synonyms: _synonyms,
+      score: _score,
+      ...rest
+    }) => rest);
     const notes = buildNotes(wireMatches, fallbackTriggered, term);
     return {
       content: [
@@ -308722,6 +308727,7 @@ var get_msu_calendar = {
     const filtered = allRows.filter((r) => r.source === input.source).filter((r) => !filter4 || (r.term ?? "").toLowerCase().includes(filter4));
     const total = filtered.length;
     const page = filtered.slice(input.offset, input.offset + input.limit);
+    const wireRows = page.map(({ contentHash: _contentHash, synonyms: _synonyms, ...rest }) => rest);
     return {
       content: [
         {
@@ -308730,7 +308736,7 @@ var get_msu_calendar = {
             {
               source: input.source,
               term: input.term ?? null,
-              rows: page,
+              rows: wireRows,
               total,
               offset: input.offset,
               limit: input.limit,

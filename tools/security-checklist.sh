@@ -377,7 +377,12 @@ fi
 # Catches property access (.synonyms), JSON keys ("synonyms":), and array
 # destructuring (synonyms:) — but NOT the bare word "synonyms" appearing
 # inside a user-facing mode-note string (e.g., "BM25 with synonyms").
-TOOLS_SYN=$(grep -rnE '\.synonyms\b|"synonyms"\s*:|\bsynonyms\s*:|\{[^}]*\bsynonyms\b[^}]*\}' msstate-policies/src/tools 2>/dev/null | wc -l | tr -d ' ')
+# The destructure-out-strip pattern `synonyms: _<identifier>` is the CORRECT
+# implementation of the strip (Task 1, v1.2.8) and is explicitly whitelisted:
+# it discards the value rather than forwarding it to the wire response.
+TOOLS_SYN=$(grep -rnE '\.synonyms\b|"synonyms"\s*:|\bsynonyms\s*:|\{[^}]*\bsynonyms\b[^}]*\}' msstate-policies/src/tools 2>/dev/null \
+  | grep -vE 'synonyms:\s*_[A-Za-z_][A-Za-z0-9_]*\s*[,}]' \
+  | wc -l | tr -d ' ')
 if [ "$TOOLS_SYN" = "0" ]; then
   score=$((score + 2))
   note "PASS" "SYN6 no row.synonyms property access in src/tools/" 2

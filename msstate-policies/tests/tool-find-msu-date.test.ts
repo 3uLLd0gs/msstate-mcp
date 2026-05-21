@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { indexCalendarRows } from "../src/calendars/search.js";
 import { find_msu_date } from "../src/tools/find_msu_date.js";
@@ -212,4 +212,34 @@ test("find_msu_date: notes mentions BM25 mode", async () => {
   const res = await find_msu_date.handler({ q: "classes" });
   const payload = JSON.parse(res.content[0].text);
   assert.match(payload.notes, /BM25 with synonyms/);
+});
+
+describe("find_msu_date wire format (defect #1)", () => {
+  test("response rows do NOT contain `synonyms` or `score` keys", async () => {
+    // Seed the index with a fixture row that has BOTH synonyms AND contentHash
+    // populated, so the assertions below are non-vacuous — a regression that
+    // reintroduced the leak would actually be caught.
+    indexCalendarRows([
+      {
+        source: "academic_calendar",
+        event: "Spring Break",
+        start: "2026-03-09",
+        end: "2026-03-13",
+        term: "Spring 2026",
+        source_url: "https://www.registrar.msstate.edu/calendars/academic-calendar/2026/spring",
+        retrieved_at: "2026-05-12T00:00:00Z",
+        citation: "[Spring Break, Spring 2026](https://www.registrar.msstate.edu/calendars/academic-calendar/2026/spring)",
+        contentHash: "deadbeef".repeat(8),
+        synonyms: ["term break", "spring vacation"],
+      },
+    ]);
+    const res = await find_msu_date.handler({ q: "spring break" });
+    const payload = JSON.parse(res.content[0].text);
+    assert.ok(Array.isArray(payload.matches), "matches must be an array");
+    assert.ok(payload.matches.length > 0, "expected at least one calendar match");
+    for (const row of payload.matches) {
+      assert.equal(row.synonyms, undefined, `row.synonyms must be stripped from wire response (row.event=${row.event})`);
+      assert.equal(row.score, undefined, `row.score must be stripped from wire response (row.event=${row.event})`);
+    }
+  });
 });

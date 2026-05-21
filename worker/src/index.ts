@@ -2883,9 +2883,13 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Mc
         }
       }
 
-      // Strip contentHash from the wire response: it's a build-time
-      // dedup/cache key, never useful to clients, and not worth the bytes.
-      const wireMatches = matches.map(({ contentHash: _omit, ...rest }) => rest);
+      // v1.2.8 (defect #1): also strip `synonyms` and `score` (see stdio handler).
+      const wireMatches = matches.map(({
+        contentHash: _contentHash,
+        synonyms: _synonyms,
+        score: _score,
+        ...rest
+      }) => rest);
 
       return jsonContent({
         q,
@@ -2908,10 +2912,12 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Mc
         (r) => !term || (r.term ?? "").toLowerCase().includes(term),
       );
       const sourceUrl = rows[0]?.source_url ?? "";
+      // v1.2.8 (defect #1): strip `contentHash` and `synonyms` from wire response.
+      const wireRows = rows.map(({ contentHash: _contentHash, synonyms: _synonyms, ...rest }) => rest);
       return jsonContent({
         source,
         term: args.term ?? null,
-        rows,
+        rows: wireRows,
         source_url: sourceUrl,
         corpus_built_at: CAL_BUILT_AT,
       });

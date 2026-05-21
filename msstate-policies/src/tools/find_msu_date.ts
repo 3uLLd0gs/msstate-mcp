@@ -102,7 +102,14 @@ export const find_msu_date = {
     }
 
     // v0.5.0: strip internal contentHash from wire response.
-    const wireMatches = matches.map(({ contentHash: _omit, ...rest }) => rest);
+    // v1.2.8 (defect #1): also strip `synonyms` (BM25 index-time artifact;
+    // the row-type docs already say this is stripped) and `score` (debug field).
+    const wireMatches = matches.map(({
+      contentHash: _contentHash,
+      synonyms: _synonyms,
+      score: _score,
+      ...rest
+    }) => rest);
 
     const notes = buildNotes(wireMatches, fallbackTriggered, term);
     return {
