@@ -102,7 +102,8 @@ export type OnlineParseWarning =
   | "no_deadlines_extracted"
   | "tuition_unparsed"
   | "admissions_section_missing"
-  | "format_field_missing";
+  | "format_field_missing"
+  | "deadline_implausible"; // v1.2.8 (defect #4)
 
 export interface OnlineContact {
   name: string;

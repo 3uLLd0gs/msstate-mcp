@@ -148,3 +148,52 @@ describe("parseProgramHtml — short_description sourcing", () => {
     assert.ok(result.short_description.length >= 20, `short_description: ${JSON.stringify(result.short_description)}`);
   });
 });
+
+// v1.2.8 (defect #4): plausibility gate on BAS-style strong#deadline text
+describe("parseProgramHtml deadline plausibility (defect #4)", () => {
+  test("rejects deadline date_text that doesn't look like a date", () => {
+    const html = `
+      <html><body><main>
+        <h1>Master of Conservation Education</h1>
+        <div class="quickInner">
+          <p>Next Application Deadline: <strong id="deadline">WFA 87</strong></p>
+        </div>
+        <div class="tuitioncowbell"><table><tr><td>Tuition per credit hour</td><td>$606.00</td></tr></table></div>
+      </main></body></html>
+    `;
+    const result = parseProgramHtml(
+      html,
+      "conservationed",
+      "master",
+      "https://www.online.msstate.edu/conservationed",
+    );
+    for (const d of result.application_deadlines) {
+      assert.notEqual(d.date_text, "WFA 87", "implausible date_text 'WFA 87' must be filtered out");
+    }
+    assert.ok(
+      result.parse_warnings.includes("deadline_implausible") ||
+        result.parse_warnings.includes("no_deadlines_extracted"),
+      `expected deadline_implausible or no_deadlines_extracted, got: ${JSON.stringify(result.parse_warnings)}`,
+    );
+  });
+
+  test("accepts plausible deadline date_text", () => {
+    const html = `
+      <html><body><main>
+        <h1>Master of Conservation Education</h1>
+        <div class="quickInner">
+          <p>Fall Semester: <strong id="deadline">August 1</strong></p>
+        </div>
+        <div class="tuitioncowbell"><table><tr><td>Tuition per credit hour</td><td>$606.00</td></tr></table></div>
+      </main></body></html>
+    `;
+    const result = parseProgramHtml(
+      html,
+      "conservationed",
+      "master",
+      "https://www.online.msstate.edu/conservationed",
+    );
+    assert.ok(result.application_deadlines.length > 0, "plausible date_text must be retained");
+    assert.equal(result.application_deadlines[0].date_text, "August 1");
+  });
+});

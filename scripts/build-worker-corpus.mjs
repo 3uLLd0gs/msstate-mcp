@@ -554,7 +554,7 @@ async function scrapeOnlineViaSubprocess() {
   // `no_deadlines_extracted` because many MSU online programs legitimately do
   // not publish deadlines on their page — that warning reflects MSU content,
   // not a parser bug. The other categories ARE parser-bug signals.
-  const counts = { no_contacts_extracted: 0, tuition_unparsed: 0, admissions_section_missing: 0 };
+  const counts = { no_contacts_extracted: 0, tuition_unparsed: 0, admissions_section_missing: 0, deadline_implausible: 0 };
   for (const p of parsed.programs) {
     for (const w of p.parse_warnings ?? []) {
       if (w in counts) counts[w]++;
@@ -573,6 +573,12 @@ async function scrapeOnlineViaSubprocess() {
   if (counts.admissions_section_missing > 3) {
     throw new Error(
       `online scrape: ${counts.admissions_section_missing} programs with admissions_section_missing (> 3) — refusing to ship a poisoned online corpus`,
+    );
+  }
+  // v1.2.8 (defect #4): abort if too many programs emit an implausible deadline
+  if (counts.deadline_implausible > 5) {
+    throw new Error(
+      `online scrape: ${counts.deadline_implausible} programs with deadline_implausible (> 5) — refusing to ship a poisoned online corpus`,
     );
   }
   const totalWithWarnings = parsed.programs.filter((p) => (p.parse_warnings ?? []).length > 0).length;

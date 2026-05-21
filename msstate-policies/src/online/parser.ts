@@ -224,6 +224,25 @@ function extractContacts(
   return out;
 }
 
+// v1.2.8 (defect #4): a date_text is plausible only if it contains at least
+// one of: a month name, a "rolling" / "continuous" / "open" phrase, an ISO
+// date, or "n/a" / "tbd". Pure course-code-shaped strings like "WFA 87"
+// fail and are rejected.
+const PLAUSIBLE_DATE_RE = new RegExp(
+  [
+    "\\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\b",
+    "\\b(rolling|continuous|open|year[-\\s]round|see\\s+website|n/?a|tbd|tba)\\b",
+    "\\b\\d{4}-\\d{2}-\\d{2}\\b", // ISO
+    "\\b\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?\\b", // M/D[/Y]
+  ].join("|"),
+  "i",
+);
+
+export function isPlausibleDeadlineText(s: string): boolean {
+  if (!s) return false;
+  return PLAUSIBLE_DATE_RE.test(s);
+}
+
 /**
  * Extract application deadlines.
  * Handles two patterns found in fixtures:
@@ -538,12 +557,19 @@ export function parseProgramHtml(
   }
 
   // Fallback A.3: quickInner deadlines (BAS style)
+  // v1.2.8 (defect #4): reject implausible date_text (e.g., "WFA 87" leaked
+  // from a misused strong#deadline element on the conservationed page).
+  let implausibleSeen = false;
   if (application_deadlines.length === 0) {
     const seen = new Set<string>();
     $("strong#deadline").each((_, el) => {
       const $strong = $(el);
       const dateText = $strong.text().trim();
       if (!dateText) return;
+      if (!isPlausibleDeadlineText(dateText)) {
+        implausibleSeen = true;
+        return;
+      }
       const $block = $strong.closest("div.quickInner");
       const blockText = $block.text().replace(/\s+/g, " ").trim();
       const termMatch = blockText.match(/\b(Spring|Summer|Fall|Winter)\s+(?:Semester|Term|\d{4})?/i);
@@ -588,7 +614,11 @@ export function parseProgramHtml(
 
   const parse_warnings: OnlineParseWarning[] = [];
   if (contacts.length === 0) parse_warnings.push("no_contacts_extracted");
-  if (application_deadlines.length === 0) parse_warnings.push("no_deadlines_extracted");
+  if (application_deadlines.length === 0) {
+    parse_warnings.push(
+      implausibleSeen ? "deadline_implausible" : "no_deadlines_extracted",
+    );
+  }
   if (tuition.per_credit_usd === null) parse_warnings.push("tuition_unparsed");
   if (admission_requirements.length === 0) parse_warnings.push("admissions_section_missing");
   if (format.length === 0) parse_warnings.push("format_field_missing");
