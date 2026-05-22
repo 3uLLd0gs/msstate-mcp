@@ -3637,7 +3637,7 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Mc
     case "health_check": {
       return jsonContent({
         runtime: "cloudflare-workers",
-        version: "1.2.0",
+        version: "1.2.8",
         index_row_count: corpus.indexRowCount,
         policies_in_corpus: POLICIES.length,
         corpus_built_at: corpus.builtAt,
@@ -3766,7 +3766,7 @@ async function handleRpc(req: JsonRpcRequest, env: TelemetryEnv, request: Reques
         id,
         result: {
           protocolVersion: PROTOCOL_VERSION,
-          serverInfo: { name: "msstate-policies", version: "1.2.0" },
+          serverInfo: { name: "msstate-policies", version: "1.2.8" },
           capabilities: { tools: { listChanged: false } },
           instructions: SERVER_INSTRUCTIONS,
         },
@@ -3843,7 +3843,7 @@ export default {
           JSON.stringify(
             {
               name: "msstate-policies-mcp",
-              version: "1.2.0",
+              version: "1.2.8",
               runtime: "cloudflare-workers",
               policies: POLICIES.length,
               builtAt: corpus.builtAt,

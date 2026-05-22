@@ -24,7 +24,7 @@ After any change in scope, run `bash tools/security-checklist.sh | tail -1` and 
 6. **Online programs** — `online.msstate.edu` (added in v1.0.0)
 7. **Dining** — `dining.msstate.edu` → `msstatedining.mydininghub.com` (added in v1.1.0)
 
-Tool count: **33** (4 policy + 2 calendar + 4 course + 4 emergency + 4 tuition + 7 online + 2 dining + 4 hr + 1 citation + 1 health). Current version: **v1.2.7** (2026-05-21) is a trust-surface follow-up to v1.2.6: extends `citation_card` to know about the HR domain (was returning `confidence: "none"` for every HR claim despite the corpus being loaded), fixes a stale-slug drift in the Worker's `HR_BENEFIT_SLUG_BY_CATEGORY_W` (5 of 10 HR categories returned `page: null` on the hosted Worker after MSU reorganized its URLs), and tightens the `relatedForms` keyword extractor for `get_msu_hr_benefit`. No new tools; no security-score change (still 330/330); 6 new HR router unit tests + 3 new citation eval cases (16 → 19). Process safeguard added to "Build / run notes" below: adding any new content domain must include a citation_card extension step. v1.2.6 (2026-05-20) added 4 new HR tools over a new baked `hr_services` corpus block scraped from hrm.msstate.edu: `find_msu_hr_info` (BM25 across HR pages), `find_msu_hr_form` (catalog over ~138 forms), `get_msu_hr_benefit` (hybrid page + structured for leave/retirement/holidays_ref pointer), `list_msu_hr_contacts` (directory with role-keyword + did_you_mean). Security score 315 → 330 via HR1-HR6. v1.2.5 (2026-05-19) adds the catalog-only `plan_semester` tool: given a department (CSE / MA / ENGL) + the student's completed courses, returns up to 3 candidate course bundles within a configurable credit-hour window. Prereq-validates each course (conservative AND on mixed/null logic; non_course gates like "instructor permission" exclude the course). Explicitly non-goal: no live section / seat availability, no degree-requirement check, no admission-probability prediction — every response surfaces these limits in the notes field. v1.2.4 (2026-05-19) adds two derived tools over the existing online corpus: `match_online_program` (profile → ranked program shortlist, scoring on career-goal keyword overlap, budget, time, state authorization) and `estimate_program_cost` (slug + credits → per-credit × credits + instructional fee + optional application fee, with degree-level credit defaults when credits aren't supplied). v1.2.3 (2026-05-19) — adds the `citation_card` meta-tool — splits an answer into sentence-level claims and returns one citation card per claim across all 7 corpora (policies, calendar, courses, emergency, tuition, online, dining); each card carries source_url + last_updated + confidence, with explicit confidence='none' for un-citable claims so the model surfaces them as unverified rather than fabricating a URL. v1.2.0 (2026-05-18) adds anonymous-aggregate Worker telemetry (Cloudflare Analytics Engine, k-anonymity enforced at query time) and the v1.2.1 development branch adds the `dates` + `adversarial` eval suites with deterministic suites CI-gated. v1.1.1 (2026-05-16) fixed the broken fuzzy program resolver (PROGRAM_STOP_WORDS + substring pre-stage), stripped analytics-injected HTML chrome from `tuition.raw_prose`, and added the `list_programs_by_staff` reverse-lookup tool. v1.1.0 (2026-05-14) added the dining module (2 tools, daily-refreshed corpus, Playwright modal-click for SPA-rendered hours, status_now computation in America/Chicago). v1.0.2 (2026-05-14) fixed the calendars stdio-bundle path + Worker fail-closed Content-Length. v1.0.1 (2026-05-13) fixed online parser admissions heading match + short_description sourcing. v1.0.0 (2026-05-13) shipped the online module (4 tools). v0.9.0 tightened the prereq parser (3 accuracy gaps closed, 2 new diagnostic fields, 3 new build-time ceilings). All sources serve a pre-baked corpus snapshot — zero runtime fetches to MSU at request time on the Worker; local stdio path live-scrapes policies. For project overview, architecture, decision history, eval methodology, and open issues, see [`docs/BUILD.md`](./docs/BUILD.md). Read it once before non-trivial work.
+Tool count: **33** (4 policy + 2 calendar + 4 course + 4 emergency + 4 tuition + 7 online + 2 dining + 4 hr + 1 citation + 1 health). Current version: **v1.2.8** (2026-05-22) is a second trust-surface follow-up: closes 5 live-investigation defects (synonyms wire leak, citation_card high-confidence wrong matches, plan_semester Worker CPU crash, online deadline parser garbage, HR leave empty-accruals dead-end) + a side-finding (HR tests absent from `npm test`). No new tools; security score 330 → 335 via SYN7. v1.2.7 (2026-05-21) is the prior patch — a trust-surface follow-up to v1.2.6: extends `citation_card` to know about the HR domain (was returning `confidence: "none"` for every HR claim despite the corpus being loaded), fixes a stale-slug drift in the Worker's `HR_BENEFIT_SLUG_BY_CATEGORY_W` (5 of 10 HR categories returned `page: null` on the hosted Worker after MSU reorganized its URLs), and tightens the `relatedForms` keyword extractor for `get_msu_hr_benefit`. No new tools; no security-score change (still 330/330); 6 new HR router unit tests + 3 new citation eval cases (16 → 19). Process safeguard added to "Build / run notes" below: adding any new content domain must include a citation_card extension step. v1.2.6 (2026-05-20) added 4 new HR tools over a new baked `hr_services` corpus block scraped from hrm.msstate.edu: `find_msu_hr_info` (BM25 across HR pages), `find_msu_hr_form` (catalog over ~138 forms), `get_msu_hr_benefit` (hybrid page + structured for leave/retirement/holidays_ref pointer), `list_msu_hr_contacts` (directory with role-keyword + did_you_mean). Security score 315 → 330 via HR1-HR6. v1.2.5 (2026-05-19) adds the catalog-only `plan_semester` tool: given a department (CSE / MA / ENGL) + the student's completed courses, returns up to 3 candidate course bundles within a configurable credit-hour window. Prereq-validates each course (conservative AND on mixed/null logic; non_course gates like "instructor permission" exclude the course). Explicitly non-goal: no live section / seat availability, no degree-requirement check, no admission-probability prediction — every response surfaces these limits in the notes field. v1.2.4 (2026-05-19) adds two derived tools over the existing online corpus: `match_online_program` (profile → ranked program shortlist, scoring on career-goal keyword overlap, budget, time, state authorization) and `estimate_program_cost` (slug + credits → per-credit × credits + instructional fee + optional application fee, with degree-level credit defaults when credits aren't supplied). v1.2.3 (2026-05-19) — adds the `citation_card` meta-tool — splits an answer into sentence-level claims and returns one citation card per claim across all 7 corpora (policies, calendar, courses, emergency, tuition, online, dining); each card carries source_url + last_updated + confidence, with explicit confidence='none' for un-citable claims so the model surfaces them as unverified rather than fabricating a URL. v1.2.0 (2026-05-18) adds anonymous-aggregate Worker telemetry (Cloudflare Analytics Engine, k-anonymity enforced at query time) and the v1.2.1 development branch adds the `dates` + `adversarial` eval suites with deterministic suites CI-gated. v1.1.1 (2026-05-16) fixed the broken fuzzy program resolver (PROGRAM_STOP_WORDS + substring pre-stage), stripped analytics-injected HTML chrome from `tuition.raw_prose`, and added the `list_programs_by_staff` reverse-lookup tool. v1.1.0 (2026-05-14) added the dining module (2 tools, daily-refreshed corpus, Playwright modal-click for SPA-rendered hours, status_now computation in America/Chicago). v1.0.2 (2026-05-14) fixed the calendars stdio-bundle path + Worker fail-closed Content-Length. v1.0.1 (2026-05-13) fixed online parser admissions heading match + short_description sourcing. v1.0.0 (2026-05-13) shipped the online module (4 tools). v0.9.0 tightened the prereq parser (3 accuracy gaps closed, 2 new diagnostic fields, 3 new build-time ceilings). All sources serve a pre-baked corpus snapshot — zero runtime fetches to MSU at request time on the Worker; local stdio path live-scrapes policies. For project overview, architecture, decision history, eval methodology, and open issues, see [`docs/BUILD.md`](./docs/BUILD.md). Read it once before non-trivial work.
 
 The server ships in two surfaces from one bundle:
 - **Claude Code plugin** (`/plugin install msstate-policies@msstate-mcp`)
@@ -344,6 +344,70 @@ with `Hr*Worker` suffix to avoid name collisions. SERVER_INSTRUCTIONS
 rule 9 added on both surfaces.
 
 Tool count 29 → 33.
+
+### Patch release (2026-05-22) — v1.2.8 trust-surface follow-up #2
+
+Five defects caught in a live-MCP investigation on 2026-05-21 (post-v1.2.7).
+No new tools, no new corpus sources. Security score 330 → 335 via SYN7.
+
+**1. `find_msu_date` shipped per-row `synonyms` (HIGH).** The CalendarRow
+contract documented that synonyms are stripped from JSON-RPC responses,
+but the handler only stripped `contentHash`. Live calls returned ~500-700
+tokens of BM25 index-time noise per response, which downstream models
+quote as if it were MSU wording. Fix: also destructure `synonyms` and
+`score` out of the wire response in `src/tools/find_msu_date.ts`,
+`src/tools/get_msu_calendar.ts`, and `worker/src/index.ts`. Test:
+`tests/tool-find-msu-date.test.ts` asserts no `synonyms`/`score` keys in
+the response.
+
+**2. `citation_card` returned `confidence: "high"` for any BM25 hit (HIGH).**
+`searchCalendarDomain`, `searchCoursesDomain`, `searchEmergencyDomain`,
+and `searchDiningDomain` hard-coded `"high"` regardless of token overlap.
+Live repro: claim "MSU spring break runs March 9-13, 2026" cited
+"MSU-Meridian Commencement" with confidence "high". Fix: new
+`overlapRatio()` helper in `src/citation/router.ts` gates confidence on
+claim-vs-row content-token overlap (`≥0.5` → high, `≥0.25` → medium,
+else low). Mirror in worker. 2 new eval cases (`eval/citation.jsonl`).
+
+**3. `plan_semester` crashed the Worker (HIGH).** `plan_semester(CSE,
+[4 completed courses])` returned Cloudflare error 1102. `MAX_CANDIDATE_POOL
+= 80` × 5-deep enumeration ≈ 24M tuples — over the CF CPU budget. Fix:
+lowered to 30 with a deterministic pre-sort so truncation is
+reproducible. Regression test asserts the realistic CSE input completes
+in < 1 s on Node (proxy for CF budget).
+
+**4. `match_online_program` returned junk in `application_deadline_next`
+(MEDIUM).** The Pattern-B `<strong id="deadline">` fallback at
+`src/online/parser.ts:540` accepted any text as `date_text`. Live:
+Conservation Education returned `date_text: "WFA 87"`. Fix: new
+`isPlausibleDeadlineText()` requires a month name / rolling phrase / ISO
+date / M/D[/Y] — otherwise emits the new `deadline_implausible` parse
+warning. Build aborts if `deadline_implausible > 5` across the corpus.
+
+**5. `get_msu_hr_benefit("leave")` left the model with no path forward
+(MEDIUM).** The `/benefits/leave/` landing page is procedural — accrual
+rates live in the linked Operating Policy. Extractor behavior was
+correct (`leave_accrual_rate_not_found`); the runtime tool just shipped
+a 9,000-char prose brick. Fix: new
+`HrLeaveStructured.accruals_canonical_source_url` populated at build
+time from the page's `policies.msstate.edu` anchor whose label contains
+both "policy" and "leave". The tool prepends a note pointing
+`get_policy` at that URL when accruals empty.
+
+**Side finding (LOW):** `msstate-policies/package.json` `test` script
+omitted `tests/hr/*.test.ts`. HR module shipped in v1.2.6 with 10 test
+files (~50 tests) but they never ran via `npm test`. Fixed in this
+release. New meta-test `tests/npm-test-script.test.ts` asserts the
+script enumerates `tests/hr/`.
+
+**Security check (+5 pts, 330 → 335):**
+- SYN7 (5 pts): `find_msu_date`, `get_msu_calendar`, and both worker
+  cases must explicitly destructure `synonyms` into a discard binding.
+  Complements SYN6 (which prohibits `row.synonyms` ACCESS in `tools/`)
+  by catching the spread-and-omit leak pattern as a positive assertion.
+
+**Tests:** 611 → 662 (HR's 50 previously-uncounted tests + 1 meta-test
+joined the suite; Tasks 1-5 added 9 new tests).
 
 ### Patch release (2026-05-21) — v1.2.7 trust-surface follow-up
 
