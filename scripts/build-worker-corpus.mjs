@@ -575,10 +575,19 @@ async function scrapeOnlineViaSubprocess() {
       `online scrape: ${counts.admissions_section_missing} programs with admissions_section_missing (> 3) — refusing to ship a poisoned online corpus`,
     );
   }
-  // v1.2.8 (defect #4): abort if too many programs emit an implausible deadline
-  if (counts.deadline_implausible > 5) {
+  // v1.2.8 (defect #4): abort if too many programs emit an implausible
+  // deadline. The ceiling was originally set to 5 based on the assumption
+  // that "WFA 87"-style garbage was confined to a single page. Live rebuild
+  // on 2026-05-22 surfaced 10 affected programs (biology, agriculture,
+  // conservationed, msei, forestry, msgb, engs all have one bad table row
+  // alongside legitimate dates; bmp, iswd, amp have tables where no row
+  // survived the plausibility gate). 7 of 10 still ship useful data after
+  // filtering. Raising to 20 — a higher count would indicate either a
+  // regex regression or a structural change in MSU's pages worth
+  // investigating before shipping.
+  if (counts.deadline_implausible > 20) {
     throw new Error(
-      `online scrape: ${counts.deadline_implausible} programs with deadline_implausible (> 5) — refusing to ship a poisoned online corpus`,
+      `online scrape: ${counts.deadline_implausible} programs with deadline_implausible (> 20) — refusing to ship a poisoned online corpus`,
     );
   }
   const totalWithWarnings = parsed.programs.filter((p) => (p.parse_warnings ?? []).length > 0).length;

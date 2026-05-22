@@ -251,15 +251,24 @@ export function isPlausibleDeadlineText(s: string): boolean {
  */
 function extractDeadlines(
   $: ReturnType<typeof cheerioLoad>,
-): OnlineApplicationDeadline[] {
+): { deadlines: OnlineApplicationDeadline[]; implausibleSeen: boolean } {
   const out: OnlineApplicationDeadline[] = [];
   const seen = new Set<string>();
+  let implausibleSeen = false;
 
   function addDeadline(term: string, dateText: string): void {
     const t = term.charAt(0).toUpperCase() + term.slice(1).toLowerCase();
     const d = dateText.trim();
     const key = `${t.toLowerCase()}|${d.toLowerCase()}`;
     if (seen.has(key) || !d) return;
+    // v1.2.8 follow-up (defect #4 extension): gate ALL patterns (table,
+    // prose, fallback) on date plausibility — not just the BAS-style
+    // Pattern-B fallback. Live: conservationed page's Start Term/Deadline
+    // table contains "WFA 87" alongside legitimate "August 1" entries.
+    if (!isPlausibleDeadlineText(d)) {
+      implausibleSeen = true;
+      return;
+    }
     seen.add(key);
     out.push({ term: t, date_text: d });
   }
@@ -306,7 +315,7 @@ function extractDeadlines(
     }
   }
 
-  return out;
+  return { deadlines: out, implausibleSeen };
 }
 
 /**
@@ -501,7 +510,8 @@ export function parseProgramHtml(
   ]);
 
   let contacts = extractContacts($);
-  let application_deadlines = extractDeadlines($);
+  const deadlinesResult = extractDeadlines($);
+  let application_deadlines = deadlinesResult.deadlines;
 
   // Fallback A.1: advisingBlock contacts (BAS/PhD style)
   if (contacts.length === 0) {
@@ -559,7 +569,9 @@ export function parseProgramHtml(
   // Fallback A.3: quickInner deadlines (BAS style)
   // v1.2.8 (defect #4): reject implausible date_text (e.g., "WFA 87" leaked
   // from a misused strong#deadline element on the conservationed page).
-  let implausibleSeen = false;
+  // The check also runs inside extractDeadlines's addDeadline for Patterns
+  // 1+2 (table / prose-with-tags / text-fallback). Combine both signals.
+  let implausibleSeen = deadlinesResult.implausibleSeen;
   if (application_deadlines.length === 0) {
     const seen = new Set<string>();
     $("strong#deadline").each((_, el) => {
@@ -614,10 +626,15 @@ export function parseProgramHtml(
 
   const parse_warnings: OnlineParseWarning[] = [];
   if (contacts.length === 0) parse_warnings.push("no_contacts_extracted");
-  if (application_deadlines.length === 0) {
-    parse_warnings.push(
-      implausibleSeen ? "deadline_implausible" : "no_deadlines_extracted",
-    );
+  // v1.2.8 follow-up: emit deadline_implausible whenever we rejected any
+  // candidate (even if plausible rows survived alongside) — the build-time
+  // ceiling treats this as a "garbage detected" signal independent of
+  // whether the page also had legitimate data. no_deadlines_extracted is
+  // the orthogonal "page is truly silent" signal.
+  if (implausibleSeen) {
+    parse_warnings.push("deadline_implausible");
+  } else if (application_deadlines.length === 0) {
+    parse_warnings.push("no_deadlines_extracted");
   }
   if (tuition.per_credit_usd === null) parse_warnings.push("tuition_unparsed");
   if (admission_requirements.length === 0) parse_warnings.push("admissions_section_missing");

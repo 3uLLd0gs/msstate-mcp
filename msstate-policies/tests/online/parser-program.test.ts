@@ -196,4 +196,40 @@ describe("parseProgramHtml deadline plausibility (defect #4)", () => {
     assert.ok(result.application_deadlines.length > 0, "plausible date_text must be retained");
     assert.equal(result.application_deadlines[0].date_text, "August 1");
   });
+
+  test("rejects implausible date_text in Start Term/Deadline table (defect #4 extension)", () => {
+    // Live regression: the conservationed page has a Start Term/Deadline
+    // table whose Summer row's Deadline cell reads "WFA 87". The plausible
+    // rows (Fall/Spring/Summer with real dates) must survive; the WFA row
+    // must be dropped and a deadline_implausible warning emitted.
+    const html = `
+      <html><body><main>
+        <h1>Master of Conservation Education</h1>
+        <table>
+          <thead><tr><th>Start Term</th><th>Deadline</th></tr></thead>
+          <tbody>
+            <tr><td>Summer</td><td>WFA 87</td></tr>
+            <tr><td>Fall</td><td>August 1</td></tr>
+            <tr><td>Spring</td><td>December 1</td></tr>
+          </tbody>
+        </table>
+      </main></body></html>
+    `;
+    const result = parseProgramHtml(
+      html,
+      "conservationed",
+      "master",
+      "https://www.online.msstate.edu/conservationed",
+    );
+    for (const d of result.application_deadlines) {
+      assert.notEqual(d.date_text, "WFA 87", "table row with implausible date must be dropped");
+    }
+    const plausibleTexts = result.application_deadlines.map((d) => d.date_text);
+    assert.ok(plausibleTexts.includes("August 1"), `expected "August 1" preserved, got ${JSON.stringify(plausibleTexts)}`);
+    assert.ok(plausibleTexts.includes("December 1"), `expected "December 1" preserved, got ${JSON.stringify(plausibleTexts)}`);
+    assert.ok(
+      result.parse_warnings.includes("deadline_implausible"),
+      `expected deadline_implausible warning, got: ${JSON.stringify(result.parse_warnings)}`,
+    );
+  });
 });
