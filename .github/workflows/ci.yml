@@ -72,12 +72,12 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: tools/list smoke test (must list exactly 25 tools — 4 policy + 2 calendar + 3 course + 4 emergency + 4 tuition + 5 online + 2 dining + 1 health)
+      - name: tools/list smoke test (must list exactly 33 tools — 4 policy + 2 calendar + 4 course + 4 emergency + 4 tuition + 7 online + 2 dining + 4 hr + 1 citation + 1 health)
         run: |
           PAYLOAD='{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
           COUNT=$(printf '%s\n' "$PAYLOAD" | node dist/index.js | head -n1 | jq -r '.result.tools | length')
           echo "tool count = $COUNT"
-          test "$COUNT" = "25"
+          test "$COUNT" = "33"
 
       # N6: gate every push/PR on the mechanical security checklist + npm audit
       # so regressions surface in CI rather than at the next manual release.
