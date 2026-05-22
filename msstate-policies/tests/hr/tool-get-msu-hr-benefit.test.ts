@@ -21,7 +21,7 @@ function corpus(extra: Partial<HrCorpus> = {}): HrCorpus {
     ],
     forms: [], contacts: [],
     benefit_structured: {
-      leave: { accruals: [{ employee_type: "12-month staff", sick_hours_per_month: 8, annual_hours_per_month: 10, notes: "" }], fmla_eligibility_months: 12, paid_holiday_count_annual: 14, parse_warnings: [] },
+      leave: { accruals: [{ employee_type: "12-month staff", sick_hours_per_month: 8, annual_hours_per_month: 10, notes: "" }], fmla_eligibility_months: 12, paid_holiday_count_annual: 14, parse_warnings: [], accruals_canonical_source_url: null },
       retirement: { plans: [{ name: "PERS", mandatory: true, employer_contribution_pct: 17.4, employee_contribution_pct: 9, eligibility_note: "" }], supplemental_options: [], parse_warnings: [] },
       holidays_ref: "university_holidays",
     },
