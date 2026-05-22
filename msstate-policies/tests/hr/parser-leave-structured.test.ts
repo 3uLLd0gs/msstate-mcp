@@ -29,3 +29,41 @@ describe("extractLeaveStructured", () => {
     assert.equal(s.accruals[0].annual_hours_per_month, 10);
   });
 });
+
+describe("extractLeaveStructured canonical source URL (defect #5)", () => {
+  test("when accruals empty, extracts linked policy URL from page anchors", () => {
+    const html = `
+      <html><body>
+        <h1>Leave/Leave Without Pay</h1>
+        <p>Leave accrual rates and eligibility information are detailed in the policy.</p>
+        <a href="https://www.policies.msstate.edu/policy/60501">Policy: Leave/Leave Without Pay Policy</a>
+      </body></html>
+    `;
+    const out = extractLeaveStructured(html);
+    assert.equal(out.accruals.length, 0, "accruals should be empty for this procedural page");
+    assert.ok(out.accruals_canonical_source_url, "must surface the linked policy URL");
+    assert.match(out.accruals_canonical_source_url!, /policies\.msstate\.edu/);
+  });
+
+  test("when no leave-policy anchor present, accruals_canonical_source_url is null", () => {
+    const html = `
+      <html><body>
+        <h1>Leave/Leave Without Pay</h1>
+        <p>Refer to your supervisor for accrual details.</p>
+      </body></html>
+    `;
+    const out = extractLeaveStructured(html);
+    assert.equal(out.accruals_canonical_source_url, null);
+  });
+
+  test("when accruals present, the canonical source URL is null (not needed)", () => {
+    const html = `
+      <html><body>
+        <p>12-month staff: 8 hours per month sick, 10 hours per month annual.</p>
+      </body></html>
+    `;
+    const out = extractLeaveStructured(html);
+    assert.ok(out.accruals.length > 0, "extractor finds the inline accrual line");
+    assert.equal(out.accruals_canonical_source_url, null, "no need for canonical source when accruals extracted directly");
+  });
+});

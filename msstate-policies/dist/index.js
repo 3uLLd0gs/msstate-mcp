@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// msstate-policies-mcp 1.2.7 c2bd8cb built 2026-05-21T21:32:08.605Z
+// msstate-policies-mcp 1.2.7 50342bf built 2026-05-22T13:41:09.274Z
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -312081,6 +312081,15 @@ var get_msu_hr_benefit = {
       structured = { holidays_ref: structuredBundle?.holidays_ref ?? "university_holidays" };
     }
     const corpus = getHrCorpus();
+    const notes = [...NON_GOAL_NOTES2];
+    if (input.category === "leave" && structured !== null && typeof structured === "object") {
+      const leaveStructured = structured;
+      if (Array.isArray(leaveStructured.accruals) && leaveStructured.accruals.length === 0 && leaveStructured.accruals_canonical_source_url) {
+        notes.unshift(
+          `Accrual rates were not extractable from the /benefits/leave/ landing page (procedural content only). The rates are published in MSU's Leave/Leave Without Pay Policy: ${leaveStructured.accruals_canonical_source_url} \u2014 fetch it via get_policy if needed.`
+        );
+      }
+    }
     return {
       content: [
         {
@@ -312097,7 +312106,7 @@ var get_msu_hr_benefit = {
             structured,
             related_forms: relatedForms(input.category),
             related_contacts: relatedContacts(input.category),
-            notes: NON_GOAL_NOTES2,
+            notes,
             corpus_built_at: corpus?.builtAt ?? null
           }, null, 2)
         }

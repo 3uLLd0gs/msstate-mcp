@@ -62,11 +62,32 @@ export function extractLeaveStructured(html: string): HrLeaveStructured {
 
   if (accruals.length === 0) warnings.push("leave_accrual_rate_not_found");
 
+  // v1.2.8 (defect #5): when accruals empty, find a linked OP that probably
+  // carries the rates. Heuristic: an <a> whose text contains "policy" AND
+  // "leave" (case-insensitive), pointing at policies.msstate.edu. The leave
+  // landing page is procedural — accrual rates live in OP 60.501-style docs.
+  let accruals_canonical_source_url: string | null = null;
+  if (accruals.length === 0) {
+    $("a").each((_, el) => {
+      if (accruals_canonical_source_url) return;
+      const href = ($(el).attr("href") ?? "").trim();
+      const label = $(el).text().toLowerCase();
+      if (
+        href.includes("policies.msstate.edu") &&
+        label.includes("policy") &&
+        label.includes("leave")
+      ) {
+        accruals_canonical_source_url = href;
+      }
+    });
+  }
+
   return {
     accruals,
     fmla_eligibility_months,
     paid_holiday_count_annual,
     parse_warnings: warnings,
+    accruals_canonical_source_url,
   };
 }
 

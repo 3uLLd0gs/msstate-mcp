@@ -109,6 +109,11 @@ export interface HrLeaveStructured {
   fmla_eligibility_months: number | null;
   paid_holiday_count_annual: number | null;
   parse_warnings: HrParseWarning[];
+  /** v1.2.8 (defect #5): when accruals[] is empty because the page is
+   *  procedural rather than data-bearing, this is the URL of the linked
+   *  Operating Policy that DOES carry the rates — extracted from the
+   *  page body's anchor list. Null when no such anchor is found. */
+  accruals_canonical_source_url: string | null;
 }
 
 export interface HrRetirementPlan {

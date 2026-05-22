@@ -3585,6 +3585,24 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Mc
         : category === "employee_assistance_program" ? "eap"
         : "benefits_coordinator";
       const related_contacts = (HR?.contacts ?? []).filter((c) => c.role_keywords.includes(target)).slice(0, 3);
+      const notes_w = [...HR_NON_GOAL_NOTES_WORKER];
+      // v1.2.8 (defect #5): mirror of stdio tool logic — when accruals empty
+      // for category=leave, prepend a note pointing the model at the linked OP.
+      if (category === "leave" && structured !== null && typeof structured === "object") {
+        const leaveStructuredW = structured as unknown as {
+          accruals?: unknown[];
+          accruals_canonical_source_url?: string | null;
+        };
+        if (
+          Array.isArray(leaveStructuredW.accruals) &&
+          leaveStructuredW.accruals.length === 0 &&
+          leaveStructuredW.accruals_canonical_source_url
+        ) {
+          notes_w.unshift(
+            `Accrual rates were not extractable from the /benefits/leave/ landing page (procedural content only). The rates are published in MSU's Leave/Leave Without Pay Policy: ${leaveStructuredW.accruals_canonical_source_url} — fetch it via get_policy if needed.`
+          );
+        }
+      }
       return jsonContent({
         disclaimer: HR_DISCLAIMER_WORKER,
         category,
@@ -3597,7 +3615,7 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Mc
         structured,
         related_forms,
         related_contacts,
-        notes: HR_NON_GOAL_NOTES_WORKER,
+        notes: notes_w,
         corpus_built_at: HR?.builtAt ?? null,
       });
     }

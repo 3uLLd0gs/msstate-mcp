@@ -99,6 +99,27 @@ export const get_msu_hr_benefit = {
       structured = { holidays_ref: structuredBundle?.holidays_ref ?? "university_holidays" };
     }
     const corpus = getHrCorpus();
+    const notes = [...NON_GOAL_NOTES];
+
+    // v1.2.8 (defect #5): when accruals are empty for category=leave, point
+    // the consuming model at the linked Operating Policy that DOES carry the
+    // rates so it has a credible path forward rather than guessing.
+    if (input.category === "leave" && structured !== null && typeof structured === "object") {
+      const leaveStructured = structured as unknown as {
+        accruals?: unknown[];
+        accruals_canonical_source_url?: string | null;
+      };
+      if (
+        Array.isArray(leaveStructured.accruals) &&
+        leaveStructured.accruals.length === 0 &&
+        leaveStructured.accruals_canonical_source_url
+      ) {
+        notes.unshift(
+          `Accrual rates were not extractable from the /benefits/leave/ landing page (procedural content only). The rates are published in MSU's Leave/Leave Without Pay Policy: ${leaveStructured.accruals_canonical_source_url} — fetch it via get_policy if needed.`
+        );
+      }
+    }
+
     return {
       content: [
         {
@@ -115,7 +136,7 @@ export const get_msu_hr_benefit = {
             structured,
             related_forms: relatedForms(input.category),
             related_contacts: relatedContacts(input.category),
-            notes: NON_GOAL_NOTES,
+            notes,
             corpus_built_at: corpus?.builtAt ?? null,
           }, null, 2),
         },
