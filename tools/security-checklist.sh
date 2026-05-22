@@ -390,6 +390,34 @@ else
   note "FAIL" "SYN6 found $TOOLS_SYN row.synonyms-style references in src/tools/" 2
 fi
 
+# SYN7 (5 pts, added 2026-05-21): Defect #1 (v1.2.8 trust-surface investigation):
+# find_msu_date and get_msu_calendar must explicitly destructure `synonyms` out of
+# the wire response in both stdio handlers AND the worker mirror. SYN6 catches
+# uses of row.synonyms (negative check); SYN7 positively asserts the strip
+# pattern at each of the 4 known sites:
+#   1. msstate-policies/src/tools/find_msu_date.ts
+#   2. msstate-policies/src/tools/get_msu_calendar.ts
+#   3. worker/src/index.ts find_msu_date case
+#   4. worker/src/index.ts get_msu_calendar case
+# The pattern is `synonyms: _<identifier>` inside a destructure.
+SYN7_OK=1
+for f in msstate-policies/src/tools/find_msu_date.ts msstate-policies/src/tools/get_msu_calendar.ts; do
+  if ! grep -qE 'synonyms:\s*_[A-Za-z_][A-Za-z0-9_]*' "$f"; then
+    note "FAIL" "SYN7 missing synonyms-strip in $f" 5
+    SYN7_OK=0
+  fi
+done
+# Worker has 2 cases — both must be present. Count occurrences >= 2.
+WORKER_SYN7_COUNT=$(grep -cE 'synonyms:\s*_[A-Za-z_][A-Za-z0-9_]*' worker/src/index.ts 2>/dev/null || echo 0)
+if [ "${WORKER_SYN7_COUNT:-0}" -lt 2 ]; then
+  note "FAIL" "SYN7 worker has ${WORKER_SYN7_COUNT} synonyms-strip site(s), need >= 2" 5
+  SYN7_OK=0
+fi
+if [ "$SYN7_OK" -eq 1 ]; then
+  score=$((score + 5))
+  note "PASS" "SYN7 synonyms destructured out of wire response in all 4 sites" 5
+fi
+
 # CAL5 (regression): Worker CORS allowlist still excludes Authorization.
 if ! grep -nE "Access-Control-Allow-Headers.*Authorization" worker/src/index.ts 2>/dev/null | grep -q .; then
   score=$((score + 0))
