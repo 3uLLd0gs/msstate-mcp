@@ -1037,3 +1037,28 @@ must include a citation_card extension step in its implementation plan.
 Prevents recurrence of finding 1.
 
 Tool count unchanged at 33. Security score unchanged at 330.
+
+## v1.2.8 (2026-05-22) — trust-surface follow-up #2
+
+Five defects + one side finding from the 2026-05-21 live-MCP investigation. No new tools, no new corpus sources. Security score 330 → 335 via SYN7.
+
+**Defects fixed:**
+
+1. **`find_msu_date` shipped per-row `synonyms`** — CalendarRow contract said `synonyms` was stripped from JSON-RPC responses, but the handler only stripped `contentHash`. Fix: destructure `contentHash` + `synonyms` + `score` out of the wire response in `src/tools/find_msu_date.ts`, `src/tools/get_msu_calendar.ts`, and the corresponding worker cases. New regression test asserts no `synonyms`/`score` keys on response rows.
+
+2. **`citation_card` hard-coded `confidence: "high"`** — `searchCalendarDomain`/`searchCoursesDomain`/`searchEmergencyDomain`/`searchDiningDomain` all returned `"high"` regardless of token overlap. Fix: new `overlapRatio()` helper in `src/citation/router.ts` (and worker mirror) gates confidence on claim-vs-row content-token overlap. Calendar uses 0.5/0.25 thresholds; the other three use 0.3/0.1. 2 new eval cases.
+
+3. **`plan_semester` crashed the Worker on realistic CSE inputs** — Cloudflare 1102 from `MAX_CANDIDATE_POOL=80` × C(80,5) ≈ 24M enumeration. Fix: lowered to 30 with a deterministic pre-sort (numeric-hours-first, then by course number, then code tiebreaker) so the truncation is reproducible. New < 1000ms budget test.
+
+4. **`match_online_program` returned non-date `date_text` strings** — Pattern-B `<strong id="deadline">` fallback accepted any text. Live: `"WFA 87"` shipped for Conservation Education. Fix: new `isPlausibleDeadlineText()` requires a month name / rolling phrase / ISO / M-D pattern; rejects implausible text with the new `deadline_implausible` parse warning. Build aborts at > 5.
+
+5. **`get_msu_hr_benefit("leave")` empty `structured.accruals` left the model without a path forward** — the procedural leave page legitimately doesn't carry accrual rates (they live in the linked OP). Fix: new `HrLeaveStructured.accruals_canonical_source_url` populated at build time from the page's `policies.msstate.edu` anchor whose label mentions both "policy" and "leave". When accruals empty, the tool prepends a note pointing the model at `get_policy`.
+
+**Side finding:** `msstate-policies/package.json` `test` script omitted `tests/hr/*.test.ts` — the HR module's 50 tests were silently absent from `npm test` since v1.2.6. Fixed; new meta-test asserts the glob is present.
+
+**Security check (+5 pts, 330 → 335):**
+- **SYN7** (5 pts): positive assertion that each of the 4 wire-serialization sites (find_msu_date.ts, get_msu_calendar.ts, both worker cases) destructures `synonyms` into a discard binding (`_synonyms`). Complements SYN6 (which prohibits `row.synonyms` access in `tools/`) by catching the spread-and-omit leak pattern that v1.2.7 missed.
+
+**Tests:** 611 → 662 (HR's 50 previously-uncounted tests + 1 meta-test joined the suite; Tasks 1-5 added 9 new tests).
+
+**Deployment note:** Defects #4 and #5 require a corpus rebuild via `node scripts/build-worker-corpus.mjs` to take effect on the deployed Worker — the runtime parsers are in place but `worker/corpus.json` is dated 2026-05-20 (pre-patch) and still contains the literal `"WFA 87"` deadline string. Rebuild + commit refreshed `worker/corpus.json` + rerun `cd msstate-policies && node build.mjs` to re-embed before tagging. The build will abort if `deadline_implausible > 5` after the scrape — that's load-bearing.

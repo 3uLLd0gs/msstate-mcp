@@ -4,7 +4,7 @@
 
 > ⚠️ **Unofficial.** Not affiliated with, endorsed by, or sponsored by Mississippi State University. Always verify against the official MSU source before acting — see [Always double-check](#always-double-check).
 
-**33 MCP tools across 8 MSU content domains, plus a trust-surface meta-tool.** Current version: **v1.2.7** (2026-05-21). Works with Claude (web/mobile/Code/Desktop), ChatGPT (Plus/Pro/API), Cursor, Windsurf, Zed, and any MCP-compatible client. The hosted Cloudflare Worker ships routing instructions over MCP — the model picks the right tool without per-session prompting.
+**33 MCP tools across 8 MSU content domains, plus a trust-surface meta-tool.** Current version: **v1.2.8** (2026-05-22) — trust-surface follow-up #2: closes 5 live-investigation defects (synonyms wire leak, `citation_card` high-confidence wrong matches, `plan_semester` Worker CPU crash, online deadline parser garbage, HR leave empty-accruals dead-end) + a side-finding (HR tests absent from `npm test`); no new tools; security score 330 → 335 via SYN7. Prior release: v1.2.7 (2026-05-21) — trust-surface follow-up to v1.2.6: extends `citation_card` to know about the HR domain, fixes stale HR slug-map drift in the Worker, tightens `relatedForms` keyword extractor; no new tools; no security-score change. Works with Claude (web/mobile/Code/Desktop), ChatGPT (Plus/Pro/API), Cursor, Windsurf, Zed, and any MCP-compatible client. The hosted Cloudflare Worker ships routing instructions over MCP — the model picks the right tool without per-session prompting.
 
 ```
                                                                   MSU's site
@@ -35,7 +35,7 @@
 | **Citation card (meta)** | 1 | Splits any answer → routes each claim → returns receipts across all 8 corpora | all of the above |
 | **Diagnostics** | 1 | `health_check` — counts, build timestamp, last errors | n/a |
 
-**Quality bar:** 599 unit tests, 4 deterministic eval suites (online 57/57, citation 16/16, semester 12/12, hr 15/15), mechanical security checklist at **330/330** with CI hard-gate at ≥100.
+**Quality bar:** 662 unit tests, 4 deterministic eval suites (online 57/57, citation 16/16, semester 12/12, hr 15/15), mechanical security checklist at **335/335** with CI hard-gate at ≥100.
 
 ---
 
